@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐍 Python শেখার সম্পূর্ণ গাইড | Pavel</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&family=Baloo+Da+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a1a;
+    --bg2: #0f0f2a;
+    --card: #13132e;
+    --card2: #1a1a3e;
+    --accent1: #00d4ff;
+    --accent2: #ff6b6b;
+    --accent3: #ffd93d;
+    --accent4: #6bcb77;
+    --accent5: #c77dff;
+    --accent6: #ff9a3c;
+    --text: #e8e8ff;
+    --text2: #a0a0cc;
+    --border: rgba(0,212,255,0.15);
+    --glow1: rgba(0,212,255,0.3);
+    --glow2: rgba(255,107,107,0.3);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Baloo Da 2', 'Noto Sans Bengali', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.8;
+  }
+
+  /* ===== STARS BACKGROUND ===== */
+  #stars {
+    position: fixed; top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none; z-index:0;
+    overflow:hidden;
+  }
+  .star {
+    position:absolute; background:#fff;
+    border-radius:50%; animation: twinkle linear infinite;
+  }
+  @keyframes twinkle {
+    0%,100%{opacity:0.1} 50%{opacity:0.8}
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position:relative; z-index:10;
+    text-align:center;
+    padding: 80px 20px 60px;
+    background: radial-gradient(ellipse at top, rgba(0,212,255,0.12) 0%, transparent 70%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .python-3d {
+    width:140px; height:140px;
+    margin:0 auto 30px;
+    position:relative;
+    animation: float3d 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(0,212,255,0.5));
+  }
+  @keyframes float3d {
+    0%,100%{transform: translateY(0) rotateY(0deg) rotateX(5deg);}
+    25%{transform:translateY(-18px) rotateY(20deg) rotateX(8deg);}
+    50%{transform:translateY(-8px) rotateY(0deg) rotateX(5deg);}
+    75%{transform:translateY(-18px) rotateY(-20deg) rotateX(8deg);}
+  }
+
+  .main-title {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight:800;
+    background: linear-gradient(135deg, #00d4ff, #c77dff, #ff6b6b);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    line-height:1.2;
+    margin-bottom:15px;
+  }
+  .subtitle {
+    color:var(--text2); font-size:1.1rem;
+    margin-bottom:8px;
+  }
+  .by-name {
+    display:inline-block;
+    background: linear-gradient(135deg,var(--accent3),var(--accent6));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    font-size:1rem; font-weight:700;
+  }
+
+  .badges {
+    display:flex; flex-wrap:wrap;
+    gap:10px; justify-content:center; margin-top:25px;
+  }
+  .badge {
+    padding:6px 18px;
+    border-radius:50px;
+    font-size:0.82rem;
+    font-weight:600;
+    border:1px solid;
+    letter-spacing:0.5px;
+  }
+  .b1{border-color:var(--accent1);color:var(--accent1);background:rgba(0,212,255,0.08)}
+  .b2{border-color:var(--accent4);color:var(--accent4);background:rgba(107,203,119,0.08)}
+  .b3{border-color:var(--accent3);color:var(--accent3);background:rgba(255,217,61,0.08)}
+  .b4{border-color:var(--accent5);color:var(--accent5);background:rgba(199,125,255,0.08)}
+
+  /* ===== TABLE OF CONTENTS ===== */
+  #toc {
+    position:relative; z-index:10;
+    max-width:960px; margin:40px auto;
+    padding:0 20px;
+  }
+  .toc-box {
+    background: var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px;
+    backdrop-filter:blur(10px);
+  }
+  .toc-title {
+    font-size:1.4rem; font-weight:800;
+    color:var(--accent1); margin-bottom:20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .toc-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+    gap:10px;
+  }
+  .toc-item {
+    display:flex; align-items:center; gap:8px;
+    padding:10px 14px;
+    background:var(--card2);
+    border-radius:12px;
+    text-decoration:none;
+    color:var(--text2);
+    font-size:0.88rem;
+    border:1px solid transparent;
+    transition:all 0.3s;
+  }
+  .toc-item:hover {
+    color:var(--accent1);
+    border-color:var(--accent1);
+    background:rgba(0,212,255,0.06);
+    transform:translateX(4px);
+  }
+  .toc-num {
+    width:24px; height:24px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.72rem; font-weight:700;
+    flex-shrink:0;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  main {
+    position:relative; z-index:10;
+    max-width:960px; margin:0 auto;
+    padding:0 20px 80px;
+  }
+
+  /* ===== SECTION ===== */
+  .section {
+    margin-bottom:60px;
+    animation:fadeUp 0.6s ease both;
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  .section-card {
+    background:var(--card);
+    border-radius:24px;
+    border:1px solid var(--border);
+    overflow:hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .section-card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  .section-header {
+    padding:22px 30px;
+    display:flex; align-items:center; gap:15px;
+    position:relative; overflow:hidden;
+  }
+  .section-header::before {
+    content:'';
+    position:absolute; top:0; left:0;
+    width:100%; height:100%;
+    opacity:0.07;
+  }
+  .sh-blue::before{background:linear-gradient(135deg,#00d4ff,#0077ff);}
+  .sh-red::before{background:linear-gradient(135deg,#ff6b6b,#ff0066);}
+  .sh-yellow::before{background:linear-gradient(135deg,#ffd93d,#ff9a3c);}
+  .sh-green::before{background:linear-gradient(135deg,#6bcb77,#00b894);}
+  .sh-purple::before{background:linear-gradient(135deg,#c77dff,#7b2fff);}
+  .sh-orange::before{background:linear-gradient(135deg,#ff9a3c,#ff6b6b);}
+  .sh-teal::before{background:linear-gradient(135deg,#00d4ff,#00b894);}
+  .sh-pink::before{background:linear-gradient(135deg,#ff6b6b,#c77dff);}
+  .sh-indigo::before{background:linear-gradient(135deg,#7b2fff,#00d4ff);}
+
+  .section-icon {
+    font-size:2.2rem;
+    filter:drop-shadow(0 0 10px currentColor);
+    position:relative; z-index:1;
+    flex-shrink:0;
+  }
+  .section-title {
+    font-size:1.5rem; font-weight:800;
+    position:relative; z-index:1;
+  }
+  .section-num {
+    margin-left:auto;
+    font-size:3rem; font-weight:900;
+    opacity:0.08;
+    position:relative; z-index:1;
+    font-family:'Fira Code',monospace;
+  }
+
+  .section-body {
+    padding:28px 30px;
+  }
+
+  /* ===== EXPLANATION BOX ===== */
+  .explain {
+    background:var(--card2);
+    border-radius:14px;
+    padding:18px 22px;
+    margin-bottom:18px;
+    border-left:4px solid;
+    font-size:0.97rem;
+    line-height:1.9;
+  }
+  .ex-blue{border-color:var(--accent1);}
+  .ex-red{border-color:var(--accent2);}
+  .ex-yellow{border-color:var(--accent3);}
+  .ex-green{border-color:var(--accent4);}
+  .ex-purple{border-color:var(--accent5);}
+  .ex-orange{border-color:var(--accent6);}
+
+  /* ===== INFO BOXES ===== */
+  .info-box {
+    border-radius:14px;
+    padding:16px 20px;
+    margin:16px 0;
+    display:flex; gap:12px; align-items:flex-start;
+    font-size:0.92rem;
+  }
+  .info-tip{background:rgba(107,203,119,0.1);border:1px solid rgba(107,203,119,0.25);}
+  .info-note{background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);}
+  .info-warn{background:rgba(255,217,61,0.08);border:1px solid rgba(255,217,61,0.2);}
+  .info-icon{font-size:1.3rem;flex-shrink:0;margin-top:2px;}
+
+  /* ===== CODE BLOCK ===== */
+  .code-wrap {
+    background:#060614;
+    border-radius:16px;
+    border:1px solid rgba(0,212,255,0.12);
+    overflow:hidden;
+    margin:18px 0;
+    box-shadow:0 8px 32px rgba(0,0,0,0.5);
+    transition: box-shadow 0.3s;
+  }
+  .code-wrap:hover{
+    box-shadow:0 12px 40px rgba(0,212,255,0.12);
+  }
+  .code-header {
+    padding:10px 18px;
+    background:rgba(255,255,255,0.04);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .code-dots{display:flex;gap:6px;}
+  .code-dot{width:12px;height:12px;border-radius:50%;}
+  .cd1{background:#ff5f57;} .cd2{background:#ffbd2e;} .cd3{background:#28c840;}
+  .code-lang{color:var(--accent1);font-size:0.78rem;font-weight:600;font-family:'Fira Code',monospace;letter-spacing:1px;}
+  .copy-btn {
+    background:rgba(0,212,255,0.1);
+    color:var(--accent1); border:1px solid rgba(0,212,255,0.3);
+    border-radius:8px; padding:4px 12px;
+    font-size:0.75rem; cursor:pointer;
+    transition:all 0.2s; font-family:'Fira Code',monospace;
+  }
+  .copy-btn:hover{background:rgba(0,212,255,0.2);}
+  .copy-btn.copied{color:var(--accent4);border-color:var(--accent4);}
+
+  pre {
+    padding:20px 22px;
+    overflow-x:auto;
+    font-family:'Fira Code',monospace;
+    font-size:0.88rem;
+    line-height:2;
+    color:#cdd6f4;
+  }
+
+  /* Syntax highlighting */
+  .kw{color:#cba6f7;font-weight:600;}   /* keywords */
+  .fn{color:#89dceb;}                    /* functions */
+  .st{color:#a6e3a1;}                    /* strings */
+  .nm{color:#fab387;}                    /* numbers */
+  .cm{color:#585b70;font-style:italic;}  /* comments */
+  .op{color:#89b4fa;}                    /* operators */
+  .bi{color:#f38ba8;}                    /* builtins */
+  .va{color:#cdd6f4;}                    /* variables */
+  .cl{color:#f9e2af;}                    /* class name */
+  .pn{color:#cdd6f4;}                    /* punctuation */
+
+  /* ===== OUTPUT BOX ===== */
+  .output-box {
+    background:#010108;
+    border-radius:12px;
+    border:1px solid rgba(107,203,119,0.25);
+    padding:14px 20px;
+    margin-top:-6px;
+    margin-bottom:18px;
+  }
+  .output-label {
+    color:var(--accent4); font-size:0.75rem;
+    font-family:'Fira Code',monospace;
+    margin-bottom:8px; font-weight:600;
+    letter-spacing:1px;
+  }
+  .output-text {
+    font-family:'Fira Code',monospace;
+    font-size:0.85rem; color:#a6e3a1;
+    line-height:1.8;
+  }
+
+  /* ===== GRID CARDS ===== */
+  .card-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+    gap:14px; margin:16px 0;
+  }
+  .mini-card {
+    background:var(--card2);
+    border-radius:14px;
+    padding:16px;
+    border:1px solid rgba(255,255,255,0.06);
+    transition: transform 0.3s, border-color 0.3s;
+    text-align:center;
+  }
+  .mini-card:hover{
+    transform:translateY(-4px) scale(1.02);
+    border-color:rgba(0,212,255,0.3);
+  }
+  .mc-icon{font-size:2rem;margin-bottom:8px;display:block;}
+  .mc-title{font-size:0.92rem;font-weight:700;margin-bottom:4px;}
+  .mc-desc{font-size:0.78rem;color:var(--text2);}
+
+  /* ===== TABLE ===== */
+  .table-wrap{overflow-x:auto;margin:16px 0;}
+  table{
+    width:100%; border-collapse:collapse;
+    background:var(--card2);
+    border-radius:14px; overflow:hidden;
+    font-size:0.88rem;
+  }
+  th{
+    background:rgba(0,212,255,0.1);
+    color:var(--accent1); padding:12px 16px;
+    text-align:left; font-weight:700;
+    border-bottom:1px solid var(--border);
+  }
+  td{
+    padding:11px 16px;
+    border-bottom:1px solid rgba(255,255,255,0.04);
+    color:var(--text2);
+  }
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:rgba(255,255,255,0.02);}
+  .td-code{font-family:'Fira Code',monospace;color:var(--accent3);font-size:0.82rem;}
+  .td-out{font-family:'Fira Code',monospace;color:var(--accent4);font-size:0.82rem;}
+
+  /* ===== HIGHLIGHT SPANS ===== */
+  .hl{
+    display:inline-block;
+    padding:2px 8px; border-radius:6px;
+    font-family:'Fira Code',monospace;
+    font-size:0.85em; font-weight:500;
+  }
+  .hl-b{background:rgba(0,212,255,0.12);color:var(--accent1);}
+  .hl-r{background:rgba(255,107,107,0.12);color:var(--accent2);}
+  .hl-y{background:rgba(255,217,61,0.12);color:var(--accent3);}
+  .hl-g{background:rgba(107,203,119,0.12);color:var(--accent4);}
+  .hl-p{background:rgba(199,125,255,0.12);color:var(--accent5);}
+  .hl-o{background:rgba(255,154,60,0.12);color:var(--accent6);}
+
+  /* ===== STEPS ===== */
+  .steps{margin:16px 0;}
+  .step{
+    display:flex; gap:16px; margin-bottom:18px;
+    padding:16px; background:var(--card2);
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.05);
+  }
+  .step-num{
+    width:36px; height:36px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:0.9rem; flex-shrink:0;
+    margin-top:2px;
+  }
+  .step-body{flex:1;}
+  .step-title{font-weight:700;margin-bottom:4px;font-size:0.97rem;}
+  .step-desc{font-size:0.87rem;color:var(--text2);}
+
+  /* ===== FLOW DIAGRAM ===== */
+  .flow{
+    display:flex; flex-direction:column;
+    align-items:center; gap:0; margin:20px 0;
+  }
+  .flow-box{
+    padding:12px 28px; border-radius:12px;
+    text-align:center; font-weight:600;
+    font-size:0.88rem; width:fit-content;
+    min-width:160px;
+  }
+  .flow-arrow{
+    color:var(--text2); font-size:1.4rem;
+    margin:4px 0;
+  }
+  .flow-diamond{
+    padding:12px 28px;
+    clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+    text-align:center; font-weight:600;
+    font-size:0.82rem; width:180px; height:80px;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ===== h3 ===== */
+  .sub-heading {
+    font-size:1.05rem; font-weight:700;
+    margin:22px 0 12px;
+    padding-bottom:8px;
+    border-bottom:1px solid rgba(255,255,255,0.07);
+    display:flex; align-items:center; gap:8px;
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  #progress-bar {
+    position:fixed; top:0; left:0;
+    height:3px; width:0%;
+    background:linear-gradient(90deg,var(--accent1),var(--accent5));
+    z-index:999;
+    transition:width 0.1s;
+    box-shadow:0 0 10px var(--accent1);
+  }
+
+  /* ===== SCROLL TOP ===== */
+  #scroll-top {
+    position:fixed; bottom:30px; right:30px;
+    width:50px; height:50px; border-radius:50%;
+    background:linear-gradient(135deg,var(--accent1),var(--accent5));
+    border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.2rem; color:#000; font-weight:900;
+    box-shadow:0 8px 25px rgba(0,212,255,0.4);
+    opacity:0; transform:translateY(20px);
+    transition:all 0.3s; z-index:999;
+  }
+  #scroll-top.show{opacity:1;transform:translateY(0);}
+  #scroll-top:hover{transform:translateY(-4px) scale(1.1);}
+
+  /* ===== FOOTER ===== */
+  footer {
+    position:relative; z-index:10;
+    text-align:center; padding:40px 20px;
+    border-top:1px solid var(--border);
+    color:var(--text2); font-size:0.88rem;
+  }
+  footer strong{color:var(--accent1);}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:600px){
+    .section-header{padding:18px 20px;}
+    .section-body{padding:20px 18px;}
+    pre{font-size:0.78rem;}
+    .toc-grid{grid-template-columns:1fr 1fr;}
+    .card-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  /* ===== SECTION DIVIDER ===== */
+  .divider {
+    text-align:center; color:var(--text2);
+    font-size:0.8rem; margin:30px 0;
+    display:flex; align-items:center; gap:12px;
+  }
+  .divider::before,.divider::after{
+    content:''; flex:1;
+    height:1px; background:rgba(255,255,255,0.07);
+  }
+
+  /* tag pills */
+  .tag{
+    display:inline-block;
+    padding:3px 10px; border-radius:20px;
+    font-size:0.78rem; font-weight:600; margin:3px;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div id="stars"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="python-3d">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pg1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#4B8BBE"/>
+          <stop offset="100%" stop-color="#306998"/>
+        </linearGradient>
+        <linearGradient id="pg2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFE873"/>
+          <stop offset="100%" stop-color="#FFD43B"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Blue snake body -->
+      <path d="M100 20 C60 20, 30 45, 30 80 L30 100 C30 115, 42 125, 60 125 L95 125 C98 125, 100 127, 100 130 L100 145 C100 148, 97 150, 95 150 L55 150" stroke="none" fill="url(#pg1)" filter="url(#glow)"/>
+      <path d="M30 80 L30 100 C30 115, 42 125, 60 125 L95 125 C98 125, 100 127, 100 130 L100 145 C100 148, 97 150, 95 150 L55 150 C35 150, 20 135, 20 115 L20 80 C20 45, 45 20, 80 20 L140 20 C160 20, 175 35, 175 55 L175 80 C175 97, 162 110, 145 110 L105 110 C102 110, 100 108, 100 105 L100 90 C100 87, 102 85, 105 85 L145 85 C150 85, 155 80, 155 75 L155 55 C155 46, 148 40, 140 40 L80 40 C65 40, 50 52, 50 65" fill="none" stroke="none"/>
+      <!-- Simplified Python logo shapes -->
+      <ellipse cx="75" cy="95" rx="50" ry="60" fill="url(#pg1)" filter="url(#glow)"/>
+      <ellipse cx="125" cy="105" rx="50" ry="60" fill="url(#pg2)" filter="url(#glow)"/>
+      <circle cx="65" cy="72" r="7" fill="white" opacity="0.9"/>
+      <circle cx="135" cy="128" r="7" fill="white" opacity="0.9"/>
+      <!-- shine -->
+      <ellipse cx="58" cy="80" rx="18" ry="10" fill="rgba(255,255,255,0.15)" transform="rotate(-30,58,80)"/>
+      <ellipse cx="142" cy="120" rx="18" ry="10" fill="rgba(0,0,0,0.1)" transform="rotate(-30,142,120)"/>
+    </svg>
+  </div>
+
+  <h1 class="main-title">🐍 Python শেখার সম্পূর্ণ গাইড</html>
+  <p class="subtitle">একদম শূন্য থেকে — প্রথম দিনের ছাত্রদের জন্য</p>
+  <p class="subtitle">তৈরি করেছেন: <span class="by-name">Pavel · CSEian and Python Enthusiast and AI Developer</span></p>
+  <div class="badges">
+    <span class="badge b1">🎯 Beginner Friendly</span>
+    <span class="badge b2">✅ সম্পূর্ণ বাংলায়</span>
+    <span class="badge b3">💻 Code সহ</span>
+    <span class="badge b4">📚 সকল Topic</span>
+    <span class="badge b4">🎯 Just say "Visca barca" and start coding</span>
+  </div>
+</header>
+
+<!-- TABLE OF CONTENTS -->
+<nav id="toc">
+  <div class="toc-box">
+    <div class="toc-title">📋 সূচিপত্র (Table of Contents)</div>
+    <div class="toc-grid">
+      <a href="#s1" class="toc-item"><span class="toc-num" style="background:rgba(0,212,255,0.2);color:var(--accent1)">১</span>Python কী?</a>
+      <a href="#s2" class="toc-item"><span class="toc-num" style="background:rgba(107,203,119,0.2);color:var(--accent4)">২</span>ইনস্টলেশন</a>
+      <a href="#s3" class="toc-item"><span class="toc-num" style="background:rgba(255,217,61,0.2);color:var(--accent3)">৩</span>প্রথম প্রোগ্রাম</a>
+      <a href="#s4" class="toc-item"><span class="toc-num" style="background:rgba(255,107,107,0.2);color:var(--accent2)">৪</span>ভেরিয়েবল</a>
+      <a href="#s5" class="toc-item"><span class="toc-num" style="background:rgba(199,125,255,0.2);color:var(--accent5)">৫</span>ডেটা টাইপ</a>
+      <a href="#s6" class="toc-item"><span class="toc-num" style="background:rgba(255,154,60,0.2);color:var(--accent6)">৬</span>অপারেটর</a>
+      <a href="#s7" class="toc-item"><span class="toc-num" style="background:rgba(0,212,255,0.2);color:var(--accent1)">৭</span>ইনপুট/আউটপুট</a>
+      <a href="#s8" class="toc-item"><span class="toc-num" style="background:rgba(107,203,119,0.2);color:var(--accent4)">৮</span>শর্ত (if/else)</a>
+      <a href="#s9" class="toc-item"><span class="toc-num" style="background:rgba(255,107,107,0.2);color:var(--accent2)">৯</span>লুপ</a>
+      <a href="#s10" class="toc-item"><span class="toc-num" style="background:rgba(199,125,255,0.2);color:var(--accent5)">১০</span>ফাংশন</a>
+      <a href="#s11" class="toc-item"><span class="toc-num" style="background:rgba(255,217,61,0.2);color:var(--accent3)">১১</span>লিস্ট</a>
+      <a href="#s12" class="toc-item"><span class="toc-num" style="background:rgba(255,154,60,0.2);color:var(--accent6)">১২</span>টাপল</a>
+      <a href="#s13" class="toc-item"><span class="toc-num" style="background:rgba(0,212,255,0.2);color:var(--accent1)">১৩</span>ডিকশনারি</a>
+      <a href="#s14" class="toc-item"><span class="toc-num" style="background:rgba(107,203,119,0.2);color:var(--accent4)">১৪</span>সেট</a>
+      <a href="#s15" class="toc-item"><span class="toc-num" style="background:rgba(199,125,255,0.2);color:var(--accent5)">১৫</span>স্ট্রিং</a>
+      <a href="#s16" class="toc-item"><span class="toc-num" style="background:rgba(255,107,107,0.2);color:var(--accent2)">১৬</span>OOP/ক্লাস</a>
+      <a href="#s17" class="toc-item"><span class="toc-num" style="background:rgba(255,217,61,0.2);color:var(--accent3)">১৭</span>ফাইল হ্যান্ডলিং</a>
+      <a href="#s18" class="toc-item"><span class="toc-num" style="background:rgba(255,154,60,0.2);color:var(--accent6)">১৮</span>Error Handling</a>
+      <a href="#s19" class="toc-item"><span class="toc-num" style="background:rgba(0,212,255,0.2);color:var(--accent1)">১৯</span>মডিউল</a>
+      <a href="#s20" class="toc-item"><span class="toc-num" style="background:rgba(107,203,119,0.2);color:var(--accent4)">২০</span>Comprehension</a>
+      <a href="https://python-part-2.vercel.app/" class="toc-item"><span class="toc-num" style="background:rgba(107,203,119,0.2);color:var(--accent4)">২১</span>part-2</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===== SECTION 1: Python কী? ===== -->
+<div class="section" id="s1">
+  <div class="section-card">
+    <div class="section-header sh-blue">
+      <span class="section-icon">🐍</span>
+      <div>
+        <div class="section-title" style="color:var(--accent1)">Python কী? (What is Python?)</div>
+        <div style="color:var(--text2);font-size:0.85rem">সবচেয়ে সহজ ও জনপ্রিয় প্রোগ্রামিং ভাষা</div>
+      </div>
+      <div class="section-num">01</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-blue">
+        <strong>Python</strong> হলো একটি <strong>প্রোগ্রামিং ভাষা (Programming Language)</strong> — মানে কম্পিউটারকে নির্দেশ দেওয়ার ভাষা।
+        ঠিক যেমন আমরা বাংলায় কথা বলি, তেমনি কম্পিউটারকে Python-এ নির্দেশ দিই। Python তৈরি করেছিলেন <strong>Guido van Rossum</strong> ১৯৯১ সালে। এটি পড়তে ও লিখতে খুবই সহজ — অনেকটা ইংরেজির মতো!
+      </div>
+
+      <div class="card-grid">
+        <div class="mini-card">
+          <span class="mc-icon">🤖</span>
+          <div class="mc-title" style="color:var(--accent5)">AI & ML</div>
+          <div class="mc-desc">কৃত্রিম বুদ্ধিমত্তা তৈরিতে</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">🌐</span>
+          <div class="mc-title" style="color:var(--accent1)">Web Development</div>
+          <div class="mc-desc">ওয়েবসাইট তৈরিতে</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">📊</span>
+          <div class="mc-title" style="color:var(--accent3)">Data Science</div>
+          <div class="mc-desc">ডেটা বিশ্লেষণে</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">🎮</span>
+          <div class="mc-title" style="color:var(--accent2)">Game Dev</div>
+          <div class="mc-desc">গেম তৈরিতে</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">🔐</span>
+          <div class="mc-title" style="color:var(--accent6)">Cybersecurity</div>
+          <div class="mc-desc">নিরাপত্তা বিশেষজ্ঞদের</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">🤖</span>
+          <div class="mc-title" style="color:var(--accent4)">Automation</div>
+          <div class="mc-desc">কাজ স্বয়ংক্রিয় করতে</div>
+        </div>
+      </div>
+
+      <div class="info-box info-tip">
+        <span class="info-icon">💡</span>
+        <div><strong>মনে রাখো:</strong> Python শেখা মানে কম্পিউটারের সাথে কথা বলতে শেখা! এটি বিশ্বের সবচেয়ে জনপ্রিয় ভাষা — Google, Instagram, YouTube সবাই Python ব্যবহার করে!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 2: INSTALLATION ===== -->
+<div class="section" id="s2">
+  <div class="section-card">
+    <div class="section-header sh-green">
+      <span class="section-icon">⚙️</span>
+      <div>
+        <div class="section-title" style="color:var(--accent4)">Python ইনস্টল করা</div>
+        <div style="color:var(--text2);font-size:0.85rem">কম্পিউটারে Python চালু করার ধাপসমূহ</div>
+      </div>
+      <div class="section-num">02</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-green">
+        Python ব্যবহার করতে হলে প্রথমে এটি কম্পিউটারে ইনস্টল করতে হবে। এরপর একটি <strong>Code Editor</strong> লাগবে যেখানে আমরা কোড লিখব।
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num" style="background:rgba(107,203,119,0.2);color:var(--accent4)">১</div>
+          <div class="step-body">
+            <div class="step-title">Python ডাউনলোড করো</div>
+            <div class="step-desc">🌐 <strong>python.org</strong> ওয়েবসাইটে যাও → "Download Python" বাটনে ক্লিক করো → ইনস্টল করো। ইনস্টলের সময় <strong>"Add Python to PATH"</strong> টিক দিতে ভুলো না!</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:rgba(0,212,255,0.2);color:var(--accent1)">২</div>
+          <div class="step-body">
+            <div class="step-title">VS Code ডাউনলোড করো (Code Editor)</div>
+            <div class="step-desc">🔵 <strong>code.visualstudio.com</strong> থেকে VS Code ডাউনলোড করো। এটি সবচেয়ে ভালো code editor। ইনস্টলের পর Python Extension যোগ করো।</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:rgba(255,217,61,0.2);color:var(--accent3)">৩</div>
+          <div class="step-body">
+            <div class="step-title">অথবা Online Python ব্যবহার করো</div>
+            <div class="step-desc">🌟 কোনো ইনস্টল ছাড়াই কোড লিখতে পারো: <strong>replit.com</strong> বা <strong>programiz.com/python-programming/online-compiler</strong> — সরাসরি Browser-এ!</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:rgba(255,107,107,0.2);color:var(--accent2)">৪</div>
+          <div class="step-body">
+            <div class="step-title">Python চালু আছে কিনা দেখো</div>
+            <div class="step-desc">Command Prompt বা Terminal খুলে টাইপ করো: <span class="hl hl-b">python --version</span> → যদি <span class="hl hl-g">Python 3.x.x</span> দেখায় তাহলে সফল!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box info-warn">
+        <span class="info-icon">⚠️</span>
+        <div><strong>গুরুত্বপূর্ণ:</strong> আমরা সবসময় <strong>Python 3</strong> ব্যবহার করব। Python 2 অনেক পুরনো এবং এখন আর সাপোর্ট নেই।</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 3: FIRST PROGRAM ===== -->
+<div class="section" id="s3">
+  <div class="section-card">
+    <div class="section-header sh-yellow">
+      <span class="section-icon">🎉</span>
+      <div>
+        <div class="section-title" style="color:var(--accent3)">প্রথম প্রোগ্রাম (First Program)</div>
+        <div style="color:var(--text2);font-size:0.85rem">Hello World — সবার প্রথম কোড!</div>
+      </div>
+      <div class="section-num">03</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-yellow">
+        প্রতিটি প্রোগ্রামার জীবনে প্রথম কোড হলো <strong>"Hello, World!"</strong> — এটি স্ক্রিনে কিছু লেখা দেখানো। Python-এ এটি মাত্র <strong>একটি লাইনে</strong> লেখা যায়!
+      </div>
+
+      <div class="sub-heading">🖨️ print() — স্ক্রিনে কিছু দেখানো</div>
+      <p style="color:var(--text2);font-size:0.93rem;margin-bottom:14px">
+        <span class="hl hl-b">print()</span> হলো Python-এর সবচেয়ে বেশি ব্যবহৃত command। এটি যা লিখবে তা স্ক্রিনে দেখাবে।
+      </p>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># এটি আমার প্রথম Python প্রোগ্রাম!</span>
+<span class="cm"># '#' দিয়ে শুরু হওয়া লাইন হলো Comment — কম্পিউটার এটি পড়ে না</span>
+
+<span class="fn">print</span><span class="pn">(</span><span class="st">"Hello, World!"</span><span class="pn">)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"আমি Python শিখছি!"</span><span class="pn">)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"আমার নাম Pavel"</span><span class="pn">)</span>
+
+<span class="cm"># সংখ্যাও print করা যায়</span>
+<span class="fn">print</span><span class="pn">(</span><span class="nm">100</span><span class="pn">)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="nm">3.14</span><span class="pn">)</span>
+
+<span class="cm"># একাধিক জিনিস একসাথে print</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"আমার বয়স:"</span><span class="pn">,</span> <span class="nm">20</span><span class="pn">)</span>
+
+<span class="cm"># খালি লাইন print করা</span>
+<span class="fn">print</span><span class="pn">()</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"এটি নতুন লাইনে"</span><span class="pn">)</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-label">▶ OUTPUT</div>
+        <div class="output-text">Hello, World!
+আমি Python শিখছি!
+আমার নাম Pavel
+100
+3.14
+আমার বয়স: 20
+
+এটি নতুন লাইনে</div>
+      </div>
+
+      <div class="info-box info-note">
+        <span class="info-icon">📝</span>
+        <div><strong>Comments (#):</strong> কোডে <span class="hl hl-b">#</span> দিয়ে শুরু করলে সেটি Comment — এটি কম্পিউটার ignore করে। আমরা নিজেদের জন্য নোট লিখতে Comment ব্যবহার করি।</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 4: VARIABLES ===== -->
+<div class="section" id="s4">
+  <div class="section-card">
+    <div class="section-header sh-red">
+      <span class="section-icon">📦</span>
+      <div>
+        <div class="section-title" style="color:var(--accent2)">ভেরিয়েবল (Variable)</div>
+        <div style="color:var(--text2);font-size:0.85rem">তথ্য সংরক্ষণ করার বাক্স</div>
+      </div>
+      <div class="section-num">04</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-red">
+        <strong>Variable</strong> হলো একটি নামের বাক্স যেখানে আমরা কোনো তথ্য (data) রাখি। যেমন — একটি বাক্সের গায়ে লেখা আছে "name" এবং ভেতরে আছে "Pavel"।
+        Python-এ variable তৈরি করতে <strong>= (equal sign)</strong> ব্যবহার করা হয়।
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># Variable তৈরি করা</span>
+<span class="va">name</span> <span class="op">=</span> <span class="st">"Pavel"</span>          <span class="cm"># name নামের বাক্সে "Pavel" রাখলাম</span>
+<span class="va">age</span> <span class="op">=</span> <span class="nm">20</span>               <span class="cm"># age বাক্সে 20 রাখলাম</span>
+<span class="va">height</span> <span class="op">=</span> <span class="nm">5.8</span>           <span class="cm"># height বাক্সে 5.8 রাখলাম</span>
+<span class="va">is_student</span> <span class="op">=</span> <span class="kw">True</span>     <span class="cm"># হ্যাঁ বা না — True মানে হ্যাঁ</span>
+
+<span class="cm"># Variable ব্যবহার করা</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">name</span><span class="pn">)</span>             <span class="cm"># Pavel</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">age</span><span class="pn">)</span>              <span class="cm"># 20</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"নাম:"</span><span class="pn">,</span> <span class="va">name</span><span class="pn">)</span>    <span class="cm"># নাম: Pavel</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"বয়স:"</span><span class="pn">,</span> <span class="va">age</span><span class="pn">)</span>    <span class="cm"># বয়স: 20</span>
+
+<span class="cm"># Variable পরিবর্তন করা যায়</span>
+<span class="va">age</span> <span class="op">=</span> <span class="nm">21</span>               <span class="cm"># বয়স বদলে গেল</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"নতুন বয়স:"</span><span class="pn">,</span> <span class="va">age</span><span class="pn">)</span>
+
+<span class="cm"># একসাথে অনেক variable তৈরি</span>
+<span class="va">x</span><span class="pn">,</span> <span class="va">y</span><span class="pn">,</span> <span class="va">z</span> <span class="op">=</span> <span class="nm">10</span><span class="pn">,</span> <span class="nm">20</span><span class="pn">,</span> <span class="nm">30</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">x</span><span class="pn">,</span> <span class="va">y</span><span class="pn">,</span> <span class="va">z</span><span class="pn">)</span>         <span class="cm"># 10 20 30</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-label">▶ OUTPUT</div>
+        <div class="output-text">Pavel
+20
+নাম: Pavel
+বয়স: 20
+নতুন বয়স: 21
+10 20 30</div>
+      </div>
+
+      <div class="sub-heading">📏 Variable নামের নিয়ম</div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>✅ সঠিক নাম</th><th>❌ ভুল নাম</th><th>কারণ</th></tr>
+          <tr><td class="td-code">my_name</td><td class="td-code">my-name</td><td>হাইফেন (-) ব্যবহার করা যাবে না</td></tr>
+          <tr><td class="td-code">name1</td><td class="td-code">1name</td><td>সংখ্যা দিয়ে শুরু করা যাবে না</td></tr>
+          <tr><td class="td-code">_score</td><td class="td-code">my score</td><td>মাঝে space দেওয়া যাবে না</td></tr>
+          <tr><td class="td-code">total_marks</td><td class="td-code">for</td><td>for, if, while — এগুলো Python-এর reserved keyword</td></tr>
+        </table>
+      </div>
+
+      <div class="info-box info-tip">
+        <span class="info-icon">💡</span>
+        <div><strong>ভালো অভ্যাস:</strong> Variable-এর নাম অর্থপূর্ণ রাখো। যেমন <span class="hl hl-g">student_name</span> — <span class="hl hl-r">sn</span> নয়। এতে code পড়তে সহজ হয়।</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 5: DATA TYPES ===== -->
+<div class="section" id="s5">
+  <div class="section-card">
+    <div class="section-header sh-purple">
+      <span class="section-icon">🎭</span>
+      <div>
+        <div class="section-title" style="color:var(--accent5)">ডেটা টাইপ (Data Types)</div>
+        <div style="color:var(--text2);font-size:0.85rem">তথ্যের বিভিন্ন ধরন</div>
+      </div>
+      <div class="section-num">05</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-purple">
+        Python-এ বিভিন্ন ধরনের তথ্য থাকে। যেমন — সংখ্যা, লেখা, হ্যাঁ/না ইত্যাদি। এদেরকে <strong>Data Type</strong> বলে। Python নিজেই বুঝে নেয় কোন তথ্য কোন ধরনের!
+      </div>
+
+      <div class="card-grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
+        <div class="mini-card">
+          <span class="mc-icon">🔢</span>
+          <div class="mc-title" style="color:var(--accent1)">int</div>
+          <div class="mc-desc">পূর্ণ সংখ্যা<br>যেমন: 5, -3, 100</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">🔣</span>
+          <div class="mc-title" style="color:var(--accent3)">float</div>
+          <div class="mc-desc">দশমিক সংখ্যা<br>যেমন: 3.14, -2.5</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">📝</span>
+          <div class="mc-title" style="color:var(--accent4)">str</div>
+          <div class="mc-desc">লেখা/টেক্সট<br>যেমন: "Pavel"</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">☯️</span>
+          <div class="mc-title" style="color:var(--accent2)">bool</div>
+          <div class="mc-desc">সত্য/মিথ্যা<br>True / False</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">❌</span>
+          <div class="mc-title" style="color:var(--text2)">None</div>
+          <div class="mc-desc">কিছুই নেই<br>খালি/শূন্য</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">📋</span>
+          <div class="mc-title" style="color:var(--accent5)">list</div>
+          <div class="mc-desc">তালিকা<br>[1, 2, 3]</div>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># int — পূর্ণ সংখ্যা (decimal point নেই)</span>
+<span class="va">marks</span> <span class="op">=</span> <span class="nm">95</span>
+<span class="va">temperature</span> <span class="op">=</span> <span class="op">-</span><span class="nm">5</span>
+<span class="va">population</span> <span class="op">=</span> <span class="nm">170000000</span>
+
+<span class="cm"># float — দশমিক সংখ্যা</span>
+<span class="va">height</span> <span class="op">=</span> <span class="nm">5.8</span>
+<span class="va">pi</span> <span class="op">=</span> <span class="nm">3.14159</span>
+<span class="va">price</span> <span class="op">=</span> <span class="nm">49.99</span>
+
+<span class="cm"># str (string) — লেখা (quotes-এর মধ্যে)</span>
+<span class="va">name</span> <span class="op">=</span> <span class="st">"Pavel"</span>
+<span class="va">city</span> <span class="op">=</span> <span class="st">'Dhaka'</span>            <span class="cm"># single quote-ও চলে</span>
+<span class="va">message</span> <span class="op">=</span> <span class="st">"""এটি
+একটি বড়
+message"""</span>               <span class="cm"># triple quotes দিয়ে বহু লাইন</span>
+
+<span class="cm"># bool — True অথবা False (শুধু এই দুটো মান)</span>
+<span class="va">is_student</span> <span class="op">=</span> <span class="kw">True</span>
+<span class="va">has_job</span> <span class="op">=</span> <span class="kw">False</span>
+
+<span class="cm"># None — কোনো মান নেই</span>
+<span class="va">result</span> <span class="op">=</span> <span class="kw">None</span>
+
+<span class="cm"># type() দিয়ে data type দেখা যায়</span>
+<span class="fn">print</span><span class="pn">(</span><span class="bi">type</span><span class="pn">(</span><span class="va">marks</span><span class="pn">))</span>         <span class="cm"># &lt;class 'int'&gt;</span>
+<span class="fn">print</span><span class="pn">(</span><span class="bi">type</span><span class="pn">(</span><span class="va">height</span><span class="pn">))</span>        <span class="cm"># &lt;class 'float'&gt;</span>
+<span class="fn">print</span><span class="pn">(</span><span class="bi">type</span><span class="pn">(</span><span class="va">name</span><span class="pn">))</span>          <span class="cm"># &lt;class 'str'&gt;</span>
+<span class="fn">print</span><span class="pn">(</span><span class="bi">type</span><span class="pn">(</span><span class="va">is_student</span><span class="pn">))</span>   <span class="cm"># &lt;class 'bool'&gt;</span>
+
+<span class="cm"># Type Conversion — এক type থেকে অন্য type-এ রূপান্তর</span>
+<span class="va">x</span> <span class="op">=</span> <span class="st">"100"</span>               <span class="cm"># এটি string</span>
+<span class="va">y</span> <span class="op">=</span> <span class="bi">int</span><span class="pn">(</span><span class="va">x</span><span class="pn">)</span>              <span class="cm"># এখন int হলো</span>
+<span class="va">z</span> <span class="op">=</span> <span class="bi">float</span><span class="pn">(</span><span class="va">y</span><span class="pn">)</span>           <span class="cm"># এখন float হলো</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">y</span><span class="pn">,</span> <span class="va">z</span><span class="pn">)</span>             <span class="cm"># 100  100.0</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-label">▶ OUTPUT</div>
+        <div class="output-text">&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;
+&lt;class 'bool'&gt;
+100  100.0</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 6: OPERATORS ===== -->
+<div class="section" id="s6">
+  <div class="section-card">
+    <div class="section-header sh-orange">
+      <span class="section-icon">🧮</span>
+      <div>
+        <div class="section-title" style="color:var(--accent6)">অপারেটর (Operators)</div>
+        <div style="color:var(--text2);font-size:0.85rem">গণনা ও তুলনা করার চিহ্ন</div>
+      </div>
+      <div class="section-num">06</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-orange">
+        <strong>Operators</strong> হলো গণনা বা তুলনা করার চিহ্ন। যেমন গণিতে +, -, ×, ÷ ব্যবহার করি। Python-এও এরকম অনেক operator আছে।
+      </div>
+
+      <div class="sub-heading">➕ Arithmetic Operators (গণনা)</div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Operator</th><th>নাম</th><th>উদাহরণ</th><th>ফলাফল</th></tr>
+          <tr><td class="td-code">+</td><td>যোগ</td><td class="td-code">10 + 3</td><td class="td-out">13</td></tr>
+          <tr><td class="td-code">-</td><td>বিয়োগ</td><td class="td-code">10 - 3</td><td class="td-out">7</td></tr>
+          <tr><td class="td-code">*</td><td>গুণ</td><td class="td-code">10 * 3</td><td class="td-out">30</td></tr>
+          <tr><td class="td-code">/</td><td>ভাগ (দশমিক)</td><td class="td-code">10 / 3</td><td class="td-out">3.333...</td></tr>
+          <tr><td class="td-code">//</td><td>ভাগ (পূর্ণ সংখ্যা)</td><td class="td-code">10 // 3</td><td class="td-out">3</td></tr>
+          <tr><td class="td-code">%</td><td>ভাগশেষ (Modulus)</td><td class="td-code">10 % 3</td><td class="td-out">1</td></tr>
+          <tr><td class="td-code">**</td><td>পাওয়ার (ঘাত)</td><td class="td-code">2 ** 10</td><td class="td-out">1024</td></tr>
+        </table>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — Arithmetic</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="va">a</span> <span class="op">=</span> <span class="nm">15</span>
+<span class="va">b</span> <span class="op">=</span> <span class="nm">4</span>
+
+<span class="fn">print</span><span class="pn">(</span><span class="st">"যোগ:"</span><span class="pn">,</span> <span class="va">a</span> <span class="op">+</span> <span class="va">b</span><span class="pn">)</span>      <span class="cm"># 19</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"বিয়োগ:"</span><span class="pn">,</span> <span class="va">a</span> <span class="op">-</span> <span class="va">b</span><span class="pn">)</span>    <span class="cm"># 11</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"গুণ:"</span><span class="pn">,</span> <span class="va">a</span> <span class="op">*</span> <span class="va">b</span><span class="pn">)</span>      <span class="cm"># 60</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"ভাগ:"</span><span class="pn">,</span> <span class="va">a</span> <span class="op">/</span> <span class="va">b</span><span class="pn">)</span>      <span class="cm"># 3.75</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"পূর্ণ ভাগ:"</span><span class="pn">,</span> <span class="va">a</span> <span class="op">//</span> <span class="va">b</span><span class="pn">)</span> <span class="cm"># 3</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"ভাগশেষ:"</span><span class="pn">,</span> <span class="va">a</span> <span class="op">%</span> <span class="va">b</span><span class="pn">)</span>  <span class="cm"># 3  (15 = 4×3 + 3)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"পাওয়ার:"</span><span class="pn">,</span> <span class="nm">2</span> <span class="op">**</span> <span class="nm">8</span><span class="pn">)</span>  <span class="cm"># 256</span>
+
+<span class="cm"># Assignment Operators (সংক্ষিপ্ত লেখা)</span>
+<span class="va">x</span> <span class="op">=</span> <span class="nm">10</span>
+<span class="va">x</span> <span class="op">+=</span> <span class="nm">5</span>   <span class="cm"># x = x + 5  → x এখন 15</span>
+<span class="va">x</span> <span class="op">-=</span> <span class="nm">3</span>   <span class="cm"># x = x - 3  → x এখন 12</span>
+<span class="va">x</span> <span class="op">*=</span> <span class="nm">2</span>   <span class="cm"># x = x * 2  → x এখন 24</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">x</span><span class="pn">)</span>  <span class="cm"># 24</span></pre>
+      </div>
+
+      <div class="sub-heading">⚖️ Comparison Operators (তুলনা) — সবসময় True/False দেয়</div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Operator</th><th>অর্থ</th><th>উদাহরণ</th><th>ফলাফল</th></tr>
+          <tr><td class="td-code">==</td><td>সমান কিনা</td><td class="td-code">5 == 5</td><td class="td-out">True</td></tr>
+          <tr><td class="td-code">!=</td><td>অসমান কিনা</td><td class="td-code">5 != 3</td><td class="td-out">True</td></tr>
+          <tr><td class="td-code">&gt;</td><td>বড় কিনা</td><td class="td-code">10 &gt; 5</td><td class="td-out">True</td></tr>
+          <tr><td class="td-code">&lt;</td><td>ছোট কিনা</td><td class="td-code">3 &lt; 10</td><td class="td-out">True</td></tr>
+          <tr><td class="td-code">&gt;=</td><td>বড় বা সমান</td><td class="td-code">5 &gt;= 5</td><td class="td-out">True</td></tr>
+          <tr><td class="td-code">&lt;=</td><td>ছোট বা সমান</td><td class="td-code">3 &lt;= 3</td><td class="td-out">True</td></tr>
+        </table>
+      </div>
+
+      <div class="sub-heading">🔗 Logical Operators (যৌক্তিক)</div>
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — Logical</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># and — দুটো শর্ত দুটোই True হলে True</span>
+<span class="fn">print</span><span class="pn">(</span><span class="nm">5</span> <span class="op">&gt;</span> <span class="nm">3</span> <span class="kw">and</span> <span class="nm">10</span> <span class="op">&gt;</span> <span class="nm">7</span><span class="pn">)</span>   <span class="cm"># True and True = True</span>
+<span class="fn">print</span><span class="pn">(</span><span class="nm">5</span> <span class="op">&gt;</span> <span class="nm">3</span> <span class="kw">and</span> <span class="nm">2</span> <span class="op">&gt;</span> <span class="nm">7</span><span class="pn">)</span>    <span class="cm"># True and False = False</span>
+
+<span class="cm"># or — যেকোনো একটি True হলে True</span>
+<span class="fn">print</span><span class="pn">(</span><span class="nm">5</span> <span class="op">&gt;</span> <span class="nm">3</span> <span class="kw">or</span> <span class="nm">2</span> <span class="op">&gt;</span> <span class="nm">7</span><span class="pn">)</span>     <span class="cm"># True or False = True</span>
+<span class="fn">print</span><span class="pn">(</span><span class="nm">1</span> <span class="op">&gt;</span> <span class="nm">3</span> <span class="kw">or</span> <span class="nm">2</span> <span class="op">&gt;</span> <span class="nm">7</span><span class="pn">)</span>     <span class="cm"># False or False = False</span>
+
+<span class="cm"># not — উল্টো করে দেয়</span>
+<span class="fn">print</span><span class="pn">(</span><span class="kw">not</span> <span class="kw">True</span><span class="pn">)</span>            <span class="cm"># False</span>
+<span class="fn">print</span><span class="pn">(</span><span class="kw">not</span> <span class="kw">False</span><span class="pn">)</span>           <span class="cm"># True</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 7: INPUT/OUTPUT ===== -->
+<div class="section" id="s7">
+  <div class="section-card">
+    <div class="section-header sh-teal">
+      <span class="section-icon">⌨️</span>
+      <div>
+        <div class="section-title" style="color:var(--accent1)">ইনপুট ও আউটপুট (Input / Output)</div>
+        <div style="color:var(--text2);font-size:0.85rem">ব্যবহারকারীর কাছ থেকে তথ্য নেওয়া</div>
+      </div>
+      <div class="section-num">07</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-blue">
+        <strong>Input</strong> মানে ব্যবহারকারীর কাছ থেকে তথ্য নেওয়া। <strong>Output</strong> মানে স্ক্রিনে কিছু দেখানো।
+        Python-এ <span class="hl hl-b">input()</span> দিয়ে ব্যবহারকারী থেকে তথ্য নেওয়া হয় এবং <span class="hl hl-b">print()</span> দিয়ে দেখানো হয়।
+        <br><br>
+        ⚠️ <strong>গুরুত্বপূর্ণ:</strong> input() সবসময় <strong>string (লেখা)</strong> হিসেবে তথ্য নেয়। সংখ্যার জন্য int() বা float() দিয়ে রূপান্তর করতে হয়!
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># মৌলিক input</span>
+<span class="va">name</span> <span class="op">=</span> <span class="fn">input</span><span class="pn">(</span><span class="st">"তোমার নাম কী? "</span><span class="pn">)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"হ্যালো,"</span><span class="pn">,</span> <span class="va">name</span><span class="pn">)</span>
+
+<span class="cm"># সংখ্যা input — int() দিয়ে রূপান্তর করতে হবে</span>
+<span class="va">age</span> <span class="op">=</span> <span class="bi">int</span><span class="pn">(</span><span class="fn">input</span><span class="pn">(</span><span class="st">"তোমার বয়স কত? "</span><span class="pn">))</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"তুমি"</span><span class="pn">,</span> <span class="va">age</span><span class="pn">,</span> <span class="st">"বছর বয়সী"</span><span class="pn">)</span>
+
+<span class="cm"># দশমিক সংখ্যার জন্য float()</span>
+<span class="va">height</span> <span class="op">=</span> <span class="bi">float</span><span class="pn">(</span><span class="fn">input</span><span class="pn">(</span><span class="st">"তোমার উচ্চতা (ফুটে)? "</span><span class="pn">))</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"উচ্চতা:"</span><span class="pn">,</span> <span class="va">height</span><span class="pn">,</span> <span class="st">"ফুট"</span><span class="pn">)</span>
+
+<span class="cm"># ব্যবহারিক উদাহরণ — দুটো সংখ্যার যোগফল</span>
+<span class="va">num1</span> <span class="op">=</span> <span class="bi">int</span><span class="pn">(</span><span class="fn">input</span><span class="pn">(</span><span class="st">"প্রথম সংখ্যা: "</span><span class="pn">))</span>
+<span class="va">num2</span> <span class="op">=</span> <span class="bi">int</span><span class="pn">(</span><span class="fn">input</span><span class="pn">(</span><span class="st">"দ্বিতীয় সংখ্যা: "</span><span class="pn">))</span>
+<span class="va">total</span> <span class="op">=</span> <span class="va">num1</span> <span class="op">+</span> <span class="va">num2</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"যোগফল ="</span><span class="pn">,</span> <span class="va">total</span><span class="pn">)</span>
+
+<span class="cm"># f-string দিয়ে সুন্দরভাবে print</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">f"নাম: </span><span class="va">{name}</span><span class="st">, বয়স: </span><span class="va">{age}</span><span class="st">"</span><span class="pn">)</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-label">▶ OUTPUT (যদি ব্যবহারকারী "Pavel" ও "20" দেয়)</div>
+        <div class="output-text">তোমার নাম কী? Pavel
+হ্যালো, Pavel
+তোমার বয়স কত? 20
+তুমি 20 বছর বয়সী
+নাম: Pavel, বয়স: 20</div>
+      </div>
+
+      <div class="sub-heading">🎨 f-string — সহজে লেখা format করা</div>
+      <div class="explain ex-green" style="margin-top:0">
+        <strong>f-string</strong> হলো print করার সবচেয়ে সুন্দর পদ্ধতি। শুধু <strong>f"..."</strong> লিখে curly braces <strong>{}</strong> এর মধ্যে variable রাখো।
+      </div>
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — f-string</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="va">name</span> <span class="op">=</span> <span class="st">"Pavel"</span>
+<span class="va">age</span> <span class="op">=</span> <span class="nm">20</span>
+<span class="va">marks</span> <span class="op">=</span> <span class="nm">95.5</span>
+
+<span class="cm"># পুরনো পদ্ধতি (কঠিন)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"নাম: "</span> <span class="op">+</span> <span class="va">name</span> <span class="op">+</span> <span class="st">", বয়স: "</span> <span class="op">+</span> <span class="bi">str</span><span class="pn">(</span><span class="va">age</span><span class="pn">))</span>
+
+<span class="cm"># f-string পদ্ধতি (সহজ ও সুন্দর) ✅</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">f"নাম: </span><span class="va">{name}</span><span class="st"}, বয়স: </span><span class="va">{age}</span><span class="st">"</span><span class="pn">)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">f"</span><span class="va">{name}</span><span class="st"> এর নম্বর: </span><span class="va">{marks}</span><span class="st">%"</span><span class="pn">)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">f"২ + ২ = </span><span class="va">{2+2}</span><span class="st">"</span><span class="pn">)</span>  <span class="cm"># expression-ও লেখা যায়!</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">f"নম্বর দুই দশমিক পর্যন্ত: </span><span class="va">{marks:.2f}</span><span class="st">"</span><span class="pn">)</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 8: CONDITIONAL ===== -->
+<div class="section" id="s8">
+  <div class="section-card">
+    <div class="section-header sh-green">
+      <span class="section-icon">🔀</span>
+      <div>
+        <div class="section-title" style="color:var(--accent4)">শর্তমূলক বিবৃতি (if / elif / else)</div>
+        <div style="color:var(--text2);font-size:0.85rem">সিদ্ধান্ত নেওয়ার প্রক্রিয়া</div>
+      </div>
+      <div class="section-num">08</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-green">
+        বাস্তব জীবনে আমরা শর্ত দেখে সিদ্ধান্ত নিই — "যদি বৃষ্টি হয়, তাহলে ছাতা নেব।" Python-এও একইভাবে <strong>if/elif/else</strong> দিয়ে শর্ত দেখে সিদ্ধান্ত নেওয়া হয়।
+      </div>
+
+      <div class="flow" style="flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:20px 0">
+        <div class="flow-box" style="background:rgba(0,212,255,0.1);border:1px solid var(--accent1);color:var(--accent1)">শুরু</div>
+        <div style="color:var(--text2);font-size:1.5rem">→</div>
+        <div class="flow-box" style="background:rgba(255,217,61,0.1);border:1px solid var(--accent3);color:var(--accent3)">if শর্ত?</div>
+        <div style="color:var(--text2);font-size:1.5rem">→</div>
+        <div class="flow-box" style="background:rgba(107,203,119,0.1);border:1px solid var(--accent4);color:var(--accent4)">True → কাজ করো</div>
+        <div style="color:var(--text2);font-size:1.5rem">→</div>
+        <div class="flow-box" style="background:rgba(255,107,107,0.1);border:1px solid var(--accent2);color:var(--accent2)">False → else</div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># মৌলিক if-else</span>
+<span class="va">age</span> <span class="op">=</span> <span class="nm">18</span>
+
+<span class="kw">if</span> <span class="va">age</span> <span class="op">&gt;=</span> <span class="nm">18</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"তুমি প্রাপ্তবয়স্ক"</span><span class="pn">)</span>    <span class="cm"># 4 টি space দিয়ে indent করতে হবে!</span>
+<span class="kw">else</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"তুমি অপ্রাপ্তবয়স্ক"</span><span class="pn">)</span>
+
+<span class="cm"># if - elif - else (অনেক শর্ত)</span>
+<span class="va">marks</span> <span class="op">=</span> <span class="nm">85</span>
+
+<span class="kw">if</span> <span class="va">marks</span> <span class="op">&gt;=</span> <span class="nm">90</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"গ্রেড: A+"</span><span class="pn">)</span>
+<span class="kw">elif</span> <span class="va">marks</span> <span class="op">&gt;=</span> <span class="nm">80</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"গ্রেড: A"</span><span class="pn">)</span>
+<span class="kw">elif</span> <span class="va">marks</span> <span class="op">&gt;=</span> <span class="nm">70</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"গ্রেড: B"</span><span class="pn">)</span>
+<span class="kw">elif</span> <span class="va">marks</span> <span class="op">&gt;=</span> <span class="nm">60</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"গ্রেড: C"</span><span class="pn">)</span>
+<span class="kw">else</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"ফেল"</span><span class="pn">)</span>
+
+<span class="cm"># Nested if (if-এর ভেতরে if)</span>
+<span class="va">num</span> <span class="op">=</span> <span class="nm">15</span>
+<span class="kw">if</span> <span class="va">num</span> <span class="op">&gt;</span> <span class="nm">0</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"ধনাত্মক সংখ্যা"</span><span class="pn">)</span>
+    <span class="kw">if</span> <span class="va">num</span> <span class="op">%</span> <span class="nm">2</span> <span class="op">==</span> <span class="nm">0</span><span class="pn">:</span>
+        <span class="fn">print</span><span class="pn">(</span><span class="st">"জোড় সংখ্যা"</span><span class="pn">)</span>
+    <span class="kw">else</span><span class="pn">:</span>
+        <span class="fn">print</span><span class="pn">(</span><span class="st">"বিজোড় সংখ্যা"</span><span class="pn">)</span>
+<span class="kw">else</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"ঋণাত্মক সংখ্যা"</span><span class="pn">)</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-label">▶ OUTPUT</div>
+        <div class="output-text">তুমি প্রাপ্তবয়স্ক
+গ্রেড: A
+ধনাত্মক সংখ্যা
+বিজোড় সংখ্যা</div>
+      </div>
+
+      <div class="info-box info-warn">
+        <span class="info-icon">⚠️</span>
+        <div><strong>Indentation (ইন্ডেন্টেশন) খুবই গুরুত্বপূর্ণ!</strong> if/else-এর পরে যে code চলবে সেটি <strong>4 টি space</strong> দিয়ে ভেতরে লিখতে হবে। Python-এ indentation না থাকলে Error আসে!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 9: LOOPS ===== -->
+<div class="section" id="s9">
+  <div class="section-card">
+    <div class="section-header sh-red">
+      <span class="section-icon">🔁</span>
+      <div>
+        <div class="section-title" style="color:var(--accent2)">লুপ (Loops)</div>
+        <div style="color:var(--text2);font-size:0.85rem">একই কাজ বারবার করা — for ও while</div>
+      </div>
+      <div class="section-num">09</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-red">
+        একই কাজ বারবার করতে হলে <strong>Loop</strong> ব্যবহার করি। যেমন ১ থেকে ১০০ পর্যন্ত print করতে হলে ১০০টি print() না লিখে একটি loop লিখলেই হয়!
+        Python-এ দুটি loop আছে: <strong>for loop</strong> ও <strong>while loop</strong>।
+      </div>
+
+      <div class="sub-heading">🔄 for loop — নির্দিষ্ট সংখ্যকবার</div>
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — for loop</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># range() — সংখ্যার পরিসর তৈরি করে</span>
+<span class="cm"># range(5) মানে 0,1,2,3,4</span>
+<span class="kw">for</span> <span class="va">i</span> <span class="kw">in</span> <span class="fn">range</span><span class="pn">(</span><span class="nm">5</span><span class="pn">):</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">f"সংখ্যা: </span><span class="va">{i}</span><span class="st">"</span><span class="pn">)</span>
+
+<span class="cm"># range(1, 6) মানে 1,2,3,4,5</span>
+<span class="kw">for</span> <span class="va">i</span> <span class="kw">in</span> <span class="fn">range</span><span class="pn">(</span><span class="nm">1</span><span class="pn">,</span> <span class="nm">6</span><span class="pn">):</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">f"</span><span class="va">{i}</span><span class="st"> × 5 = </span><span class="va">{i*5}</span><span class="st">"</span><span class="pn">)</span>
+
+<span class="cm"># range(1, 11, 2) মানে 1,3,5,7,9 (২ step)</span>
+<span class="kw">for</span> <span class="va">i</span> <span class="kw">in</span> <span class="fn">range</span><span class="pn">(</span><span class="nm">1</span><span class="pn">,</span> <span class="nm">11</span><span class="pn">,</span> <span class="nm">2</span><span class="pn">):</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="va">i</span><span class="pn">,</span> <span class="va">end</span><span class="op">=</span><span class="st">" "</span><span class="pn">)</span>       <span class="cm"># end=" " মানে নতুন লাইনে যাবে না</span>
+<span class="fn">print</span><span class="pn">()</span>  <span class="cm"># খালি লাইন</span>
+
+<span class="cm"># list-এর প্রতিটি element-এর জন্য</span>
+<span class="va">fruits</span> <span class="op">=</span> <span class="pn">[</span><span class="st">"আম"</span><span class="pn">,</span> <span class="st">"কলা"</span><span class="pn">,</span> <span class="st">"আনারস"</span><span class="pn">,</span> <span class="st">"লিচু"</span><span class="pn">]</span>
+<span class="kw">for</span> <span class="va">fruit</span> <span class="kw">in</span> <span class="va">fruits</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">f"ফল: </span><span class="va">{fruit}</span><span class="st">"</span><span class="pn">)</span>
+
+<span class="cm"># string-এর প্রতিটি অক্ষরের জন্য</span>
+<span class="kw">for</span> <span class="va">char</span> <span class="kw">in</span> <span class="st">"Python"</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="va">char</span><span class="pn">,</span> <span class="va">end</span><span class="op">=</span><span class="st">"-"</span><span class="pn">)</span>  <span class="cm"># P-y-t-h-o-n-</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-label">▶ OUTPUT</div>
+        <div class="output-text">সংখ্যা: 0
+সংখ্যা: 1
+... (0 থেকে 4 পর্যন্ত)
+1 × 5 = 5
+2 × 5 = 10
+... 
+1 3 5 7 9
+ফল: আম
+ফল: কলা
+ফল: আনারস
+ফল: লিচু
+P-y-t-h-o-n-</div>
+      </div>
+
+      <div class="sub-heading">🔄 while loop — শর্ত সত্য থাকলে চলবে</div>
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — while loop</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># while — শর্ত True থাকলে loop চলতে থাকে</span>
+<span class="va">count</span> <span class="op">=</span> <span class="nm">1</span>
+<span class="kw">while</span> <span class="va">count</span> <span class="op">&lt;=</span> <span class="nm">5</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">f"গণনা: </span><span class="va">{count}</span><span class="st">"</span><span class="pn">)</span>
+    <span class="va">count</span> <span class="op">+=</span> <span class="nm">1</span>            <span class="cm"># এটি না দিলে infinite loop হবে!</span>
+
+<span class="cm"># break — loop থামিয়ে দেয়</span>
+<span class="kw">for</span> <span class="va">i</span> <span class="kw">in</span> <span class="fn">range</span><span class="pn">(</span><span class="nm">10</span><span class="pn">):</span>
+    <span class="kw">if</span> <span class="va">i</span> <span class="op">==</span> <span class="nm">5</span><span class="pn">:</span>
+        <span class="kw">break</span>             <span class="cm"># 5 হলেই থামবে</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="va">i</span><span class="pn">,</span> <span class="va">end</span><span class="op">=</span><span class="st">" "</span><span class="pn">)</span>     <span class="cm"># 0 1 2 3 4</span>
+
+<span class="cm"># continue — এই iteration skip করে পরেরটায় যায়</span>
+<span class="kw">for</span> <span class="va">i</span> <span class="kw">in</span> <span class="fn">range</span><span class="pn">(</span><span class="nm">6</span><span class="pn">):</span>
+    <span class="kw">if</span> <span class="va">i</span> <span class="op">==</span> <span class="nm">3</span><span class="pn">:</span>
+        <span class="kw">continue</span>          <span class="cm"># 3 skip হবে</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="va">i</span><span class="pn">,</span> <span class="va">end</span><span class="op">=</span><span class="st">" "</span><span class="pn">)</span>     <span class="cm"># 0 1 2 4 5</span>
+
+<span class="cm"># ব্যবহারিক উদাহরণ — গুণের নামতা</span>
+<span class="va">n</span> <span class="op">=</span> <span class="nm">7</span>
+<span class="kw">for</span> <span class="va">i</span> <span class="kw">in</span> <span class="fn">range</span><span class="pn">(</span><span class="nm">1</span><span class="pn">,</span> <span class="nm">11</span><span class="pn">):</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">f"</span><span class="va">{n}</span><span class="st"> × </span><span class="va">{i}</span><span class="st"> = </span><span class="va">{n*i}</span><span class="st">"</span><span class="pn">)</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 10: FUNCTIONS ===== -->
+<div class="section" id="s10">
+  <div class="section-card">
+    <div class="section-header sh-purple">
+      <span class="section-icon">⚡</span>
+      <div>
+        <div class="section-title" style="color:var(--accent5)">ফাংশন (Function)</div>
+        <div style="color:var(--text2);font-size:0.85rem">কোড পুনরায় ব্যবহার করার পদ্ধতি</div>
+      </div>
+      <div class="section-num">10</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-purple">
+        <strong>Function</strong> হলো একটি code-এর প্যাকেট — একবার লিখলে বারবার ব্যবহার করা যায়।
+        যেমন একটি calculator বানালে যোগ, বিয়োগ, গুণ, ভাগ — প্রতিটি কাজের জন্য আলাদা function বানাই।
+        Function তৈরি করতে <strong>def</strong> keyword ব্যবহার করা হয়।
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — Functions</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># সহজ function তৈরি</span>
+<span class="kw">def</span> <span class="fn">greet</span><span class="pn">():</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"হ্যালো! কেমন আছো?"</span><span class="pn">)</span>
+
+<span class="cm"># function call করা</span>
+<span class="fn">greet</span><span class="pn">()</span>    <span class="cm"># হ্যালো! কেমন আছো?</span>
+<span class="fn">greet</span><span class="pn">()</span>    <span class="cm"># আবার call করা যায়!</span>
+
+<span class="cm"># Parameter সহ function</span>
+<span class="kw">def</span> <span class="fn">greet_person</span><span class="pn">(</span><span class="va">name</span><span class="pn">):</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">f"হ্যালো, </span><span class="va">{name}</span><span class="st">! কেমন আছো?"</span><span class="pn">)</span>
+
+<span class="fn">greet_person</span><span class="pn">(</span><span class="st">"Pavel"</span><span class="pn">)</span>
+<span class="fn">greet_person</span><span class="pn">(</span><span class="st">"রাকিব"</span><span class="pn">)</span>
+
+<span class="cm"># Return — ফলাফল ফেরত দেওয়া</span>
+<span class="kw">def</span> <span class="fn">add</span><span class="pn">(</span><span class="va">a</span><span class="pn">,</span> <span class="va">b</span><span class="pn">):</span>
+    <span class="va">result</span> <span class="op">=</span> <span class="va">a</span> <span class="op">+</span> <span class="va">b</span>
+    <span class="kw">return</span> <span class="va">result</span>           <span class="cm"># ফলাফল ফেরত পাঠাও</span>
+
+<span class="va">total</span> <span class="op">=</span> <span class="fn">add</span><span class="pn">(</span><span class="nm">10</span><span class="pn">,</span> <span class="nm">20</span><span class="pn">)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"যোগফল:"</span><span class="pn">,</span> <span class="va">total</span><span class="pn">)</span>   <span class="cm"># 30</span>
+
+<span class="cm"># Default parameter</span>
+<span class="kw">def</span> <span class="fn">power</span><span class="pn">(</span><span class="va">base</span><span class="pn">,</span> <span class="va">exp</span><span class="op">=</span><span class="nm">2</span><span class="pn">):</span>    <span class="cm"># exp-এর default 2</span>
+    <span class="kw">return</span> <span class="va">base</span> <span class="op">**</span> <span class="va">exp</span>
+
+<span class="fn">print</span><span class="pn">(</span><span class="fn">power</span><span class="pn">(</span><span class="nm">5</span><span class="pn">))</span>           <span class="cm"># 25  (5²)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="fn">power</span><span class="pn">(</span><span class="nm">2</span><span class="pn">,</span> <span class="nm">10</span><span class="pn">))</span>       <span class="cm"># 1024 (2¹⁰)</span>
+
+<span class="cm"># একটি সম্পূর্ণ Calculator function</span>
+<span class="kw">def</span> <span class="fn">calculator</span><span class="pn">(</span><span class="va">a</span><span class="pn">,</span> <span class="va">b</span><span class="pn">,</span> <span class="va">operation</span><span class="pn">):</span>
+    <span class="kw">if</span> <span class="va">operation</span> <span class="op">==</span> <span class="st">"+"</span><span class="pn">:</span>
+        <span class="kw">return</span> <span class="va">a</span> <span class="op">+</span> <span class="va">b</span>
+    <span class="kw">elif</span> <span class="va">operation</span> <span class="op">==</span> <span class="st">"-"</span><span class="pn">:</span>
+        <span class="kw">return</span> <span class="va">a</span> <span class="op">-</span> <span class="va">b</span>
+    <span class="kw">elif</span> <span class="va">operation</span> <span class="op">==</span> <span class="st">"*"</span><span class="pn">:</span>
+        <span class="kw">return</span> <span class="va">a</span> <span class="op">*</span> <span class="va">b</span>
+    <span class="kw">elif</span> <span class="va">operation</span> <span class="op">==</span> <span class="st">"/"</span><span class="pn">:</span>
+        <span class="kw">return</span> <span class="va">a</span> <span class="op">/</span> <span class="va">b</span>
+    <span class="kw">else</span><span class="pn">:</span>
+        <span class="kw">return</span> <span class="st">"অজানা অপারেশন"</span>
+
+<span class="fn">print</span><span class="pn">(</span><span class="fn">calculator</span><span class="pn">(</span><span class="nm">10</span><span class="pn">,</span> <span class="nm">5</span><span class="pn">,</span> <span class="st">"+"</span><span class="pn">))</span>   <span class="cm"># 15</span>
+<span class="fn">print</span><span class="pn">(</span><span class="fn">calculator</span><span class="pn">(</span><span class="nm">10</span><span class="pn">,</span> <span class="nm">5</span><span class="pn">,</span> <span class="st">"*"</span><span class="pn">))</span>   <span class="cm"># 50</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-label">▶ OUTPUT</div>
+        <div class="output-text">হ্যালো! কেমন আছো?
+হ্যালো! কেমন আছো?
+হ্যালো, Pavel! কেমন আছো?
+হ্যালো, রাকিব! কেমন আছো?
+যোগফল: 30
+25
+1024
+15
+50</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 11: LIST ===== -->
+<div class="section" id="s11">
+  <div class="section-card">
+    <div class="section-header sh-yellow">
+      <span class="section-icon">📋</span>
+      <div>
+        <div class="section-title" style="color:var(--accent3)">লিস্ট (List)</div>
+        <div style="color:var(--text2);font-size:0.85rem">অনেক আইটেম একসাথে রাখার পাত্র</div>
+      </div>
+      <div class="section-num">11</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-yellow">
+        <strong>List</strong> হলো একটি পাত্র যেখানে অনেক কিছু রাখা যায়। যেমন একটি শপিং তালিকায় অনেক জিনিসের নাম থাকে। List-এ বিভিন্ন ধরনের data রাখা যায়, পরিবর্তন করা যায়।
+        List তৈরি করতে <strong>[ ]</strong> (square bracket) ব্যবহার করা হয়।
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — List</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># List তৈরি করা</span>
+<span class="va">fruits</span> <span class="op">=</span> <span class="pn">[</span><span class="st">"আম"</span><span class="pn">,</span> <span class="st">"কলা"</span><span class="pn">,</span> <span class="st">"আনারস"</span><span class="pn">,</span> <span class="st">"লিচু"</span><span class="pn">]</span>
+<span class="va">numbers</span> <span class="op">=</span> <span class="pn">[</span><span class="nm">10</span><span class="pn">,</span> <span class="nm">20</span><span class="pn">,</span> <span class="nm">30</span><span class="pn">,</span> <span class="nm">40</span><span class="pn">,</span> <span class="nm">50</span><span class="pn">]</span>
+<span class="va">mixed</span> <span class="op">=</span> <span class="pn">[</span><span class="st">"Pavel"</span><span class="pn">,</span> <span class="nm">20</span><span class="pn">,</span> <span class="kw">True</span><span class="pn">,</span> <span class="nm">3.14</span><span class="pn">]</span>  <span class="cm"># মিশ্র টাইপ</span>
+
+<span class="cm"># Index দিয়ে element পাওয়া (0 থেকে শুরু!)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">fruits</span><span class="pn">[</span><span class="nm">0</span><span class="pn">])</span>   <span class="cm"># আম  (প্রথম)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">fruits</span><span class="pn">[</span><span class="nm">1</span><span class="pn">])</span>   <span class="cm"># কলা (দ্বিতীয়)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">fruits</span><span class="pn">[</span><span class="op">-</span><span class="nm">1</span><span class="pn">])</span>  <span class="cm"># লিচু (শেষেরটা)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">fruits</span><span class="pn">[</span><span class="op">-</span><span class="nm">2</span><span class="pn">])</span>  <span class="cm"># আনারস (শেষ থেকে দ্বিতীয়)</span>
+
+<span class="cm"># Slicing — অংশ নেওয়া</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">fruits</span><span class="pn">[</span><span class="nm">0</span><span class="pn">:</span><span class="nm">2</span><span class="pn">])</span>  <span class="cm"># ['আম', 'কলা']</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">fruits</span><span class="pn">[</span><span class="nm">1</span><span class="pn">:])</span>   <span class="cm"># ['কলা', 'আনারস', 'লিচু']</span>
+
+<span class="cm"># List পরিবর্তন করা</span>
+<span class="va">fruits</span><span class="pn">[</span><span class="nm">0</span><span class="pn">]</span> <span class="op">=</span> <span class="st">"জাম"</span>   <span class="cm"># প্রথমটা বদলে গেল</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">fruits</span><span class="pn">)</span>
+
+<span class="cm"># List-এ যোগ করা</span>
+<span class="va">fruits</span><span class="pn">.</span><span class="fn">append</span><span class="pn">(</span><span class="st">"পেয়ারা"</span><span class="pn">)</span>    <span class="cm"># শেষে যোগ</span>
+<span class="va">fruits</span><span class="pn">.</span><span class="fn">insert</span><span class="pn">(</span><span class="nm">1</span><span class="pn">,</span> <span class="st">"আপেল"</span><span class="pn">)</span>   <span class="cm"># position 1-এ যোগ</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">fruits</span><span class="pn">)</span>
+
+<span class="cm"># List থেকে মুছে ফেলা</span>
+<span class="va">fruits</span><span class="pn">.</span><span class="fn">remove</span><span class="pn">(</span><span class="st">"আপেল"</span><span class="pn">)</span>      <span class="cm"># নির্দিষ্ট element মুছা</span>
+<span class="va">fruits</span><span class="pn">.</span><span class="fn">pop</span><span class="pn">()</span>                <span class="cm"># শেষেরটা মুছা</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">fruits</span><span class="pn">)</span>
+
+<span class="cm"># দরকারী functions</span>
+<span class="va">nums</span> <span class="op">=</span> <span class="pn">[</span><span class="nm">5</span><span class="pn">,</span> <span class="nm">2</span><span class="pn">,</span> <span class="nm">8</span><span class="pn">,</span> <span class="nm">1</span><span class="pn">,</span> <span class="nm">9</span><span class="pn">,</span> <span class="nm">3</span><span class="pn">]</span>
+<span class="fn">print</span><span class="pn">(</span><span class="bi">len</span><span class="pn">(</span><span class="va">nums</span><span class="pn">))</span>           <span class="cm"># 6  (কয়টি আছে)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="bi">max</span><span class="pn">(</span><span class="va">nums</span><span class="pn">))</span>           <span class="cm"># 9  (সর্বোচ্চ)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="bi">min</span><span class="pn">(</span><span class="va">nums</span><span class="pn">))</span>           <span class="cm"># 1  (সর্বনিম্ন)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="bi">sum</span><span class="pn">(</span><span class="va">nums</span><span class="pn">))</span>           <span class="cm"># 28 (যোগফল)</span>
+<span class="va">nums</span><span class="pn">.</span><span class="fn">sort</span><span class="pn">()</span>               <span class="cm"># ছোট থেকে বড় সাজানো</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">nums</span><span class="pn">)</span>               <span class="cm"># [1, 2, 3, 5, 8, 9]</span>
+<span class="va">nums</span><span class="pn">.</span><span class="fn">reverse</span><span class="pn">()</span>            <span class="cm"># উল্টো করা</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">nums</span><span class="pn">)</span>               <span class="cm"># [9, 8, 5, 3, 2, 1]</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 12: TUPLE ===== -->
+<div class="section" id="s12">
+  <div class="section-card">
+    <div class="section-header sh-orange">
+      <span class="section-icon">🔒</span>
+      <div>
+        <div class="section-title" style="color:var(--accent6)">টাপল (Tuple)</div>
+        <div style="color:var(--text2);font-size:0.85rem">অপরিবর্তনীয় তালিকা</div>
+      </div>
+      <div class="section-num">12</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-orange">
+        <strong>Tuple</strong> হলো List-এর মতোই, কিন্তু এটি একবার তৈরি করলে <strong>পরিবর্তন করা যায় না</strong>! Tuple তৈরি করতে <strong>( )</strong> (parenthesis) ব্যবহার করা হয়। যে তথ্য স্থায়ী রাখতে চাও সেখানে Tuple ব্যবহার করো।
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <tr><th>বিষয়</th><th>List [ ]</th><th>Tuple ( )</th></tr>
+          <tr><td>পরিবর্তন করা যায়?</td><td class="td-out">✅ হ্যাঁ</td><td class="td-code">❌ না</td></tr>
+          <tr><td>গতি</td><td>ধীর</td><td>দ্রুত</td></tr>
+          <tr><td>ব্যবহার</td><td>পরিবর্তনযোগ্য data</td><td>স্থায়ী data</td></tr>
+          <tr><td>উদাহরণ</td><td class="td-code">[1, 2, 3]</td><td class="td-code">(1, 2, 3)</td></tr>
+        </table>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — Tuple</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># Tuple তৈরি করা</span>
+<span class="va">colors</span> <span class="op">=</span> <span class="pn">(</span><span class="st">"লাল"</span><span class="pn">,</span> <span class="st">"সবুজ"</span><span class="pn">,</span> <span class="st">"নীল"</span><span class="pn">)</span>
+<span class="va">point</span> <span class="op">=</span> <span class="pn">(</span><span class="nm">10</span><span class="pn">,</span> <span class="nm">20</span><span class="pn">)</span>               <span class="cm"># x, y কোঅর্ডিনেট</span>
+<span class="va">months</span> <span class="op">=</span> <span class="pn">(</span><span class="st">"জানুয়ারি"</span><span class="pn">,</span> <span class="st">"ফেব্রুয়ারি"</span><span class="pn">,</span> <span class="st">"মার্চ"</span><span class="pn">)</span>
+
+<span class="cm"># Access — List-এর মতোই</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">colors</span><span class="pn">[</span><span class="nm">0</span><span class="pn">])</span>   <span class="cm"># লাল</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">colors</span><span class="pn">[</span><span class="op">-</span><span class="nm">1</span><span class="pn">])</span>  <span class="cm"># নীল</span>
+<span class="fn">print</span><span class="pn">(</span><span class="bi">len</span><span class="pn">(</span><span class="va">colors</span><span class="pn">))</span> <span class="cm"># 3</span>
+
+<span class="cm"># Tuple unpacking — অনেক কাজে লাগে!</span>
+<span class="va">x</span><span class="pn">,</span> <span class="va">y</span> <span class="op">=</span> <span class="va">point</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">f"x={x}, y={y}"</span><span class="pn">)</span>   <span class="cm"># x=10, y=20</span>
+
+<span class="va">a</span><span class="pn">,</span> <span class="va">b</span><span class="pn">,</span> <span class="va">c</span> <span class="op">=</span> <span class="va">colors</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">a</span><span class="pn">,</span> <span class="va">b</span><span class="pn">,</span> <span class="va">c</span><span class="pn">)</span>        <span class="cm"># লাল সবুজ নীল</span>
+
+<span class="cm"># পরিবর্তন করা যাবে না!</span>
+<span class="cm"># colors[0] = "হলুদ"  ← এটি TypeError দেবে!</span>
+
+<span class="cm"># for loop দিয়ে Tuple-এর সব element দেখানো</span>
+<span class="kw">for</span> <span class="va">color</span> <span class="kw">in</span> <span class="va">colors</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">f"রং: </span><span class="va">{color}</span><span class="st">"</span><span class="pn">)</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 13: DICTIONARY ===== -->
+<div class="section" id="s13">
+  <div class="section-card">
+    <div class="section-header sh-blue">
+      <span class="section-icon">📚</span>
+      <div>
+        <div class="section-title" style="color:var(--accent1)">ডিকশনারি (Dictionary)</div>
+        <div style="color:var(--text2);font-size:0.85rem">চাবি-মান জোড়া (key-value pair)</div>
+      </div>
+      <div class="section-num">13</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-blue">
+        <strong>Dictionary</strong> হলো একটি অভিধানের মতো — প্রতিটি শব্দের একটি অর্থ আছে। Python Dictionary-তে প্রতিটি <strong>key</strong>-এর একটি <strong>value</strong> থাকে।
+        যেমন: "name" → "Pavel", "age" → 20। Dictionary তৈরি করতে <strong>{ }</strong> ব্যবহার করা হয়।
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — Dictionary</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># Dictionary তৈরি করা</span>
+<span class="va">student</span> <span class="op">=</span> <span class="pn">{</span>
+    <span class="st">"name"</span><span class="pn">:</span> <span class="st">"Pavel"</span><span class="pn">,</span>
+    <span class="st">"age"</span><span class="pn">:</span> <span class="nm">20</span><span class="pn">,</span>
+    <span class="st">"university"</span><span class="pn">:</span> <span class="st">"Bangladesh Open University"</span><span class="pn">,</span>
+    <span class="st">"department"</span><span class="pn">:</span> <span class="st">"CSE"</span><span class="pn">,</span>
+    <span class="st">"gpa"</span><span class="pn">:</span> <span class="nm">3.8</span>
+<span class="pn">}</span>
+
+<span class="cm"># Value পাওয়া (key দিয়ে)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">student</span><span class="pn">[</span><span class="st">"name"</span><span class="pn">])</span>       <span class="cm"># Pavel</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">student</span><span class="pn">[</span><span class="st">"age"</span><span class="pn">])</span>        <span class="cm"># 20</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">student</span><span class="pn">.</span><span class="fn">get</span><span class="pn">(</span><span class="st">"gpa"</span><span class="pn">))</span>    <span class="cm"># 3.8 (get() ব্যবহার নিরাপদ)</span>
+
+<span class="cm"># Value পরিবর্তন করা</span>
+<span class="va">student</span><span class="pn">[</span><span class="st">"age"</span><span class="pn">]</span> <span class="op">=</span> <span class="nm">21</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">student</span><span class="pn">[</span><span class="st">"age"</span><span class="pn">])</span>        <span class="cm"># 21</span>
+
+<span class="cm"># নতুন key-value যোগ করা</span>
+<span class="va">student</span><span class="pn">[</span><span class="st">"city"</span><span class="pn">]</span> <span class="op">=</span> <span class="st">"Dhaka"</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">student</span><span class="pn">)</span>
+
+<span class="cm"># সব key দেখানো</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">student</span><span class="pn">.</span><span class="fn">keys</span><span class="pn">())</span>
+
+<span class="cm"># সব value দেখানো</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">student</span><span class="pn">.</span><span class="fn">values</span><span class="pn">())</span>
+
+<span class="cm"># Dictionary loop করা</span>
+<span class="kw">for</span> <span class="va">key</span><span class="pn">,</span> <span class="va">value</span> <span class="kw">in</span> <span class="va">student</span><span class="pn">.</span><span class="fn">items</span><span class="pn">():</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">f"{key}: {value}"</span><span class="pn">)</span>
+
+<span class="cm"># key আছে কিনা চেক করা</span>
+<span class="kw">if</span> <span class="st">"name"</span> <span class="kw">in</span> <span class="va">student</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"name key আছে!"</span><span class="pn">)</span>
+
+<span class="cm"># মুছে ফেলা</span>
+<span class="kw">del</span> <span class="va">student</span><span class="pn">[</span><span class="st">"gpa"</span><span class="pn">]</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 14: SET ===== -->
+<div class="section" id="s14">
+  <div class="section-card">
+    <div class="section-header sh-green">
+      <span class="section-icon">🎯</span>
+      <div>
+        <div class="section-title" style="color:var(--accent4)">সেট (Set)</div>
+        <div style="color:var(--text2);font-size:0.85rem">অনন্য মানের সংগ্রহ (কোনো duplicate নেই)</div>
+      </div>
+      <div class="section-num">14</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-green">
+        <strong>Set</strong> হলো এমন একটি সংগ্রহ যেখানে <strong>কোনো duplicate নেই</strong> — প্রতিটি element একবারই থাকে। Set তৈরি করতেও <strong>{ }</strong> ব্যবহার হয় কিন্তু এতে key-value নেই।
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — Set</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># Set তৈরি করা</span>
+<span class="va">my_set</span> <span class="op">=</span> <span class="pn">{</span><span class="nm">1</span><span class="pn">,</span> <span class="nm">2</span><span class="pn">,</span> <span class="nm">3</span><span class="pn">,</span> <span class="nm">4</span><span class="pn">,</span> <span class="nm">5</span><span class="pn">}</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">my_set</span><span class="pn">)</span>
+
+<span class="cm"># Duplicate automatically remove হয়!</span>
+<span class="va">numbers</span> <span class="op">=</span> <span class="pn">{</span><span class="nm">1</span><span class="pn">,</span> <span class="nm">2</span><span class="pn">,</span> <span class="nm">2</span><span class="pn">,</span> <span class="nm">3</span><span class="pn">,</span> <span class="nm">3</span><span class="pn">,</span> <span class="nm">4</span><span class="pn">}</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">numbers</span><span class="pn">)</span>   <span class="cm"># {1, 2, 3, 4} — duplicate নেই</span>
+
+<span class="cm"># List থেকে Duplicate সরাতে Set ব্যবহার করা যায়</span>
+<span class="va">names</span> <span class="op">=</span> <span class="pn">[</span><span class="st">"আলি"</span><span class="pn">,</span> <span class="st">"করিম"</span><span class="pn">,</span> <span class="st">"আলি"</span><span class="pn">,</span> <span class="st">"রহিম"</span><span class="pn">,</span> <span class="st">"করিম"</span><span class="pn">]</span>
+<span class="va">unique_names</span> <span class="op">=</span> <span class="bi">set</span><span class="pn">(</span><span class="va">names</span><span class="pn">)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">unique_names</span><span class="pn">)</span>  <span class="cm"># {'আলি', 'করিম', 'রহিম'}</span>
+
+<span class="cm"># Set operations — গণিতের Set-এর মতো</span>
+<span class="va">A</span> <span class="op">=</span> <span class="pn">{</span><span class="nm">1</span><span class="pn">,</span> <span class="nm">2</span><span class="pn">,</span> <span class="nm">3</span><span class="pn">,</span> <span class="nm">4</span><span class="pn">}</span>
+<span class="va">B</span> <span class="op">=</span> <span class="pn">{</span><span class="nm">3</span><span class="pn">,</span> <span class="nm">4</span><span class="pn">,</span> <span class="nm">5</span><span class="pn">,</span> <span class="nm">6</span><span class="pn">}</span>
+
+<span class="fn">print</span><span class="pn">(</span><span class="va">A</span> <span class="op">|</span> <span class="va">B</span><span class="pn">)</span>   <span class="cm"># Union: {1,2,3,4,5,6}</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">A</span> <span class="op">&</span> <span class="va">B</span><span class="pn">)</span>   <span class="cm"># Intersection: {3,4}</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">A</span> <span class="op">-</span> <span class="va">B</span><span class="pn">)</span>   <span class="cm"># Difference: {1,2}</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">A</span> <span class="op">^</span> <span class="va">B</span><span class="pn">)</span>   <span class="cm"># Symmetric: {1,2,5,6}</span>
+
+<span class="va">my_set</span><span class="pn">.</span><span class="fn">add</span><span class="pn">(</span><span class="nm">6</span><span class="pn">)</span>      <span class="cm"># যোগ করা</span>
+<span class="va">my_set</span><span class="pn">.</span><span class="fn">remove</span><span class="pn">(</span><span class="nm">1</span><span class="pn">)</span>   <span class="cm"># মুছা</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 15: STRINGS ===== -->
+<div class="section" id="s15">
+  <div class="section-card">
+    <div class="section-header sh-pink">
+      <span class="section-icon">📝</span>
+      <div>
+        <div class="section-title" style="color:var(--accent5)">স্ট্রিং মেথড (String Methods)</div>
+        <div style="color:var(--text2);font-size:0.85rem">লেখার সাথে কাজ করার পদ্ধতি</div>
+      </div>
+      <div class="section-num">15</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-purple">
+        Python-এ <strong>String</strong> নিয়ে অনেক কাজ করা যায়। বড় হাতে করা, ছোট হাতে করা, খুঁজে বের করা, কাটা, জোড়া লাগানো — এরকম অনেক <strong>method</strong> আছে।
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — String Methods</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="va">text</span> <span class="op">=</span> <span class="st">"  Hello, Python World!  "</span>
+
+<span class="cm"># Case পরিবর্তন</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">text</span><span class="pn">.</span><span class="fn">upper</span><span class="pn">())</span>          <span class="cm"># HELLO, PYTHON WORLD!</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">text</span><span class="pn">.</span><span class="fn">lower</span><span class="pn">())</span>          <span class="cm"># hello, python world!</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">text</span><span class="pn">.</span><span class="fn">title</span><span class="pn">())</span>          <span class="cm"># Hello, Python World!</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">text</span><span class="pn">.</span><span class="fn">strip</span><span class="pn">())</span>          <span class="cm"># দুদিকের space সরানো</span>
+
+<span class="cm"># খোঁজা ও পরীক্ষা</span>
+<span class="va">sentence</span> <span class="op">=</span> <span class="st">"Python শেখা অনেক মজার"</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">sentence</span><span class="pn">.</span><span class="fn">find</span><span class="pn">(</span><span class="st">"মজার"</span><span class="pn">))</span>     <span class="cm"># কোন position-এ আছে</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">sentence</span><span class="pn">.</span><span class="fn">count</span><span class="pn">(</span><span class="st">"া"</span><span class="pn">))</span>       <span class="cm"># কতবার আছে</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"Python"</span> <span class="kw">in</span> <span class="va">sentence</span><span class="pn">)</span>     <span class="cm"># True/False</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">sentence</span><span class="pn">.</span><span class="fn">startswith</span><span class="pn">(</span><span class="st">"Python"</span><span class="pn">))</span>  <span class="cm"># True</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">sentence</span><span class="pn">.</span><span class="fn">endswith</span><span class="pn">(</span><span class="st">"মজার"</span><span class="pn">))</span>     <span class="cm"># True</span>
+
+<span class="cm"># পরিবর্তন</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">sentence</span><span class="pn">.</span><span class="fn">replace</span><span class="pn">(</span><span class="st">"মজার"</span><span class="pn">,</span> <span class="st">"দারুণ"</span><span class="pn">))</span>  <span class="cm"># মজার → দারুণ</span>
+
+<span class="cm"># ভাগ করা ও জোড়া লাগানো</span>
+<span class="va">words</span> <span class="op">=</span> <span class="st">"আম,কলা,আনারস"</span><span class="pn">.</span><span class="fn">split</span><span class="pn">(</span><span class="st">","</span><span class="pn">)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">words</span><span class="pn">)</span>         <span class="cm"># ['আম', 'কলা', 'আনারস']</span>
+
+<span class="va">joined</span> <span class="op">=</span> <span class="st">" - "</span><span class="pn">.</span><span class="fn">join</span><span class="pn">(</span><span class="va">words</span><span class="pn">)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">joined</span><span class="pn">)</span>        <span class="cm"># আম - কলা - আনারস</span>
+
+<span class="cm"># String দিয়ে অনেক কাজ</span>
+<span class="va">name</span> <span class="op">=</span> <span class="st">"Pavel"</span>
+<span class="fn">print</span><span class="pn">(</span><span class="bi">len</span><span class="pn">(</span><span class="va">name</span><span class="pn">))</span>     <span class="cm"># 5 (অক্ষর সংখ্যা)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">name</span><span class="pn">[</span><span class="nm">0</span><span class="pn">])</span>       <span class="cm"># P (প্রথম অক্ষর)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">name</span><span class="pn">[</span><span class="nm">1</span><span class="pn">:</span><span class="nm">4</span><span class="pn">])</span>    <span class="cm"># ave</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">name</span> <span class="op">*</span> <span class="nm">3</span><span class="pn">)</span>      <span class="cm"># PavelPavelPavel</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"Hi"</span> <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> <span class="va">name</span><span class="pn">)</span>  <span class="cm"># Hi Pavel</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">name</span><span class="pn">.</span><span class="fn">isalpha</span><span class="pn">())</span>    <span class="cm"># True (সব অক্ষর?)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">"123"</span><span class="pn">.</span><span class="fn">isdigit</span><span class="pn">())</span>   <span class="cm"># True (সব সংখ্যা?)</span></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 16: OOP ===== -->
+<div class="section" id="s16">
+  <div class="section-card">
+    <div class="section-header sh-indigo">
+      <span class="section-icon">🏗️</span>
+      <div>
+        <div class="section-title" style="color:var(--accent1)">ক্লাস ও অবজেক্ট (Class & Object)</div>
+        <div style="color:var(--text2);font-size:0.85rem">Object-Oriented Programming (OOP)</div>
+      </div>
+      <div class="section-num">16</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-blue">
+        <strong>Class</strong> হলো একটি ছাঁচ (template) — যেমন একটি বাড়ির নকশা। <strong>Object</strong> হলো সেই নকশা থেকে তৈরি আসল বাড়ি।
+        একটি Class থেকে অনেক Object তৈরি করা যায়। Class-এ <strong>attributes</strong> (তথ্য) ও <strong>methods</strong> (কাজ) থাকে।
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — Class & Object</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># Class তৈরি করা</span>
+<span class="kw">class</span> <span class="cl">Student</span><span class="pn">:</span>
+    <span class="cm"># __init__ হলো Constructor — object তৈরির সময় চলে</span>
+    <span class="kw">def</span> <span class="fn">__init__</span><span class="pn">(</span><span class="va">self</span><span class="pn">,</span> <span class="va">name</span><span class="pn">,</span> <span class="va">age</span><span class="pn">,</span> <span class="va">department</span><span class="pn">):</span>
+        <span class="va">self</span><span class="pn">.</span><span class="va">name</span> <span class="op">=</span> <span class="va">name</span>
+        <span class="va">self</span><span class="pn">.</span><span class="va">age</span> <span class="op">=</span> <span class="va">age</span>
+        <span class="va">self</span><span class="pn">.</span><span class="va">department</span> <span class="op">=</span> <span class="va">department</span>
+        <span class="va">self</span><span class="pn">.</span><span class="va">marks</span> <span class="op">=</span> <span class="pn">[]</span>
+
+    <span class="cm"># Method — class-এর function</span>
+    <span class="kw">def</span> <span class="fn">introduce</span><span class="pn">(</span><span class="va">self</span><span class="pn">):</span>
+        <span class="fn">print</span><span class="pn">(</span><span class="st">f"আমার নাম {self.name}, বয়স {self.age}"</span><span class="pn">)</span>
+        <span class="fn">print</span><span class="pn">(</span><span class="st">f"আমি {self.department} বিভাগে পড়ি"</span><span class="pn">)</span>
+
+    <span class="kw">def</span> <span class="fn">add_mark</span><span class="pn">(</span><span class="va">self</span><span class="pn">,</span> <span class="va">mark</span><span class="pn">):</span>
+        <span class="va">self</span><span class="pn">.</span><span class="va">marks</span><span class="pn">.</span><span class="fn">append</span><span class="pn">(</span><span class="va">mark</span><span class="pn">)</span>
+
+    <span class="kw">def</span> <span class="fn">get_average</span><span class="pn">(</span><span class="va">self</span><span class="pn">):</span>
+        <span class="kw">if</span> <span class="bi">len</span><span class="pn">(</span><span class="va">self</span><span class="pn">.</span><span class="va">marks</span><span class="pn">)</span> <span class="op">==</span> <span class="nm">0</span><span class="pn">:</span>
+            <span class="kw">return</span> <span class="nm">0</span>
+        <span class="kw">return</span> <span class="bi">sum</span><span class="pn">(</span><span class="va">self</span><span class="pn">.</span><span class="va">marks</span><span class="pn">)</span> <span class="op">/</span> <span class="bi">len</span><span class="pn">(</span><span class="va">self</span><span class="pn">.</span><span class="va">marks</span><span class="pn">)</span>
+
+    <span class="kw">def</span> <span class="fn">show_result</span><span class="pn">(</span><span class="va">self</span><span class="pn">):</span>
+        <span class="va">avg</span> <span class="op">=</span> <span class="va">self</span><span class="pn">.</span><span class="fn">get_average</span><span class="pn">()</span>
+        <span class="fn">print</span><span class="pn">(</span><span class="st">f"{self.name} এর গড় নম্বর: {avg:.2f}"</span><span class="pn">)</span>
+
+<span class="cm"># Object তৈরি করা (Class ব্যবহার করে)</span>
+<span class="va">student1</span> <span class="op">=</span> <span class="cl">Student</span><span class="pn">(</span><span class="st">"Pavel"</span><span class="pn">,</span> <span class="nm">20</span><span class="pn">,</span> <span class="st">"CSE"</span><span class="pn">)</span>
+<span class="va">student2</span> <span class="op">=</span> <span class="cl">Student</span><span class="pn">(</span><span class="st">"সাকিব"</span><span class="pn">,</span> <span class="nm">21</span><span class="pn">,</span> <span class="st">"EEE"</span><span class="pn">)</span>
+
+<span class="va">student1</span><span class="pn">.</span><span class="fn">introduce</span><span class="pn">()</span>
+<span class="va">student1</span><span class="pn">.</span><span class="fn">add_mark</span><span class="pn">(</span><span class="nm">85</span><span class="pn">)</span>
+<span class="va">student1</span><span class="pn">.</span><span class="fn">add_mark</span><span class="pn">(</span><span class="nm">92</span><span class="pn">)</span>
+<span class="va">student1</span><span class="pn">.</span><span class="fn">add_mark</span><span class="pn">(</span><span class="nm">78</span><span class="pn">)</span>
+<span class="va">student1</span><span class="pn">.</span><span class="fn">show_result</span><span class="pn">()</span>
+
+<span class="va">student2</span><span class="pn">.</span><span class="fn">introduce</span><span class="pn">()</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-label">▶ OUTPUT</div>
+        <div class="output-text">আমার নাম Pavel, বয়স 20
+আমি CSE বিভাগে পড়ি
+Pavel এর গড় নম্বর: 85.00
+আমার নাম সাকিব, বয়স 21
+আমি EEE বিভাগে পড়ি</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 17: FILE HANDLING ===== -->
+<div class="section" id="s17">
+  <div class="section-card">
+    <div class="section-header sh-yellow">
+      <span class="section-icon">📁</span>
+      <div>
+        <div class="section-title" style="color:var(--accent3)">ফাইল হ্যান্ডলিং (File Handling)</div>
+        <div style="color:var(--text2);font-size:0.85rem">ফাইল পড়া ও লেখা</div>
+      </div>
+      <div class="section-num">17</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-yellow">
+        Python দিয়ে ফাইল তৈরি করা, পড়া, লেখা ও মুছা যায়। <strong>open()</strong> function দিয়ে ফাইল খোলা হয়।
+        Mode: <span class="hl hl-b">"r"</span> = পড়া, <span class="hl hl-g">"w"</span> = লেখা (নতুন বা replace), <span class="hl hl-y">"a"</span> = পরে যোগ করা, <span class="hl hl-p">"x"</span> = নতুন তৈরি।
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — File Handling</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># ফাইলে লেখা (write)</span>
+<span class="kw">with</span> <span class="fn">open</span><span class="pn">(</span><span class="st">"my_file.txt"</span><span class="pn">,</span> <span class="st">"w"</span><span class="pn">,</span> <span class="va">encoding</span><span class="op">=</span><span class="st">"utf-8"</span><span class="pn">)</span> <span class="kw">as</span> <span class="va">file</span><span class="pn">:</span>
+    <span class="va">file</span><span class="pn">.</span><span class="fn">write</span><span class="pn">(</span><span class="st">"হ্যালো! এটি আমার প্রথম ফাইল।\n"</span><span class="pn">)</span>
+    <span class="va">file</span><span class="pn">.</span><span class="fn">write</span><span class="pn">(</span><span class="st">"Python দিয়ে ফাইল লেখা হচ্ছে।\n"</span><span class="pn">)</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"ফাইল লেখা সম্পন্ন!"</span><span class="pn">)</span>
+
+<span class="cm"># ফাইল পড়া (read)</span>
+<span class="kw">with</span> <span class="fn">open</span><span class="pn">(</span><span class="st">"my_file.txt"</span><span class="pn">,</span> <span class="st">"r"</span><span class="pn">,</span> <span class="va">encoding</span><span class="op">=</span><span class="st">"utf-8"</span><span class="pn">)</span> <span class="kw">as</span> <span class="va">file</span><span class="pn">:</span>
+    <span class="va">content</span> <span class="op">=</span> <span class="va">file</span><span class="pn">.</span><span class="fn">read</span><span class="pn">()</span>    <span class="cm"># পুরো ফাইল পড়া</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="va">content</span><span class="pn">)</span>
+
+<span class="cm"># লাইন ধরে পড়া</span>
+<span class="kw">with</span> <span class="fn">open</span><span class="pn">(</span><span class="st">"my_file.txt"</span><span class="pn">,</span> <span class="st">"r"</span><span class="pn">,</span> <span class="va">encoding</span><span class="op">=</span><span class="st">"utf-8"</span><span class="pn">)</span> <span class="kw">as</span> <span class="va">file</span><span class="pn">:</span>
+    <span class="kw">for</span> <span class="va">line</span> <span class="kw">in</span> <span class="va">file</span><span class="pn">:</span>
+        <span class="fn">print</span><span class="pn">(</span><span class="va">line</span><span class="pn">.</span><span class="fn">strip</span><span class="pn">())</span>
+
+<span class="cm"># ফাইলে আরও যোগ করা (append)</span>
+<span class="kw">with</span> <span class="fn">open</span><span class="pn">(</span><span class="st">"my_file.txt"</span><span class="pn">,</span> <span class="st">"a"</span><span class="pn">,</span> <span class="va">encoding</span><span class="op">=</span><span class="st">"utf-8"</span><span class="pn">)</span> <span class="kw">as</span> <span class="va">file</span><span class="pn">:</span>
+    <span class="va">file</span><span class="pn">.</span><span class="fn">write</span><span class="pn">(</span><span class="st">"এটি পরে যোগ করা হয়েছে।\n"</span><span class="pn">)</span></pre>
+      </div>
+
+      <div class="info-box info-tip">
+        <span class="info-icon">💡</span>
+        <div><strong>with statement</strong> ব্যবহার করা ভালো অভ্যাস — এটি ফাইল কাজ শেষে স্বয়ংক্রিয়ভাবে বন্ধ করে দেয়।</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 18: ERROR HANDLING ===== -->
+<div class="section" id="s18">
+  <div class="section-card">
+    <div class="section-header sh-red">
+      <span class="section-icon">🛡️</span>
+      <div>
+        <div class="section-title" style="color:var(--accent2)">Error Handling (try/except)</div>
+        <div style="color:var(--text2);font-size:0.85rem">ভুল থেকে সুরক্ষা</div>
+      </div>
+      <div class="section-num">18</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-red">
+        প্রোগ্রামে Error (ভুল) হতে পারে — যেমন ব্যবহারকারী সংখ্যার জায়গায় অক্ষর দিলে। Error হলে প্রোগ্রাম বন্ধ না হয়ে সুন্দরভাবে সামলাতে <strong>try/except</strong> ব্যবহার করা হয়।
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — Try/Except</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># Error ছাড়া (সমস্যাজনক)</span>
+<span class="cm"># num = int("abc")  ← এটি ValueError দেবে, প্রোগ্রাম থামবে!</span>
+
+<span class="cm"># try-except দিয়ে Error সামলানো</span>
+<span class="kw">try</span><span class="pn">:</span>
+    <span class="va">num</span> <span class="op">=</span> <span class="bi">int</span><span class="pn">(</span><span class="fn">input</span><span class="pn">(</span><span class="st">"একটি সংখ্যা দাও: "</span><span class="pn">))</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">f"তুমি দিয়েছো: {num}"</span><span class="pn">)</span>
+<span class="kw">except</span> <span class="cl">ValueError</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"ভুল! সংখ্যা দিতে হবে।"</span><span class="pn">)</span>
+
+<span class="cm"># অনেক ধরনের Error ধরা</span>
+<span class="kw">try</span><span class="pn">:</span>
+    <span class="va">x</span> <span class="op">=</span> <span class="nm">10</span>
+    <span class="va">y</span> <span class="op">=</span> <span class="nm">0</span>
+    <span class="va">result</span> <span class="op">=</span> <span class="va">x</span> <span class="op">/</span> <span class="va">y</span>
+<span class="kw">except</span> <span class="cl">ZeroDivisionError</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"শূন্য দিয়ে ভাগ করা যায় না!"</span><span class="pn">)</span>
+<span class="kw">except</span> <span class="cl">ValueError</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"মান ভুল!"</span><span class="pn">)</span>
+<span class="kw">except</span> <span class="cl">Exception</span> <span class="kw">as</span> <span class="va">e</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">f"অজানা Error: {e}"</span><span class="pn">)</span>
+<span class="kw">else</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"কোনো Error নেই! ফলাফল:"</span><span class="pn">,</span> <span class="va">result</span><span class="pn">)</span>  <span class="cm"># Error না হলে</span>
+<span class="kw">finally</span><span class="pn">:</span>
+    <span class="fn">print</span><span class="pn">(</span><span class="st">"এটি সবসময় চলবে!"</span><span class="pn">)</span>     <span class="cm"># সবসময় চলে</span>
+
+<span class="cm"># Common Python Errors</span>
+<span class="cm"># ValueError    — ভুল মান (যেমন int("abc"))</span>
+<span class="cm"># TypeError     — ভুল type (যেমন "5" + 5)</span>
+<span class="cm"># ZeroDivisionError — শূন্য দিয়ে ভাগ</span>
+<span class="cm"># NameError     — undefined variable</span>
+<span class="cm"># IndexError    — list-এ invalid index</span>
+<span class="cm"># KeyError      — Dictionary-তে key নেই</span>
+<span class="cm"># FileNotFoundError — ফাইল পাওয়া যায়নি</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-label">▶ OUTPUT (যদি 0 দেওয়া হয়)</div>
+        <div class="output-text">শূন্য দিয়ে ভাগ করা যায় না!
+এটি সবসময় চলবে!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 19: MODULES ===== -->
+<div class="section" id="s19">
+  <div class="section-card">
+    <div class="section-header sh-teal">
+      <span class="section-icon">📦</span>
+      <div>
+        <div class="section-title" style="color:var(--accent1)">মডিউল ও লাইব্রেরি (Modules)</div>
+        <div style="color:var(--text2);font-size:0.85rem">তৈরি tools ব্যবহার করা</div>
+      </div>
+      <div class="section-num">19</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-blue">
+        Python-এ হাজার হাজার <strong>Module/Library</strong> আছে — যেগুলো অন্যরা তৈরি করে রেখেছে। আমরা <strong>import</strong> করে এগুলো ব্যবহার করতে পারি। যেমন গণিতের কাজে <span class="hl hl-b">math</span>, random সংখ্যার জন্য <span class="hl hl-b">random</span>।
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — Modules</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># math module — গাণিতিক কাজ</span>
+<span class="kw">import</span> <span class="va">math</span>
+
+<span class="fn">print</span><span class="pn">(</span><span class="va">math</span><span class="pn">.</span><span class="fn">sqrt</span><span class="pn">(</span><span class="nm">16</span><span class="pn">))</span>     <span class="cm"># 4.0 (বর্গমূল)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">math</span><span class="pn">.</span><span class="fn">pow</span><span class="pn">(</span><span class="nm">2</span><span class="pn">,</span><span class="nm">8</span><span class="pn">))</span>    <span class="cm"># 256.0 (2^8)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">math</span><span class="pn">.</span><span class="va">pi</span><span class="pn">)</span>          <span class="cm"># 3.14159...</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">math</span><span class="pn">.</span><span class="fn">floor</span><span class="pn">(</span><span class="nm">3.9</span><span class="pn">))</span>  <span class="cm"># 3 (নিচে গোল)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">math</span><span class="pn">.</span><span class="fn">ceil</span><span class="pn">(</span><span class="nm">3.1</span><span class="pn">))</span>   <span class="cm"># 4 (উপরে গোল)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">math</span><span class="pn">.</span><span class="fn">factorial</span><span class="pn">(</span><span class="nm">5</span><span class="pn">))</span> <span class="cm"># 120 (5!)</span>
+
+<span class="cm"># random module — random সংখ্যা</span>
+<span class="kw">import</span> <span class="va">random</span>
+
+<span class="fn">print</span><span class="pn">(</span><span class="va">random</span><span class="pn">.</span><span class="fn">randint</span><span class="pn">(</span><span class="nm">1</span><span class="pn">,</span><span class="nm">10</span><span class="pn">))</span>   <span class="cm"># 1-10 এর মধ্যে random</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">random</span><span class="pn">.</span><span class="fn">random</span><span class="pn">())</span>        <span class="cm"># 0 থেকে 1 এর মধ্যে</span>
+<span class="va">fruits</span> <span class="op">=</span> <span class="pn">[</span><span class="st">"আম"</span><span class="pn">,</span> <span class="st">"কলা"</span><span class="pn">,</span> <span class="st">"লিচু"</span><span class="pn">]</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">random</span><span class="pn">.</span><span class="fn">choice</span><span class="pn">(</span><span class="va">fruits</span><span class="pn">))</span>   <span class="cm"># তালিকা থেকে random</span>
+<span class="va">random</span><span class="pn">.</span><span class="fn">shuffle</span><span class="pn">(</span><span class="va">fruits</span><span class="pn">)</span>        <span class="cm"># এলোমেলো করা</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">fruits</span><span class="pn">)</span>
+
+<span class="cm"># datetime module — তারিখ ও সময়</span>
+<span class="kw">from</span> <span class="va">datetime</span> <span class="kw">import</span> <span class="va">datetime</span>
+
+<span class="va">now</span> <span class="op">=</span> <span class="va">datetime</span><span class="pn">.</span><span class="fn">now</span><span class="pn">()</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">f"এখন: {now}"</span><span class="pn">)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="st">f"বছর: {now.year}, মাস: {now.month}, দিন: {now.day}"</span><span class="pn">)</span>
+
+<span class="cm"># os module — operating system কাজ</span>
+<span class="kw">import</span> <span class="va">os</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">os</span><span class="pn">.</span><span class="fn">getcwd</span><span class="pn">())</span>      <span class="cm"># বর্তমান directory</span>
+
+<span class="cm"># নিজের module তৈরি করা</span>
+<span class="cm"># একটি ফাইলে (mymodule.py) function লিখে</span>
+<span class="cm"># অন্য ফাইলে import mymodule করে ব্যবহার করা যায়</span></pre>
+      </div>
+
+      <div class="sub-heading">🌟 জনপ্রিয় External Libraries</div>
+      <div class="card-grid">
+        <div class="mini-card">
+          <span class="mc-icon">🔢</span>
+          <div class="mc-title" style="color:var(--accent1)">NumPy</div>
+          <div class="mc-desc">গাণিতিক হিসাব ও array</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">📊</span>
+          <div class="mc-title" style="color:var(--accent3)">Pandas</div>
+          <div class="mc-desc">data analysis ও table</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">📈</span>
+          <div class="mc-title" style="color:var(--accent4)">Matplotlib</div>
+          <div class="mc-desc">গ্রাফ ও চার্ট তৈরি</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">🤖</span>
+          <div class="mc-title" style="color:var(--accent5)">TensorFlow</div>
+          <div class="mc-desc">Machine Learning</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">🌐</span>
+          <div class="mc-title" style="color:var(--accent2)">Flask/Django</div>
+          <div class="mc-desc">Web Development</div>
+        </div>
+        <div class="mini-card">
+          <span class="mc-icon">🕷️</span>
+          <div class="mc-title" style="color:var(--accent6)">Requests</div>
+          <div class="mc-desc">Internet থেকে data নেওয়া</div>
+        </div>
+      </div>
+      <div class="info-box info-note">
+        <span class="info-icon">📝</span>
+        <div>External library install করতে Terminal-এ লেখো: <span class="hl hl-b">pip install library_name</span><br>যেমন: <span class="hl hl-g">pip install numpy</span> বা <span class="hl hl-g">pip install pandas</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 20: LIST COMPREHENSION ===== -->
+<div class="section" id="s20">
+  <div class="section-card">
+    <div class="section-header sh-green">
+      <span class="section-icon">✨</span>
+      <div>
+        <div class="section-title" style="color:var(--accent4)">List Comprehension</div>
+        <div style="color:var(--text2);font-size:0.85rem">এক লাইনে List তৈরির সুন্দর পদ্ধতি</div>
+      </div>
+      <div class="section-num">20</div>
+    </div>
+    <div class="section-body">
+      <div class="explain ex-green">
+        <strong>List Comprehension</strong> হলো একটি চমৎকার Python কৌশল যেখানে for loop ব্যবহার না করে মাত্র <strong>এক লাইনে</strong> List তৈরি করা যায়।
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot cd1"></div><div class="code-dot cd2"></div><div class="code-dot cd3"></div></div>
+          <span class="code-lang">PYTHON — List Comprehension</span>
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        </div>
+        <pre><span class="cm"># সাধারণ পদ্ধতি (for loop)</span>
+<span class="va">squares</span> <span class="op">=</span> <span class="pn">[]</span>
+<span class="kw">for</span> <span class="va">i</span> <span class="kw">in</span> <span class="fn">range</span><span class="pn">(</span><span class="nm">1</span><span class="pn">,</span> <span class="nm">6</span><span class="pn">):</span>
+    <span class="va">squares</span><span class="pn">.</span><span class="fn">append</span><span class="pn">(</span><span class="va">i</span><span class="op">**</span><span class="nm">2</span><span class="pn">)</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">squares</span><span class="pn">)</span>   <span class="cm"># [1, 4, 9, 16, 25]</span>
+
+<span class="cm"># List Comprehension (এক লাইনে!) ✅</span>
+<span class="va">squares</span> <span class="op">=</span> <span class="pn">[</span><span class="va">i</span><span class="op">**</span><span class="nm">2</span> <span class="kw">for</span> <span class="va">i</span> <span class="kw">in</span> <span class="fn">range</span><span class="pn">(</span><span class="nm">1</span><span class="pn">,</span> <span class="nm">6</span><span class="pn">)]</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">squares</span><span class="pn">)</span>   <span class="cm"># [1, 4, 9, 16, 25]</span>
+
+<span class="cm"># Condition সহ</span>
+<span class="va">evens</span> <span class="op">=</span> <span class="pn">[</span><span class="va">i</span> <span class="kw">for</span> <span class="va">i</span> <span class="kw">in</span> <span class="fn">range</span><span class="pn">(</span><span class="nm">1</span><span class="pn">,</span> <span class="nm">11</span><span class="pn">)</span> <span class="kw">if</span> <span class="va">i</span> <span class="op">%</span> <span class="nm">2</span> <span class="op">==</span> <span class="nm">0</span><span class="pn">]</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">evens</span><span class="pn">)</span>     <span class="cm"># [2, 4, 6, 8, 10]</span>
+
+<span class="cm"># String manipulation</span>
+<span class="va">words</span> <span class="op">=</span> <span class="pn">[</span><span class="st">"hello"</span><span class="pn">,</span> <span class="st">"world"</span><span class="pn">,</span> <span class="st">"python"</span><span class="pn">]</span>
+<span class="va">upper</span> <span class="op">=</span> <span class="pn">[</span><span class="va">w</span><span class="pn">.</span><span class="fn">upper</span><span class="pn">()</span> <span class="kw">for</span> <span class="va">w</span> <span class="kw">in</span> <span class="va">words</span><span class="pn">]</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">upper</span><span class="pn">)</span>     <span class="cm"># ['HELLO', 'WORLD', 'PYTHON']</span>
+
+<span class="cm"># Dictionary Comprehension</span>
+<span class="va">names</span> <span class="op">=</span> <span class="pn">[</span><span class="st">"Pavel"</span><span class="pn">,</span> <span class="st">"সাকিব"</span><span class="pn">,</span> <span class="st">"রাকিব"</span><span class="pn">]</span>
+<span class="va">name_lengths</span> <span class="op">=</span> <span class="pn">{</span><span class="va">name</span><span class="pn">:</span> <span class="bi">len</span><span class="pn">(</span><span class="va">name</span><span class="pn">)</span> <span class="kw">for</span> <span class="va">name</span> <span class="kw">in</span> <span class="va">names</span><span class="pn">}</span>
+<span class="fn">print</span><span class="pn">(</span><span class="va">name_lengths</span><span class="pn">)</span>  <span class="cm"># {'Pavel': 5, 'সাকিব': 5, 'রাকিব': 5}</span>
+
+<span class="cm"># Lambda function (ছোট anonymous function)</span>
+<span class="va">square</span> <span class="op">=</span> <span class="kw">lambda</span> <span class="va">x</span><span class="pn">:</span> <span class="va">x</span> <span class="op">**</span> <span class="nm">2</span>
+<span class="fn">print</span><span class="pn">(</span><span class="fn">square</span><span class="pn">(</span><span class="nm">5</span><span class="pn">))</span>  <span class="cm"># 25</span>
+
+<span class="va">add</span> <span class="op">=</span> <span class="kw">lambda</span> <span class="va">a</span><span class="pn">,</span> <span class="va">b</span><span class="pn">:</span> <span class="va">a</span> <span class="op">+</span> <span class="va">b</span>
+<span class="fn">print</span><span class="pn">(</span><span class="fn">add</span><span class="pn">(</span><span class="nm">3</span><span class="pn">,</span> <span class="nm">7</span><span class="pn">))</span>   <span class="cm"># 10</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-label">▶ OUTPUT</div>
+        <div class="output-text">[1, 4, 9, 16, 25]
+[1, 4, 9, 16, 25]
+[2, 4, 6, 8, 10]
+['HELLO', 'WORLD', 'PYTHON']
+{'Pavel': 5, 'সাকিব': 5, 'রাকিব': 5}
+25
+10</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL TIPS -->
+<div class="divider">🌟 পরামর্শ ও পরবর্তী পদক্ষেপ 🌟</div>
+
+<div class="section-card" style="margin-bottom:40px">
+  <div class="section-header sh-purple">
+    <span class="section-icon">🚀</span>
+    <div>
+      <div class="section-title" style="color:var(--accent5)">Python শেখার পরামর্শ</div>
+    </div>
+  </div>
+  <div class="section-body">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+      <div class="step" style="flex-direction:column;gap:8px">
+        <div style="font-size:2rem">📅</div>
+        <div class="step-title">প্রতিদিন অনুশীলন করো</div>
+        <div class="step-desc">প্রতিদিন অন্তত ৩০ মিনিট code লেখো। ধারাবাহিকতাই সাফল্যের চাবিকাঠি।</div>
+      </div>
+      <div class="step" style="flex-direction:column;gap:8px">
+        <div style="font-size:2rem">🔨</div>
+        <div class="step-title">প্রজেক্ট তৈরি করো</div>
+        <div class="step-desc">Calculator, Quiz game, To-do list — ছোট ছোট project বানাও।</div>
+      </div>
+      <div class="step" style="flex-direction:column;gap:8px">
+        <div style="font-size:2rem">❌</div>
+        <div class="step-title">Error-কে ভয় পেও না</div>
+        <div class="step-desc">Error মানে শেখার সুযোগ! প্রতিটি Error পড়ো, বোঝো।</div>
+      </div>
+      <div class="step" style="flex-direction:column;gap:8px">
+        <div style="font-size:2rem">🌐</div>
+        <div class="step-title">Resources ব্যবহার করো</div>
+        <div class="step-desc">W3Schools, Python Docs, YouTube — এগুলো ফ্রি ও দারুণ।</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;padding:20px;background:rgba(199,125,255,0.08);border-radius:16px;border:1px solid rgba(199,125,255,0.2);text-align:center">
+      <div style="font-size:1.5rem;margin-bottom:8px">🎯 পরবর্তী কী শিখবে?</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px">
+        <span class="tag" style="background:rgba(0,212,255,0.12);color:var(--accent1)">Inheritance (OOP)</span>
+        <span class="tag" style="background:rgba(255,217,61,0.12);color:var(--accent3)">Decorators</span>
+        <span class="tag" style="background:rgba(107,203,119,0.12);color:var(--accent4)">Generators</span>
+        <span class="tag" style="background:rgba(255,107,107,0.12);color:var(--accent2)">Regular Expressions</span>
+        <span class="tag" style="background:rgba(199,125,255,0.12);color:var(--accent5)">NumPy & Pandas</span>
+        <span class="tag" style="background:rgba(255,154,60,0.12);color:var(--accent6)">Flask Web Dev</span>
+        <span class="tag" style="background:rgba(0,212,255,0.12);color:var(--accent1)">Machine Learning</span>
+        <span class="tag" style="background:rgba(107,203,119,0.12);color:var(--accent4)">Django Framework</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div style="font-size:1.5rem;margin-bottom:10px">🐍</div>
+  <p>তৈরি করেছেন <strong>Pavel</strong>  · CSE Department</p>
+  <p style="margin-top:6px">CSE-401 Web Engineering | Python Complete Reference Guide</p>
+  <p style="margin-top:10px;opacity:0.5">Happy Coding! 🚀 Python শেখো, স্বপ্ন পূরণ করো!</p>
+</footer>
+
+<!-- SCROLL TOP BUTTON -->
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ===== STARS =====
+const starsContainer = document.getElementById('stars');
+for(let i = 0; i < 120; i++){
+  const star = document.createElement('div');
+  star.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  star.style.cssText = `
+    width:${size}px; height:${size}px;
+    top:${Math.random()*100}%;
+    left:${Math.random()*100}%;
+    animation-duration:${Math.random()*4+2}s;
+    animation-delay:${Math.random()*4}s;
+  `;
+  starsContainer.appendChild(star);
+}
+
+// ===== PROGRESS BAR =====
+const progressBar = document.getElementById('progress-bar');
+const scrollTopBtn = document.getElementById('scroll-top');
+
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (scrolled / total * 100) + '%';
+  if(scrolled > 300) scrollTopBtn.classList.add('show');
+  else scrollTopBtn.classList.remove('show');
+});
+
+// ===== COPY CODE =====
+function copyCode(btn) {
+  const pre = btn.closest('.code-wrap').querySelector('pre');
+  const text = pre.innerText || pre.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✅ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(() => {
+    btn.textContent = 'Error!';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  });
+}
+
+// ===== SCROLL ANIMATION (Intersection Observer) =====
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, idx) => {
+    if(entry.isIntersecting){
+      entry.target.style.animationDelay = '0s';
+      entry.target.style.animationPlayState = 'running';
+    }
+  });
+}, { threshold: 0.1 });
+
+sections.forEach(s => {
+  s.style.animationPlayState = 'paused';
+  observer.observe(s);
+});
+
+// ===== 3D MOUSE PARALLAX ON HEADER =====
+document.querySelector('header').addEventListener('mousemove', (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width - 0.5;
+  const y = (e.clientY - rect.top) / rect.height - 0.5;
+  const logo = document.querySelector('.python-3d');
+  logo.style.transform = `translateY(${y*-15}px) rotateY(${x*25}deg) rotateX(${y*-15}deg)`;
+});
+document.querySelector('header').addEventListener('mouseleave', () => {
+  const logo = document.querySelector('.python-3d');
+  logo.style.transform = '';
+});
+</script>
+
+</body>
+</html>

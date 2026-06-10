@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>দ্বিতীয় অধ্যায় - কমিউনিকেশন সিস্টেম ও নেটওয়ার্কিং</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Oxanium:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --green: #10b981;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --border: #1e293b;
+    --glow: 0 0 20px rgba(0,212,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(124,58,237,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(0,212,255,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    gap: 16px;
+  }
+
+  .logo {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .logo span { color: var(--accent2); }
+
+  .header-stats {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+  }
+
+  .stat-pill .val {
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 24px 32px;
+    text-align: center;
+  }
+
+  .chapter-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(0,212,255,0.1));
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: 'Oxanium', sans-serif;
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #fff 30%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  /* ===== FILTERS ===== */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'Hind Siliguri', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+    font-weight: 600;
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-container {
+    max-width: 960px;
+    margin: 0 auto 24px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  /* ===== SCORE SUMMARY ===== */
+  .score-summary {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .score-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 20px;
+    text-align: center;
+    min-width: 80px;
+  }
+
+  .score-card .num {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  .score-card .lbl {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .score-card.correct .num { color: var(--green); }
+  .score-card.wrong .num { color: var(--red); }
+  .score-card.skip .num { color: var(--yellow); }
+
+  /* ===== QUESTION CARD ===== */
+  .questions-list {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    animation: fadeUp 0.3s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-card:hover {
+    border-color: rgba(0,212,255,0.2);
+    box-shadow: var(--glow);
+  }
+
+  .q-card.answered-correct {
+    border-color: rgba(16,185,129,0.4);
+    background: linear-gradient(135deg, var(--surface), rgba(16,185,129,0.05));
+  }
+
+  .q-card.answered-wrong {
+    border-color: rgba(239,68,68,0.3);
+    background: linear-gradient(135deg, var(--surface), rgba(239,68,68,0.04));
+  }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 20px 14px;
+  }
+
+  .q-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oxanium', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .q-text {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .q-board {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2px 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .q-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 0 20px 16px;
+  }
+
+  @media (max-width: 500px) {
+    .q-options { grid-template-columns: 1fr; }
+  }
+
+  .opt-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    background: rgba(0,212,255,0.08);
+    border-color: var(--accent);
+    transform: translateX(2px);
+  }
+
+  .opt-btn:disabled { cursor: default; }
+
+  .opt-btn.correct {
+    background: rgba(16,185,129,0.12);
+    border-color: var(--green);
+    color: #6ee7b7;
+  }
+
+  .opt-btn.wrong {
+    background: rgba(239,68,68,0.1);
+    border-color: var(--red);
+    color: #fca5a5;
+  }
+
+  .opt-btn.reveal-correct {
+    background: rgba(16,185,129,0.08);
+    border-color: rgba(16,185,129,0.4);
+    color: #6ee7b7;
+  }
+
+  .opt-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'Oxanium', sans-serif;
+  }
+
+  .opt-btn.correct .opt-label { background: var(--green); color: #fff; }
+  .opt-btn.wrong .opt-label { background: var(--red); color: #fff; }
+  .opt-btn.reveal-correct .opt-label { background: rgba(16,185,129,0.3); color: #6ee7b7; }
+
+  /* ===== EXPLANATION ===== */
+  .explanation {
+    margin: 0 20px 16px;
+    padding: 14px 16px;
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.15);
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #94a3b8;
+    display: none;
+  }
+
+  .explanation.show { display: block; }
+  .explanation strong { color: var(--accent); }
+
+  /* ===== TOPIC DIVIDER ===== */
+  .topic-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 4px;
+  }
+
+  .topic-divider .topic-name {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    white-space: nowrap;
+  }
+
+  .topic-divider::before, .topic-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border));
+  }
+
+  .topic-divider::before {
+    background: linear-gradient(90deg, transparent, rgba(124,58,237,0.3));
+  }
+
+  /* ===== RESET BUTTON ===== */
+  .action-bar {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 50;
+    display: flex;
+    gap: 10px;
+  }
+
+  .fab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: none;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  .fab-primary {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff;
+  }
+
+  .fab-secondary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .fab:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+
+  /* Result overlay */
+  .result-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .result-overlay.show { display: flex; }
+
+  .result-modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+    animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .result-emoji { font-size: 64px; margin-bottom: 16px; }
+
+  .result-title {
+    font-family: 'Oxanium', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .result-subtitle { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+
+  .result-score-ring {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid var(--accent);
+    background: rgba(0,212,255,0.05);
+    box-shadow: 0 0 30px rgba(0,212,255,0.2);
+  }
+
+  .result-score-ring .big { font-family: 'Oxanium', sans-serif; font-size: 36px; font-weight: 800; color: var(--accent); }
+  .result-score-ring .small { font-size: 12px; color: var(--muted); }
+
+  .result-stats {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  .result-stat {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--surface2);
+  }
+
+  .result-stat .n { font-family: 'Oxanium', sans-serif; font-size: 22px; font-weight: 700; }
+  .result-stat .l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .result-stat.c .n { color: var(--green); }
+  .result-stat.w .n { color: var(--red); }
+
+  .btn-restart {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .btn-restart:hover { opacity: 0.9; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">ICT <span>HSC</span></div>
+    <div class="header-stats">
+      <div class="stat-pill">প্রশ্ন: <span class="val" id="hdr-total">120</span></div>
+      <div class="stat-pill">✓ <span class="val" id="hdr-correct" style="color:var(--green)">0</span></div>
+      <div class="stat-pill">✗ <span class="val" id="hdr-wrong" style="color:var(--red)">0</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="chapter-badge">📡 দ্বিতীয় অধ্যায়</div>
+  <h1>কমিউনিকেশন সিস্টেম ও নেটওয়ার্কিং</h1>
+  <p class="subtitle">HSC পরীক্ষার্থীদের জন্য — ১২০টি বাছাইকৃত বহুনির্বাচনি প্রশ্নোত্তর</p>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterTopic('all', this)">সব টপিক</button>
+    <button class="filter-btn" onclick="filterTopic('bandwidth', this)">ব্যান্ডউইথ</button>
+    <button class="filter-btn" onclick="filterTopic('transmission', this)">ট্রান্সমিশন মেথড</button>
+    <button class="filter-btn" onclick="filterTopic('mode', this)">ট্রান্সমিশন মোড</button>
+    <button class="filter-btn" onclick="filterTopic('delivery', this)">ডেলিভারি মোড</button>
+    <button class="filter-btn" onclick="filterTopic('medium', this)">মাধ্যম</button>
+    <button class="filter-btn" onclick="filterTopic('wireless', this)">তারবিহীন</button>
+    <button class="filter-btn" onclick="filterTopic('mobile', this)">মোবাইল</button>
+    <button class="filter-btn" onclick="filterTopic('network', this)">নেটওয়ার্কিং</button>
+    <button class="filter-btn" onclick="filterTopic('topology', this)">টপোলজি</button>
+    <button class="filter-btn" onclick="filterTopic('cloud', this)">ক্লাউড</button>
+  </div>
+</div>
+
+<div class="progress-container">
+  <div class="progress-info">
+    <span id="prog-text">০ / ১২০ উত্তর দেওয়া হয়েছে</span>
+    <span id="prog-pct">০%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="score-summary" style="margin-top:16px">
+    <div class="score-card correct"><div class="num" id="sc-correct">0</div><div class="lbl">সঠিক</div></div>
+    <div class="score-card wrong"><div class="num" id="sc-wrong">0</div><div class="lbl">ভুল</div></div>
+    <div class="score-card skip"><div class="num" id="sc-skip">120</div><div class="lbl">বাকি</div></div>
+  </div>
+</div>
+
+<div class="questions-list" id="questions-list"></div>
+
+<div class="action-bar">
+  <button class="fab fab-secondary" onclick="showResult()">📊 ফলাফল</button>
+  <button class="fab fab-primary" onclick="resetAll()">🔄 রিসেট</button>
+</div>
+
+<div class="result-overlay" id="result-overlay">
+  <div class="result-modal">
+    <div class="result-emoji" id="res-emoji">🎓</div>
+    <div class="result-title" id="res-title">ফলাফল</div>
+    <div class="result-subtitle" id="res-sub"></div>
+    <div class="result-score-ring">
+      <div class="big" id="res-pct">0%</div>
+      <div class="small">স্কোর</div>
+    </div>
+    <div class="result-stats">
+      <div class="result-stat c"><div class="n" id="res-c">0</div><div class="l">সঠিক</div></div>
+      <div class="result-stat w"><div class="n" id="res-w">0</div><div class="l">ভুল</div></div>
+      <div class="result-stat"><div class="n" id="res-t">0</div><div class="l">মোট চেষ্টা</div></div>
+    </div>
+    <button class="btn-restart" onclick="resetAll(); closeResult()">🔄 আবার শুরু করুন</button>
+    <button class="btn-restart" style="margin-top:10px;background:var(--surface2);border:1px solid var(--border);color:var(--text)" onclick="closeResult()">✕ বন্ধ করুন</button>
+  </div>
+</div>
+
+<script>
+const TOPICS = {
+  bandwidth: 'ব্যান্ডউইথ',
+  transmission: 'ডেটা ট্রান্সমিশন মেথড',
+  mode: 'ডেটা ট্রান্সমিশন মোড',
+  delivery: 'ডেটা ডেলিভারি মোড',
+  medium: 'ডেটা কমিউনিকেশন মাধ্যম',
+  wireless: 'তারবিহীন মাধ্যম',
+  mobile: 'মোবাইল যোগাযোগ',
+  network: 'কম্পিউটার নেটওয়ার্কিং',
+  topology: 'নেটওয়ার্ক টপোলজি',
+  cloud: 'ক্লাউড কম্পিউটিং'
+};
+
+const questions = [
+  // ডেটা কমিউনিকেশন সিস্টেম
+  { id:1, topic:'bandwidth', board:'ঢা. বো. ১৬', q:'ডেটা কমিউনিকেশন কী?', opts:['দুটি ডিভাইসের মধ্যে তথ্যের বিনিময়','মাধ্যমবিহীন, তথ্যের প্রবাহ','শুধুমাত্র তারযুক্ত তথ্যের প্রবাহ','শুধুমাত্র কম্পিউটার নির্ভর যোগাযোগ'], ans:0, exp:'এক ডিভাইস থেকে অন্য ডিভাইসে নির্ভরযোগ্যভাবে তথ্য আদান-প্রদান তথা তথ্য বিনিময়কে বলা হয় ডেটা কমিউনিকেশন।' },
+  { id:2, topic:'bandwidth', q:'ডেটা কমিউনিকেশনের মূল উপাদান কতটি?', opts:['৫টি','৭টি','৪টি','৩টি'], ans:0, exp:'একটি ডেটা কমিউনিকেশন সিস্টেম সাধারণত পাঁচটি উপাদান নিয়ে গঠিত হয়। যথা: i. মেসেজ, ii. প্রেরক, iii. মাধ্যম, iv. প্রাপক, v. প্রোটোকল।' },
+  { id:3, topic:'bandwidth', board:'য. বো. ১৭', q:'ডেটা স্থানান্তরের হার কোনটি?', opts:['ব্যান্ড মিটার','ব্যান্ডউইথ','ডেটা ট্রান্সমিশন','ডেটা কানেকশন'], ans:1, exp:'প্রতি সেকেন্ডে যে পরিমাণ ডেটা এক স্থান হতে অন্য স্থানে স্থানান্তরিত হয় তাকে অর্থাৎ ডেটা স্থানান্তরের হারকে ব্যান্ডউইথ বলে।' },
+  { id:4, topic:'bandwidth', board:'মা. বো. ১৬', q:'ব্যান্ডউইথ কী?', opts:['ডেটা প্রবাহের মাধ্যম','ডেটা প্রবাহের হার','ডেটা প্রবাহের দিক','ডেটা প্রবাহের পদ্ধতি'], ans:1, exp:'প্রতি সেকেন্ডে যে পরিমাণ ডেটা এক স্থান থেকে অন্য স্থানে স্থানান্তরিত হয় তাকে ব্যান্ডউইথ বলে।' },
+  { id:5, topic:'bandwidth', board:'কু. বো. ১৭', q:'bps এর পূর্ণ নাম কী?', opts:['bit per section','bit per security','bit per second','bit per secondary'], ans:2, exp:'bps = bit per second। বর্তমানে bps এর পরিবর্তে Kbps, Mbps, Gbps এ ব্যান্ডউইথ হিসাব করা হয়।' },
+  { id:6, topic:'bandwidth', board:'ব. বো. ২৪', q:'ব্যান্ডউইথ নির্ভর করে কোনটির উপর?', opts:['প্রাপক','প্রেরক','মাধ্যম','ব্যবহারকারী'], ans:2, exp:'ব্যান্ডউইথ নির্ভর করে মাধ্যমের উপর।' },
+  { id:7, topic:'bandwidth', board:'ম. বো. ২৪', q:'কোনো চ্যানেলের ভেতর দিয়ে ৪ সেকেন্ডে ৩২ kb ডেটা স্থানান্তরিত হলে তার ব্যান্ডউইথ কত?', opts:['8 bps','8 kbps','192 kbps','1 mbps'], ans:1, exp:'4s এ 32 kb, সুতরাং 1s এ = 32/4 = 8 kbps' },
+  { id:8, topic:'bandwidth', board:'সি. বো. ২৩', q:'একটি চ্যানেল দিয়ে ৫ সেকেন্ডে ৯০০০ bit স্থানান্তরিত হলে তার ব্যান্ডউইথ হয়?', opts:['1800 gbps','1800 mbps','1800 kbps','1800 bps'], ans:3, exp:'5s এ 9000 b, সুতরাং 1s এ = 9000/5 = 1800 bps' },
+  { id:9, topic:'bandwidth', board:'য. বো. ২৪', q:'HD ভিডিও কনফারেন্সিং সার্ভিসের প্রয়োজনীয় ব্যান্ডউইথ কোনটি?', opts:['0.5 Mbps','0.7 Mbps','1 Mbps','4 Mbps'], ans:3, exp:'HD ভিডিও কনফারেন্সিং এবং অনলাইন HD মাল্টিপ্লেয়ার গেমিং উভয়ের জন্য প্রয়োজনীয় ব্যান্ডউইথ 4 Mbps।' },
+  { id:10, topic:'bandwidth', board:'দি. বো. ২৩', q:'ফোন কল (VoIP) এর ব্যান্ডউইথ কত?', opts:['0.5 Mbps','0.7 Mbps','1.5 Mbps','4 Mbps'], ans:0, exp:'ফোন কল (VoIP) এর প্রয়োজনীয় ব্যান্ডউইথ 0.5 Mbps।' },
+  { id:11, topic:'bandwidth', board:'কু. বো. ২৩', q:'ব্যান্ডউইথের অন্য নাম হলো— i. ডেটা ট্রান্সমিশন স্পিড ii. ব্যান্ড স্পিড iii. মোবাইল স্পিড', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:0, exp:'ব্যান্ডউইথের অন্য নাম ডেটা ট্রান্সমিশন স্পিড এবং ব্যান্ড স্পিড।' },
+  { id:12, topic:'bandwidth', q:'ডেটা কমিউনিকেশনের গতিকে কয় ভাগে ভাগ করা যায়?', opts:['২','৩','৪','৫'], ans:1, exp:'কমিউনিকেশনের গতিকে ৩ ভাগে ভাগ করা যায়। যথা- ১. ন্যারোব্যান্ড, ২. ভয়েসব্যান্ড, ৩. ব্রডব্যান্ড।' },
+  { id:13, topic:'bandwidth', board:'সি. বো. ১৯', q:'ন্যারো ব্যান্ডের সর্বোচ্চ গতি কত?', opts:['300 bps','6900 pbs','9600 bps','1mbps'], ans:0, exp:'ন্যারোব্যান্ডের গতি ৪৫-৩০০ bps, ভয়েসব্যান্ডের গতি ১২০০-৯৬০০ bps, ব্রডব্যান্ডের গতি 1Mbps-1Gbps।' },
+  { id:14, topic:'bandwidth', board:'ঢা. বো. ১৬', q:'ন্যারো ব্যান্ডে সর্বনিম্ন ডেটা স্পিড কত bps?', opts:['35','45','200','300'], ans:1, exp:'ন্যারোব্যান্ডের সর্বনিম্ন গতি ৪৫ bps।' },
+  { id:15, topic:'bandwidth', q:'ভয়েস ব্যান্ড এর সর্বোচ্চ গতি কত?', opts:['6900 bps','6900 kbps','9600 bps','9600 kbps'], ans:2, exp:'ভয়েসব্যান্ডের সর্বোচ্চ গতি ৯৬০০ bps।' },
+  { id:16, topic:'bandwidth', board:'য. বো. ১৯', q:'কম্পিউটার থেকে প্রিন্টারে ডেটা স্থানান্তরিত হয়—', opts:['ন্যারো ব্যান্ড','ভয়েস ব্যান্ড','হাফ-ডুপ্লেক্স','ফুল ডুপ্লেক্স'], ans:1, exp:'কম্পিউটার থেকে প্রিন্টারে ডেটা ভয়েস ব্যান্ডে স্থানান্তরিত হয়।' },
+
+  // ডেটা ট্রান্সমিশন মেথড
+  { id:17, topic:'transmission', q:'বিট সিনক্রোনাইজেশনের উপর ভিত্তি করে সিরিয়াল ট্রান্সমিশন পদ্ধতিকে কয়ভাগে ভাগ করা যায়?', opts:['২','৩','৪','৫'], ans:1, exp:'বিট সিনক্রোনাইজেশনের উপর ভিত্তি করে ৩ ভাগে ভাগ করা যায়। ১. অ্যাসিনক্রোনাস ট্রান্সমিশন ২. সিনক্রোনাস ট্রান্সমিশন ৩. আইসোক্রোনাস ট্রান্সমিশন।' },
+  { id:18, topic:'transmission', q:'বিট সিনক্রোনাইজেশন হচ্ছে— i. বিট প্রেরণের সমন্বিত পদ্ধতি ii. ডেটার বিটের বিন্যাস ও সংযুক্ত অতিরিক্ত বিট iii. ব্যান্ড উইডথের পরিমাণ বৃদ্ধি পাওয়া', opts:['i, ii','i, iii','ii, iii','i, ii, iii'], ans:0, exp:'বিট সিনক্রোনাইজেশন হলো বিট প্রেরণের সমন্বিত পদ্ধতি এবং ডেটার বিটের বিন্যাস ও সংযুক্ত অতিরিক্ত বিটের বিষয়।' },
+  { id:19, topic:'transmission', board:'ব. বো. ১৭', q:'অ্যাসিনক্রোনাস ট্রান্সমিশনের সুবিধা হলো—', opts:['প্রাইমারি স্টোরেজ ডিভাইসের প্রয়োজন হয় না','ডাটা ট্রান্সমিশনের গতি বেশি','ব্লক আকারে ডাটা প্রেরিত হয়','স্যাটেলাইটে ব্যবহার অধিক উপযোগী'], ans:0, exp:'অ্যাসিনক্রোনাস ট্রান্সমিশনে প্রেরকের কোনো প্রাইমারি স্টোরেজ ডিভাইস (RAM, Cache অথবা CPU মেমোরি ইত্যাদি) প্রয়োজন হয় না।' },
+  { id:20, topic:'transmission', board:'য. বো. ১৭', q:'সিনক্রোনাস ট্রান্সমিশনের সুবিধা কোনটি?', opts:['বিরতিহীন ডেটা ট্রান্সমিশন','রিয়েল টাইম ট্রান্সমিশন','প্রাইমারি স্টোরেজ প্রয়োজন নেই','যখন খুশি ডেটা প্রেরণ করতে পারে'], ans:0, exp:'সিনক্রোনাস ট্রান্সমিশনে স্টার্ট ও স্টপ বিটের প্রয়োজন না হওয়ায় একবারে অনেক তথ্য পাঠানো যায়, ট্রান্সমিশন গতি অনেক দ্রুত হয়।' },
+  { id:21, topic:'transmission', board:'রা. বো. ২৪', q:'রিয়েল টাইম অ্যাপ্লিকেশনে কোন ডেটা ট্রান্সমিশন পদ্ধতির প্রচলন বেশি?', opts:['অ্যাসিনক্রোনাস','সিনক্রোনাস','আইসোক্রোনাস','সিমপ্লেক্স'], ans:2, exp:'রিয়েল টাইম অ্যাপ্লিকেশন যেমন: লাইভ টিভি সম্প্রচার, স্ট্রিমিং ভিডিও ইত্যাদিতে আইসোক্রোনাস পদ্ধতি বেশি ব্যবহৃত হয়।' },
+
+  // ডেটা ট্রান্সমিশন মোড
+  { id:22, topic:'mode', board:'মা. বো. ১৭', q:'ডেটা ট্রান্সমিশন মোড কত প্রকার?', opts:['২','৩','৪','৫'], ans:1, exp:'ডেটা স্থানান্তরের প্রবাহের দিকের উপর ভিত্তি করে ডেটা ট্রান্সমিশন মোডকে সাধারণত তিনভাগে ভাগ করা হয়। ক. সিমপ্লেক্স মোড খ. হাফ-ডুপ্লেক্স মোড গ. ফুল-ডুপ্লেক্স মোড।' },
+  { id:23, topic:'mode', board:'দি. বো. ১৯', q:'একই সাথে উভয় দিক দিয়ে ডেটা স্থানান্তর পদ্ধতিকে কী বলে?', opts:['সিমপ্লেক্স','হাফ-ডুপ্লেক্স','ফুল-ডুপ্লেক্স','মাল্টিকাস্ট'], ans:2, exp:'ফুল-ডুপ্লেক্স পদ্ধতিতে ডেটা স্থানান্তরের ক্ষেত্রে উভয় দিক থেকে একই সময়ে ডেটা প্রেরণ ও গ্রহণ করা যায়।' },
+  { id:24, topic:'mode', board:'য. বো. ২৪', q:'কী বোর্ড ও কম্পিউটারের মধ্যে ডেটা সঞ্চালনের মোড কোনটি?', opts:['সিমপ্লেক্স','হাফ-ডুপ্লেক্স','ফুল-ডুপ্লেক্স','মাল্টিকাস্ট'], ans:0, exp:'কী বোর্ড ও কম্পিউটারের মধ্যে ডেটা সঞ্চালনের মোড সিমপ্লেক্স। সিমপ্লেক্স মোডে এক প্রান্ত কেবল ডেটা প্রেরণ করে এবং অপরপ্রান্ত কেবল ডেটা গ্রহণ করে।' },
+  { id:25, topic:'mode', board:'দি. বো. ২৪', q:'নিচের কোনটি Simplex মোডের উদাহরণ?', opts:['জয়স্টিক','ফ্যাক্স','টেলিফোন','এস.এম.এস'], ans:0, exp:'জয়স্টিক হলো Simplex মোডের উদাহরণ। টেলিভিশন, রেডিও, জয়স্টিক ইত্যাদি Simplex মোডে কাজ করে।' },
+  { id:26, topic:'mode', board:'রা. বো. ১৭', q:'কম্পিউটার ও মাল্টিমিডিয়া প্রজেক্টরের মধ্যে ডেটা সঞ্চালন মোড কোনটি?', opts:['সিমপ্লেক্স','হাফ-ডুপ্লেক্স','ফুল-ডুপ্লেক্স','মাল্টিকাস্ট'], ans:0, exp:'কম্পিউটার ও মাল্টিমিডিয়া প্রজেক্টরের মধ্যে ডেটা সঞ্চালন মোড সিমপ্লেক্স।' },
+  { id:27, topic:'mode', board:'সি. বো. ১৭', q:'নিচের চিত্রটি কোন মোডের? (A থেকে B, C, D, E তে একমুখী তীর)', opts:['সিমপ্লেক্স','হাফ-ডুপ্লেক্স','ফুল-ডুপ্লেক্স','মাল্টিকাস্ট'], ans:0, exp:'চিত্রে একমুখী তীর থাকায় এটি সিমপ্লেক্স মোড।' },
+  { id:28, topic:'mode', board:'য. বো. ১৭', q:'কোনটির মাধ্যমে একই সময়ে ডেটা দুদিকে যেতে পারে?', opts:['Simplex','Half duplex','Broad cast','Full duplex'], ans:3, exp:'ফুল-ডুপ্লেক্স মোডে একই সময়ে ডেটা দুদিকে যেতে পারে।' },
+  { id:29, topic:'mode', board:'চ. বো. ১৭', q:'ফুল ডুপ্লেক্স মোডে চলে— i. মোবাইল ফোন ii. ল্যান্ড ফোন iii. রেডিও ব্রডকাস্ট', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:0, exp:'মোবাইল ফোন ও ল্যান্ড ফোন উভয়ই ফুল ডুপ্লেক্স মোডে চলে।' },
+  { id:30, topic:'mode', board:'চ. বো. ১৯', q:'কীবোর্ড থেকে সিপিইউতে ডেটা স্থানান্তরের ব্যবহৃত ট্রান্সমিশনের বৈশিষ্ট্য হলো— i. ডেটা ব্লক আকারে স্থানান্তরিত হয় ii. যেকোনো সময় ডেটা প্রেরণ ও গ্রহণ করতে পারে iii. প্রাইমারি স্টোরেজ ডিভাইসের প্রয়োজন হয় না', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:2, exp:'কীবোর্ড থেকে সিপিইউতে ডেটা স্থানান্তরে অ্যাসিনক্রোনাস ট্রান্সমিশন ব্যবহৃত হয়।' },
+  { id:31, topic:'mode', board:'কু. বো. ১৬', q:'দুইজন নিরাপত্তা কর্মকর্তা নিজেদের মধ্যে যোগাযোগ করেন কিন্তু একই সময়ে তারা কথা বলতে পারেন না — তারা কোন ডেটা ট্রান্সমিশন মোড ব্যবহার করেন?', opts:['সিমপ্লেক্স','হাফ-ডুপ্লেক্স','ফুল-ডুপ্লেক্স','মাল্টিপ্লেক্স'], ans:1, exp:'ওয়াকি-টকিতে একই সময়ে দুজন কথা বলতে পারেন না, তাই এটি হাফ-ডুপ্লেক্স মোড।' },
+  { id:32, topic:'mode', board:'কু. বো. ১৬', q:'একই সময়ে যোগাযোগ করার ক্ষেত্রে তাদের যে ডিভাইস প্রয়োজন— i. মোবাইল ii. ওয়াকি-টকি iii. রেডিও', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:0, exp:'মোবাইল ও ওয়াকি-টকি হাফ-ডুপ্লেক্স মোডের উদাহরণ।' },
+
+  // ডেটা ডেলিভারি মোড
+  { id:33, topic:'delivery', board:'কু. বো. ২৪', q:'রেডিও ও টেলিভিশন সম্প্রচার কোন ধরনের কমিউনিকেশন মোড?', opts:['ইউনিকাস্ট','মাল্টিকাস্ট','ব্রডকাস্ট','অ্যানিকাস্ট'], ans:2, exp:'ব্রডকাস্টে একটি প্রেরক থাকে এবং নেটওয়ার্কভুক্ত সকলে ঐ প্রেরক কর্তৃক পাঠানো ডাটা গ্রহণ করতে পারে। রেডিও ও টেলিভিশন ব্রডকাস্ট মোডের উদাহরণ।' },
+  { id:34, topic:'delivery', board:'চ. বো. ২৪', q:'চ্যাটিং ও গ্রুপ SMS এ ব্যবহৃত ডেটা ট্রান্সমিশন মোড হয়?', opts:['ব্রডকাস্ট','সিমপ্লেক্স','মাল্টিকাস্ট','ইউনিকাস্ট'], ans:2, exp:'মাল্টিকাস্টে নির্দিষ্ট একটি প্রেরক থাকে এবং শুধুমাত্র অনুমোদিত ডিভাইসমূহ প্রেরক কর্তৃক পাঠানো ডাটা গ্রহণ করতে পারে। ভিডিও কনফারেন্সিং, চ্যাটিং, গ্রুপ ভিডিও চ্যাটিং ইত্যাদি মাল্টিকাস্ট মোডের উদাহরণ।' },
+  { id:35, topic:'delivery', board:'ম. বো. ২৪', q:'Single SMS এর মোড কোনটি?', opts:['মাল্টিকাস্ট','ব্রডকাস্ট','ফুল-ডুপ্লেক্স','ইউনিকাস্ট'], ans:3, exp:'একজন প্রেরক এবং একজন প্রাপকের মধ্যে ডেটা আদান প্রদান হলে তাকে ইউনিকাস্ট বলে।' },
+  { id:36, topic:'delivery', board:'ঢা. বো. ২৪', q:'মাল্টিকাস্ট মোড হতে পারে— (i) Simplex (ii) Half-duplex (iii) Full-duplex', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:2, exp:'মাল্টিকাস্টে হাফ-ডুপ্লেক্স (SMS গ্রুপ) কিংবা ফুল ডুপ্লেক্স (অডিও, ভিডিও কনফারেন্স) এর মাধ্যমে ডেটা ট্রান্সমিশন হয়।' },
+  { id:37, topic:'delivery', board:'ব. বো. ২৪', q:'উদ্দীপকে (Star টপোলজি চিত্র) ট্রান্সমিশন মোড কোনটি?', opts:['ইউনিকাস্ট','মাল্টিকাস্ট','ব্রডকাস্ট','ফুল-ডুপ্লেক্স'], ans:2, exp:'স্টার টপোলজিতে কেন্দ্রীয় ডিভাইস সকলের কাছে ডেটা পাঠায়, তাই এটি ব্রডকাস্ট মোড।' },
+  { id:38, topic:'delivery', board:'ব. বো. ২৪', q:'উদ্দীপকটি টপোলজি হিসেবে কাজ করতে যখন— (i) A কে হাব বিবেচনা করা হয় (ii) নোডগুলো আন্তঃসংযোগ করলে (iii) C বিচ্ছিন্ন হলে', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:0, exp:'নোডে আন্তঃসংযোগ → মেশ, A হাব হলে → স্টার।' },
+  { id:39, topic:'delivery', board:'সি. বো. ১৯', q:'টেলিভিশন ডেটা ট্রান্সমিশন মোড হচ্ছে— i. সিমপ্লেক্স ii. মাল্টিকাস্ট iii. ব্রডকাস্ট', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:1, exp:'টেলিভিশন সিমপ্লেক্স এবং ব্রডকাস্ট উভয় মোডে কাজ করে।' },
+
+  // ডেটা কমিউনিকেশন মাধ্যম - তারযুক্ত
+  { id:40, topic:'medium', q:'ডেটা কমিউনিকেশনের প্রধান মাধ্যম কোনটি?', opts:['২টি','৩টি','৪টি','৭টি'], ans:0, exp:'ডেটা কমিউনিকেশনের প্রধান মাধ্যম ২টি: তারবিহীন এবং তারযুক্ত।' },
+  { id:41, topic:'medium', board:'ম. বো. ২৪', q:'10 BASE-5 নিচের কোনটি?', opts:['থিননেট','ইউটিপি','এসটিপি','থিকনেট'], ans:3, exp:'থিকনেট → 10 base 5, থিননেট → 10 base 2' },
+  { id:42, topic:'medium', board:'সম্মিলিত বো. ১৮', q:'কো-এক্সিয়াল ক্যাবল কয়ভাগে বিভক্ত?', opts:['দুই','তিন','চার','পাঁচ'], ans:0, exp:'কো-এক্সিয়াল ক্যাবল দুই ভাগে বিভক্ত: থিকনেট এবং থিননেট।' },
+  { id:43, topic:'medium', board:'দি. বো. ১৬', q:'কো-এক্সিয়াল ক্যাবলের ডেটা প্রেরণের সাধারণ হার কত?', opts:['100 Mbps','200 Mbps','2 Gbps','40 Gbps'], ans:1, exp:'কো-এক্সিয়াল ক্যাবলের ডাটা ট্রান্সফার রেট সাধারণত ২০০ Mbps হয়।' },
+  { id:44, topic:'medium', board:'মা. বো. ১৬', q:'অপটিক্যাল ফাইবার ক্যাবলের সুবিধা হলো— i. এর মাধ্যমে দ্রুতগতিতে ডেটা স্থানান্তর করা যায় ii. এটির রক্ষাণাবেক্ষণ সহজতর iii. এটি বিদ্যুৎ ও চৌম্বকীয় প্রভাবমুক্ত', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:1, exp:'ফাইবার অপটিক ক্যাবলের মধ্য দিয়ে দ্রুতগতিতে ডেটা স্থানান্তর করা যায় এবং এটি বিদ্যুৎ ও চৌম্বকীয় প্রভাবমুক্ত।' },
+  { id:45, topic:'medium', board:'ব. বো. ২৪', q:'আবহাওয়া পরিস্থিতি পর্যবেক্ষণে কাজ করে কোনটি?', opts:['ওয়াইম্যাক্স','টেরিস্ট্রিয়াল','স্যাটেলাইট','রেডিও ওয়েব'], ans:2, exp:'স্যাটেলাইট আবহাওয়া পরিস্থিতি পর্যবেক্ষণে কাজ করে।' },
+  { id:46, topic:'medium', board:'রা. বো. ২৪', q:'নিচের কোনটি ওয়্যারলেস MAN এর উদাহরণ?', opts:['ব্লুটুথ','ওয়াইফাই','স্যাটেলাইট','ওয়াইম্যাক্স'], ans:3, exp:'ব্লুটুথ → WPAN, ওয়াইফাই → WLAN, ওয়াইম্যাক্স → WMAN বা Wireless MAN' },
+  { id:47, topic:'medium', board:'মা. বো. ১৬', q:'অপটিক্যাল ফাইবার ক্যাবলের সুবিধা হলো—', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:1, exp:'অপটিক্যাল ফাইবার ক্যাবল দ্রুতগতিতে ডেটা স্থানান্তর করে এবং বিদ্যুৎ ও চৌম্বকীয় প্রভাবমুক্ত। তবে রক্ষাণাবেক্ষণ সহজ নয়।' },
+  { id:48, topic:'medium', board:'চ. বো. ২৪', q:'অপটিক্যাল ফাইবারের কোরকে ঘিরে থাকা বাইরের স্তরটি হচ্ছে—', opts:['জ্যাকেট','ক্ল্যাডিং','কন্ডাক্টর','ইনসুলেটর'], ans:1, exp:'অপটিক্যাল ফাইবারের ৩টি স্তর থাকে। যথা: কোর, ক্ল্যাডিং এবং জ্যাকেট। কোরকে ঘিরে থাকা বাইরের স্তরটি হচ্ছে ক্ল্যাডিং।' },
+  { id:49, topic:'medium', board:'চ. বো. ২৪', q:'উদ্দীপকের চিত্রের (অপটিক্যাল ফাইবার) ক্ষেত্রে প্রযোজ্য— (i) বিভিন্ন তরঙ্গদৈর্ঘ্যের আলোকরশ্মি পাঠানো যায় (ii) স্বল্প দূরত্বে হাই স্পিডের ট্রান্সমিশন হয় (iii) এতে ব্যবহৃত প্রযুক্তিটি সহজ-সুলভ হয়ে থাকে।', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:0, exp:'অপটিক্যাল ফাইবারে বিভিন্ন তরঙ্গদৈর্ঘ্যের আলোকরশ্মি পাঠানো যায় এবং দীর্ঘ দূরত্ব পর্যন্ত হাই-স্পিড ট্রান্সমিশনে ব্যবহৃত হয়। তবে প্রযুক্তিটি ব্যয়বহুল।' },
+  { id:50, topic:'medium', board:'ঢা. বো. ২৪', q:'নিচের কোনটি নন মেটালিক ক্যাবল?', opts:['টুইস্টেড পেয়ার ক্যাবল','কো-এক্সিয়াল ক্যাবল','ফাইবার অপটিক ক্যাবল','টেলিফোন ক্যাবল'], ans:2, exp:'নন মেটালিক ক্যাবল মাধ্যম হলো ফাইবার অপটিক ক্যাবল।' },
+  { id:51, topic:'medium', board:'কু. বো. ২৩', q:'শিক্ষা প্রতিষ্ঠানে ল্যানের ক্ষেত্রে সাধারণত কোন ধরনের ক্যাবল ব্যবহার করা হয়?', opts:['টুইস্টেড','কো-এক্সিয়াল','থিকনেট','অপটিক ফাইবার'], ans:0, exp:'টুইস্টেড পেয়ার ক্যাবল লোকাল এরিয়া নেটওয়ার্ক, ইথারনেট, সকল ধরনের টেলিফোন নেটওয়ার্ক এবং বাসাবাড়ি, শিক্ষাপ্রতিষ্ঠান বা বিভিন্ন বাণিজ্যিক প্রতিষ্ঠানে ব্রডব্যান্ড ইন্টারনেট কানেকশনে ব্যবহৃত হয়।' },
+  { id:52, topic:'medium', board:'ঢা. বো. ১৯', q:'তারগুলো পেঁচানো ও জোড়া জোড়া থাকে বলে ঐ তারকে বলা হয়—', opts:['টেলিফোন ক্যাবল','কো-এক্সিয়াল ক্যাবল','টুইস্টেড পেয়ার ক্যাবল','ফাইবার অপটিক ক্যাবল'], ans:2, exp:'ডেটা ট্রান্সমিট করার জন্য দুটি পরিবাহী কপার বা অ্যালুমিনিয়ামের তারকে সুষমভাবে পেঁচিয়ে তৈরি করা ক্যাবলকে টুইস্টেড পেয়ার ক্যাবল বলা হয়।' },
+  { id:53, topic:'medium', board:'রা. বো. ১৬', q:'টুইস্টেড পেয়ার ক্যাবল-এর সাধারণ রং কোনটি?', opts:['কমলা','বাদামি','কালো','সাদা'], ans:3, exp:'টুইস্টেড পেয়ার ক্যাবলে প্রতি জোড়ায় একটি কমন রঙের (সাদা) হয় এবং বাকি তারগুলো হয় ভিন্ন রঙের।' },
+  { id:54, topic:'medium', q:'টুইস্টেড পেয়ার ক্যাবল কত প্রকার?', opts:['২','৩','৪','৫'], ans:0, exp:'টুইস্টেড পেয়ার ক্যাবল দুই প্রকার। যথা: i. UTP (Unshielded Twisted Pair) ii. STP (Shielded Twisted Pair)' },
+
+  // তারবিহীন মাধ্যম
+  { id:55, topic:'wireless', q:'কৃত্রিম উপগ্রহের মাধ্যমে সিগন্যাল আদান-প্রদান করা হয় কোনটির?', opts:['টেরিস্ট্রিয়াল','রেডিও ওয়েভ','স্যাটেলাইট','Wi-Fi'], ans:2, exp:'স্যাটেলাইটের মাধ্যমে কৃত্রিম উপগ্রহ ব্যবহার করে সিগন্যাল আদান-প্রদান করা হয়।' },
+  { id:56, topic:'wireless', board:'কু. বো. ১৯', q:'GEO স্যাটেলাইট ভূমি থেকে কত উচ্চতায় নির্দিষ্ট কক্ষপথে রাখতে হয়?', opts:['12000 km','22000 km','27000 km','36000 km'], ans:3, exp:'একটি স্যাটেলাইট ভূ-পৃষ্ঠ থেকে ৩৬০০০ কি.মি. উর্ধ্বকাশে স্থাপিত করা হলে সেটি জিওস্টেশনারি হয়।' },
+  { id:57, topic:'wireless', q:'উঁচু টাওয়ারগুলো কোন ধরনের মিডিয়া ব্যবহার করে?', opts:['রেডিও ওয়েভ','টেরিস্ট্রিয়াল মাইক্রোওয়েভ','ইন্ফ্রারেড','স্যাটেলাইট মাইক্রোওয়েভ'], ans:1, exp:'টেরিস্ট্রোয়ারিয়াল মাইক্রোওয়েভ প্রযুক্তিতে ভূ-পৃষ্ঠেই ট্রান্সমিটার ও রিসিভার বসানো হয়।' },
+  { id:58, topic:'wireless', q:'আকাশমুখী ব্যবস্থা ব্যবহার করা হয়— i. টেলিভিশনের সিগন্যাল পাঠানোর ক্ষেত্রে ii. আবহাওয়ার সর্বশেষ অবস্থা পর্যবেক্ষণে iii. আন্তর্মহাদেশীয় টেলিফোন কলের ক্ষেত্রে', opts:['i, ii','i, iii','ii, iii','i, ii, iii'], ans:3, exp:'স্যাটেলাইটের আকাশমুখী ব্যবস্থা টিভি সিগন্যাল, আবহাওয়া পর্যবেক্ষণ এবং আন্তর্মহাদেশীয় যোগাযোগে ব্যবহৃত হয়।' },
+  { id:59, topic:'wireless', board:'ঢা. বো. ২৩', q:'ব্লুটুথের ফ্রিকোয়েন্সি কত?', opts:['2.45 KHz','2.45 MHz','2.45 GHz','2.45 THz'], ans:2, exp:'ব্লুটুথের ফ্রিকোয়েন্সি ২.৪৫ GHz।' },
+  { id:60, topic:'wireless', board:'ব. বো. ২৩', q:'পিকোনেট কোনটির সাথে সংশ্লিষ্ট?', opts:['ইনফ্রারেড','ব্লুটুথ','ওয়াইফাই','ওয়াইম্যাক্স'], ans:1, exp:'পিকোনেট ব্লুটুথের সাথে সংশ্লিষ্ট।' },
+  { id:61, topic:'wireless', q:'ব্লুটুথ-এর ব্যাপ্তি কত?', opts:['৩ থেকে ১০ মিটার','২ থেকে ২০ মিটার','১ থেকে ৫০ মিটার','৫ থেকে ১৫ মিটার'], ans:0, exp:'ব্লুটুথের রেঞ্জ বা দূরত্ব ৩-১০ মিটার।' },
+  { id:62, topic:'wireless', board:'দি. বো. ১৯', q:'কোনটি ব্লুটুথ স্ট্যান্ডার্ড?', opts:['802.11','802.11b','802.15','802.16'], ans:2, exp:'ব্লুটুথ স্ট্যান্ডার্ড হলো IEEE 802.15।' },
+  { id:63, topic:'wireless', board:'দি. বো. ১৬', q:'কোন IEEE টি Wi-Fi স্ট্যান্ডার্ড?', opts:['802.11','802.11 u','802.15','802.16'], ans:0, exp:'Wi-Fi স্ট্যান্ডার্ড হলো IEEE 802.11।' },
+  { id:64, topic:'wireless', board:'সি. বো. ১৯', q:'IEEE 802.11 প্রযুক্তির সাহায্যে কোন নেটওয়ার্কটি তৈরি করা যাবে?', opts:['PAN','LAN','CAN','WAN'], ans:1, exp:'IEEE 802.11 প্রযুক্তির সাহায্যে LAN (Wi-Fi) তৈরি করা যায়।' },
+  { id:65, topic:'wireless', board:'ঢা. বো. ১৯', q:'WiMAX এর স্ট্যান্ডার্ড কত?', opts:['802.11 GHz','802.11 a GHz','802.15 GHz','802.16 GHz'], ans:3, exp:'WiMAX এর স্ট্যান্ডার্ড হলো IEEE 802.16।' },
+  { id:66, topic:'wireless', board:'ব. বো. ১৭', q:'সাশ্রয়ীভাবে পাহাড়ি এলাকায় কার্যকর নেটওয়ার্ক স্থাপনের জন্য কোন মাধ্যমটি সুবিধাজনক?', opts:['অপটিক্যাল ফাইবার','রেডিও ওয়েভ','ওয়াই-ফাই','ওয়াই-ম্যাক্স'], ans:3, exp:'ওয়াই-ম্যাক্স (WiMAX) দূরবর্তী ও পাহাড়ি এলাকায় সাশ্রয়ীভাবে কার্যকর নেটওয়ার্ক স্থাপনে সুবিধাজনক।' },
+  { id:67, topic:'wireless', board:'সম্মিলিত বোর্ড ১৮', q:'WiMAX কোন ধরনের নেটওয়ার্ক ব্যবহৃত হয়?', opts:['PAN','LAN','MAN','WAN'], ans:2, exp:'WiMAX হলো MAN (Metropolitan Area Network) ভিত্তিক নেটওয়ার্ক।' },
+  { id:68, topic:'wireless', board:'ব. বো. ১৬', q:'Wi-Fi এবং WiMAX এর মধ্যে পার্থক্য হচ্ছে— i. কভারেজ এরিয়ায় ii. ট্রান্সমিশন মোডে iii. ট্রান্সমিশন স্পিডে', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:3, exp:'Wi-Fi এবং WiMAX এর মধ্যে কভারেজ, ট্রান্সমিশন মোড এবং ট্রান্সমিশন স্পিড তিনটিতেই পার্থক্য আছে।' },
+  { id:69, topic:'wireless', q:'WiFi এর পূর্ণরূপ কী?', opts:['Wire Fidelity','Wireless Fiedelity','Wireless Fidelity','World Wide fiesdelit'], ans:2, exp:'Wi-Fi এর পূর্ণরূপ হলো Wireless Fidelity।' },
+
+  // মোবাইল যোগাযোগ
+  { id:70, topic:'mobile', board:'ব. বো. ১৬', q:'মোবাইলের কোন প্রজন্ম হতে ইন্টারনেট ব্যবহার শুরু হয়?', opts:['১ম','২য়','৩য়','৪র্থ'], ans:1, exp:'২য় প্রজন্মের মোবাইলে প্রিপেইড পদ্ধতি, SMS, MMS, টেক্সট মেসেজিং, আন্তর্জাতিক রোমিং সুবিধা এবং ইন্টারনেট ব্যবহার শুরু হয়।' },
+  { id:71, topic:'mobile', board:'য. বো. ২৪', q:'কোন প্রজন্মের মোবাইল ফোনে প্রি-পেইড প্রথা চালু হয়েছে?', opts:['প্রথম','দ্বিতীয','তৃতীয়','চতুর্থ'], ans:1, exp:'২য় প্রজন্মের মোবাইলে প্রি-পেইড প্রথা চালু হয়েছে।' },
+  { id:72, topic:'mobile', board:'ঢা. বো. ১৯', q:'কোন প্রজন্মের মোবাইলে সর্বপ্রথম MMS সার্ভিস চালু হয়?', opts:['প্রথম','দ্বিতীয়','তৃতীয়','চতুর্থ'], ans:1, exp:'২য় প্রজন্মের মোবাইলে সর্বপ্রথম MMS সার্ভিস চালু হয়।' },
+  { id:73, topic:'mobile', board:'য. বো. ২৪', q:'কোন প্রজন্মে ভিডিওকল, ইন্টারনেট ইত্যাদি চালু হয়?', opts:['৪র্থ','২য়','৩য়','১ম'], ans:2, exp:'৩য় প্রজন্মের মোবাইলে ভিডিওকল, ইন্টারনেট ইত্যাদি চালু হয়।' },
+  { id:74, topic:'mobile', board:'সি. বো. ১৭', q:'কোনটি চতুর্থ প্রজন্মের মোবাইল ফোনের প্রধান বৈশিষ্ট্য?', opts:['আইপি নির্ভর ওয়্যারলেস নেটওয়ার্ক','বিশ্বব্যাপী রোমিং সুবিধা','ফোনের মাধ্যমে ইন্টারনেট সংযোগ','সেমিকন্ডাক্টর ও মাইক্রো প্রসেসর প্রযুক্তি'], ans:0, exp:'আইপি নির্ভর ওয়্যারলেস নেটওয়ার্ক হলো চতুর্থ প্রজন্মের মোবাইল ফোনের প্রধান বৈশিষ্ট্য।' },
+  { id:75, topic:'mobile', board:'য. বো. ১৯', q:'কোন প্রজন্মের মোবাইল ফোনে আল্ট্রা ব্রড ব্যান্ড গতির ইন্টারনেট ব্যবহার করা হয়?', opts:['১ম','২য়','৩য়','৪র্থ'], ans:3, exp:'চতুর্থ প্রজন্মের মোবাইলে আল্ট্রা ব্রডব্যান্ড গতির ইন্টারনেট ব্যবহার করা হয়।' },
+  { id:76, topic:'mobile', q:'4G প্রযুক্তির প্রয়োগ হলো— i. থ্রিডি টিভি ii. মোবাইল ওয়েব অ্যাকসেস iii. ভিডিও কনফারেন্সিং', opts:['i, ii','i, iii','ii, iii','i, ii, iii'], ans:3, exp:'4G প্রযুক্তির প্রয়োগ থ্রিডি টিভি, মোবাইল ওয়েব অ্যাকসেস এবং ভিডিও কনফারেন্সিং সবটিতেই।' },
+  { id:77, topic:'mobile', board:'চ. বো. ২৪', q:'ইন্টারনেট প্রোটোকল ভিত্তিক নেটওয়ার্ক ব্যবহার শুরু হয় কোন প্রজন্ম থেকে?', opts:['২য়','৩য়','৪র্থ','৫ম'], ans:2, exp:'৪র্থ প্রজন্ম থেকে ইন্টারনেট প্রোটোকল ভিত্তিক নেটওয়ার্ক ব্যবহার শুরু হয়।' },
+  { id:78, topic:'mobile', board:'ম. বো. ২৪', q:'খুশির নতুন মোবাইলটি দ্রুতগতিতে ডেটা ট্রান্সফার করতে পারে এবং তার মাধ্যমে 4k সমর্থিত টিভি প্রোগ্রাম উপভোগ করে — খুশি যে প্রজন্মের মোবাইল ফোন ব্যবহার করে—', opts:['১ম','৩য়','৪র্থ','৫ম'], ans:3, exp:'5G (৫ম প্রজন্ম) মোবাইলে ultra-broadband গতির ইন্টারনেট, 4K TV, world wide wireless web (www) ব্যবহার করা যায়।' },
+  { id:79, topic:'mobile', board:'ম. বো. ২৪', q:'৫ম প্রজন্মের মোবাইল ফোনের বৈশিষ্ট্য হচ্ছে— (i) world wide wireless web (ii) radio access technology (iii) Multiple input and multiple output', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:3, exp:'৫ম প্রজন্মের মোবাইলের বৈশিষ্ট্যগুলো হলো: world wide wireless web, radio access technology এবং Multiple input and multiple output।' },
+  { id:80, topic:'mobile', board:'কু. বো. ১৭', q:'GPRS এর পূর্ণরূপ—', opts:['General Packet Radio Service','Global Packet Radio Service','Global Package Radio Service','General Package Radio Service'], ans:0, exp:'GPRS = General Packet Radio Service। এটি একটি প্যাকেট ওরিয়েন্টেড মোবাইল ডেটা সার্ভিস।' },
+
+  // কম্পিউটার নেটওয়ার্কিং
+  { id:81, topic:'network', board:'রা. বো. ২৪', q:'কলেজের ল্যাবে সকল কম্পিউটারকে নেটওয়ার্কের আওতাভুক্ত করলে — উদ্দীপকে উল্লিখিত নেটওয়ার্কটি কোন ধরনের?', opts:['PAN','LAN','MAN','WAN'], ans:1, exp:'একটি কলেজের ল্যাবের সকল কম্পিউটার নেটওয়ার্কে যুক্ত হলে সেটি LAN (Local Area Network) হবে।' },
+  { id:82, topic:'network', board:'রা. বো. ২৪', q:'নেটওয়ার্ক স্থাপনে ব্যবহৃত ক্যাবলটির বৈশিষ্ট্য হলো— (i) এতে তারের সংখ্যা মোট তিন (3) জোড়া (ii) 100 মিটারের বেশি দূরত্বে ডেটা প্রেরণ করা যায় না (iii) ব্যান্ডউইথ 100 Mbps থেকে 1 Gbps', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:2, exp:'টুইস্টেড পেয়ার ক্যাবলে ৪ জোড়া তার থাকে (৮টি তার), ১০০ মিটারের বেশি দূরত্বে ডেটা পাঠানো যায় না এবং ব্যান্ডউইথ ১০০ Mbps থেকে ১ Gbps।' },
+  { id:83, topic:'network', q:'কম্পিউটার নেটওয়ার্কের উদ্দেশ্য— i. হার্ডওয়্যার রিসোর্স শেয়ার ii. সফটওয়্যার রিসোর্স শেয়ার iii. একের অধিক কম্পিউটারের সংযোগ সাধন', opts:['i, ii','i, iii','ii, iii','i, ii, iii'], ans:3, exp:'কম্পিউটার নেটওয়ার্কিং এর মূল উদ্দেশ্য হচ্ছে হার্ডওয়্যার রিসোর্স শেয়ার, সফটওয়্যার রিসোর্স শেয়ার করা ও একের অধিক কম্পিউটারের সংযোগ সাধন।' },
+  { id:84, topic:'network', q:'উদ্দীপকে উল্লেখিত নেটওয়ার্ক হবে কোনটি? (একটি রুমে থাকা ল্যাপটপগুলো একটি নেটওয়ার্কের আওতায় আনার পরিকল্পনা)', opts:['WPAN','WLAN','WMAN','WWAN'], ans:1, exp:'রুমের ল্যাপটপগুলো ওয়াইফাই-এর মাধ্যমে নেটওয়ার্কে যুক্ত থাকে। LAN এর ক্ষেত্রে, তারবিহীন নেটওয়ার্ক সংযোগ ওয়াইফাই-এর মাধ্যমে করা হয়। তাই এটি WLAN।' },
+  { id:85, topic:'network', q:'উদ্দীপকের (ওয়্যারলেস নেটওয়ার্ক) নেটওয়ার্কটির ল্যাপটপগুলো সংযুক্ত— i. ক্যাবলের মাধ্যমে ii. ক্লায়েন্ট সার্ভারের মাধ্যমে iii. ওয়াইফাই-এর মাধ্যমে', opts:['i, ii','i, iii','ii, iii','i, ii, iii'], ans:2, exp:'ওয়্যারলেস নেটওয়ার্ক হওয়ায় ক্যাবলের প্রয়োজন নেই। ক্লায়েন্ট সার্ভার এবং ওয়াইফাই-এর মাধ্যমে সংযুক্ত।' },
+  { id:86, topic:'network', q:'ছোট অফিস-আদালত, ব্যবসা-প্রতিষ্ঠানে অসংখ্য কম্পিউটারের মধ্যে কোন নেটওয়ার্ক গড়ে তোলা হয়?', opts:['LAN','PAN','MAN','WAN'], ans:0, exp:'দৈনন্দিন জীবনে আমরা লোকাল এরিয়া নেটওয়ার্ক বা LAN-ই বেশি ব্যবহার করে থাকি। যেমন- ছোট অফিস, আদালত, ব্যবসা প্রতিষ্ঠানে এই প্রযুক্তি ব্যবহার করা হয়।' },
+
+  // নেটওয়ার্কিং ডিভাইস
+  { id:87, topic:'network', board:'ম. বো. ২৪', q:'কোনটি প্রোটোকল কনভার্টার?', opts:['রাউটার','সুইচ','গেটওয়ে','হাব'], ans:2, exp:'গেটওয়ে একটি নেটওয়ার্ক ডিভাইস, যা ভিন্ন প্রোটোকল বিশিষ্ট দুই বা ততোধিক নেটওয়ার্ক সংযুক্ত করে WAN তৈরি করে। এটি প্রোটোকল কনভার্টার।' },
+  { id:88, topic:'network', q:'গেটওয়ের বৈশিষ্ট্য— i. ডেটা ফিল্টারিং সম্ভব ii. প্রোটোকল কনভার্টার iii. রাউটার অপেক্ষা দ্রুতগতি সম্পন্ন', opts:['i, ii','i, iii','ii, iii','i, ii, iii'], ans:0, exp:'গেটওয়ের বৈশিষ্ট্য হলো ডেটা ফিল্টারিং সম্ভব এবং প্রোটোকল কনভার্টার। গেটওয়ে রাউটার অপেক্ষা দ্রুতগতির নয়।' },
+  { id:89, topic:'network', q:'নেটওয়ার্ক চিহ্নিত করতে গেটওয়ে নিচের কোনটি ব্যবহার করে?', opts:['NAT','PAN','PAT','SAT'], ans:2, exp:'PAT = Protocol Address Transmission। গেটওয়ে PAT ব্যবহার করে নেটওয়ার্ক চিহ্নিত করে।' },
+  { id:90, topic:'network', q:'একটি নেটওয়ার্কের সাথে অন্য নেটওয়ার্কের সংযুক্ত করে কোনটি?', opts:['হাব','সুইচ','রাউটার','গেটওয়ে'], ans:3, exp:'গেটওয়ে একটি নেটওয়ার্কের সাথে অন্য নেটওয়ার্ককে সংযুক্ত করে।' },
+  { id:91, topic:'network', q:'নিচের কোন ডিভাইসটিতে ডেটা ফিল্টারিং সম্ভব?', opts:['হাব','সুইচ','রিপিটার','NIC'], ans:1, exp:'সুইচে ডেটা ফিল্টারিং (প্রকৃত সিগনাল থেকে নয়েজ সিগনাল বাদ দেওয়া) সম্ভব।' },
+  { id:92, topic:'network', q:'কোনটির ভেতরে কোনো বুদ্ধিমত্তা নেই?', opts:['সুইচ','হাব','Al','রাউটার'], ans:1, exp:'হাবের ভেতরে কোনো বুদ্ধিমত্তা নেই। এটি বিভিন্ন ডিভাইসের নেটওয়ার্কিং পোর্টগুলোর ভেতর একধরনের পারিবারিক যোগাযোগ ছাড়া আর কিছুই নয়।' },
+  { id:93, topic:'network', board:'মা. বো. ১৮', q:'কম্পিউটারকে নেটওয়ার্ক যুক্ত করার জন্য যে কার্ড ব্যবহৃত হয় তাকে বলে—', opts:['Modem','NIC','Router','Hub'], ans:1, exp:'NIC (Network Interface Card)/ল্যানকার্ড/নেটওয়ার্ক এডাপ্টর হলো একটি প্লাগ-ইন কার্ড। যা কম্পিউটারকে নেটওয়ার্কভুক্ত করে।' },
+  { id:94, topic:'network', q:'কোন ডিভাইসের সাহায্যে প্রেরক কম্পিউটার থেকে সিগন্যাল নির্দিষ্ট প্রাপক কম্পিউটারেই প্রেরণ করা যায়?', opts:['হাব','সুইচ','রিপিটার','ব্রিজ'], ans:1, exp:'সুইচ একটি বহু পোর্টবিশিষ্ট নেটওয়ার্ক ডিভাইস যার মাধ্যমে নেটওয়ার্কের মধ্যে সার্ভার, ওয়ার্কস্টেশন এবং বিভিন্ন পেরিফেরাল ডিভাইসমূহ সংযুক্ত থাকে।' },
+  { id:95, topic:'network', q:'মডেমের অ্যানালগ সংকেতকে ডিজিটাল সংকেতে পরিণত করার কাজকে কী বলে?', opts:['মডুলেশন','ডিমডুলেশন','ব্রডকাস্ট','হাফ ডুপ্লেক্স'], ans:1, exp:'অ্যানালগ → ডিজিটাল = ডিমডুলেশন; ডিজিটাল → অ্যানালগ = মডুলেশন।' },
+
+  // নেটওয়ার্ক টপোলজি
+  { id:96, topic:'topology', board:'সি. বো., কু. বো. ২৪', q:'কোন নেটওয়ার্ক টপোলজিতে সবচেয়ে বেশি ক্যাবল ব্যবহৃত হয়?', opts:['বাস টপোলজি','রিং টপোলজি','স্টার টপোলজি','মেশ টপোলজি'], ans:3, exp:'মেশ টপোলজিতে সবচেয়ে বেশি ক্যাবল ব্যবহৃত হয়।' },
+  { id:97, topic:'topology', board:'চ. বো. ২৪', q:'কোন টপোলজিতে প্রতিটি কম্পিউটারের সাথে সরাসরি অন্য প্রতিটি কম্পিউটার যুক্ত থাকে?', opts:['স্টার','রিং','মেশ','ট্রি'], ans:2, exp:'মেশ টপোলজিতে প্রতিটি কম্পিউটারের সাথে সরাসরি অন্য প্রতিটি কম্পিউটার যুক্ত থাকে।' },
+  { id:98, topic:'topology', board:'দি. বো. ২৪', q:'মেশ টপোলজিতে ১২টি নোডের জন্য মোট তারের সংখ্যা হবে—', opts:['45','55','60','66'], ans:3, exp:'সূত্র: n(n-1)/2 = 12(12-1)/2 = 12×11/2 = 66' },
+  { id:99, topic:'topology', board:'সি. বো. ২৪', q:'মডেমের কাজ হলো— (i) ডেটা পাঠানো (ii) ডেটা সংরক্ষণ (iii) ডেটা গ্রহণ', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:1, exp:'মডেমের কাজ হলো ডেটা পাঠানো এবং ডেটা গ্রহণ করা।' },
+  { id:100, topic:'topology', board:'কু. বো. ২৪', q:'উদ্দীপকে কোন ধরনের টপোলজির কথা বলা হয়েছে? (একটি কম্পিউটার নষ্ট হওয়ায় সম্পূর্ণ নেটওয়ার্ক নষ্ট হয়ে গেল)', opts:['ট্রি','মেশ','বাস','রিং'], ans:3, exp:'রিং টপোলজিতে একটি কম্পিউটার নষ্ট হলে পুরো নেটওয়ার্ক অচল হয়।' },
+  { id:101, topic:'topology', board:'কু. বো. ২৪', q:'দূরত্বের বিবেচনায় উদ্দীপকের নেটওয়ার্কটি কোন ধরনের?', opts:['PAN','LAN','MAN','WAN'], ans:1, exp:'কলেজের ল্যাবের মধ্যে সীমাবদ্ধ নেটওয়ার্ক হলো LAN।' },
+  { id:102, topic:'topology', board:'ঢা. বো. ২৪', q:'কলেজের কম্পিউটার ল্যাবে নেটওয়ার্কভুক্ত ৮টি কম্পিউটার আছে এবং প্রতিটি কম্পিউটার একটি ডিভাইসের অধীনে যুক্ত — উদ্দীপকের নেটওয়ার্ক টপোলজি হচ্ছে—', opts:['বাস','রিং','স্টার','মেশ'], ans:2, exp:'একটি কেন্দ্রীয় ডিভাইস থাকে স্টার টপোলজিতে।' },
+  { id:103, topic:'topology', board:'ঢা. বো. ২৪', q:'উদ্দীপকে ব্যবহৃত ডিভাইস— i. ডেটা সংঘর্ষের সম্ভাবনা কমায় ii. ডেটা ফিল্টারিং করতে পারে iii. একাধিক নেটওয়ার্ককে সংযুক্ত করতে পারে', opts:['i ও ii','i ও iii','ii ও iii','i, ii ও iii'], ans:0, exp:'ব্যবহৃত ডিভাইস সুইচ/হাব। এটি একাধিক নেটওয়ার্ককে সংযুক্ত করতে পারে না, গেটওয়ে দরকার হয়।' },
+  { id:104, topic:'topology', q:'প্রধান সংযোগ লাইনের দুপ্রান্তে দুটি টার্মিনেটর থাকে কোন টপোলজিতে?', opts:['বাস','স্টার','রিং','মেশ'], ans:0, exp:'বাস টপোলজিতে একটি সংযোগ লাইনের সাথে সব ধরনের নোড যুক্ত থাকে এবং দুপ্রান্তে টার্মিনেটর থাকে।' },
+  { id:105, topic:'topology', q:'কোন টপোলজিতে ১টি কম্পিউটার নষ্ট হলে সম্পূর্ণ নেটওয়ার্ক অচল হয়ে যায়?', opts:['রিং','বাস','স্টার','মেশ'], ans:0, exp:'রিং টপোলজিতে নোডগুলো বৃত্তাকার পথে পরস্পরের সাথে সংযুক্ত হয়ে নেটওয়ার্ক গঠন করে।' },
+  { id:106, topic:'topology', q:'কোন টপোলজি সম্প্রসারিত হয়ে ট্রি টপোলজিতে রূপান্তর করে?', opts:['বাস','রিং','মেশ','স্টার'], ans:3, exp:'স্টার টপোলজি সম্প্রসারিত হয়ে ট্রি টপোলজিতে রূপান্তরিত হয়।' },
+  { id:107, topic:'topology', q:'কোন টপোলজি অন্তঃসংযোগ টপোলজি নামে পরিচিত?', opts:['মেশ','বাস','ট্রি','রিং'], ans:0, exp:'মেশ টপোলজিতে কেন্দ্রীয় সার্ভার বা ডিভাইসের দরকার পড়ে না। এই নেটওয়ার্কভুক্ত কম্পিউটারগুলোর মধ্যে পারস্পরিক সংযোগকে পয়েন্ট টু পয়েন্ট লিংক বলা হয়।' },
+  { id:108, topic:'topology', q:'রিং টপোলজির সুবিধা— i. দ্রুতগতিতে ডেটা আদান-প্রদান ii. সংঘর্ষ কম হয় iii. তারের প্রয়োজন কম হয়।', opts:['i, ii','i, iii','ii, iii','i, ii, iii'], ans:3, exp:'রিং টপোলজিতে হোস্ট কম্পিউটার বা কেন্দ্রীয় সার্ভারের দরকার হয় না। সংকেত প্রবাহ একমুখী হওয়ায় ডেটা কমিশন বা সংঘর্ষ হয় না। তারের পরিমাণ কম প্রয়োজন হয়, তাই বাস্তবায়ন খরচ কম।' },
+  { id:109, topic:'topology', q:'মেশ টপোলজির কম্পিউটারগুলোর পারস্পরিক সংযোগকে বলে— i. পয়েন্ট-টু-পয়েন্ট লিংক ii. পেরিফেরাল লিংক iii. পিয়ার টু পিয়ার লিংক', opts:['i, ii','i, iii','ii, iii','i, ii, iii'], ans:1, exp:'মেশ টপোলজিতে কম্পিউটারগুলোর পারস্পরিক সংযোগকে পয়েন্ট-টু-পয়েন্ট লিংক এবং পিয়ার টু পিয়ার লিংক বলে।' },
+  { id:110, topic:'topology', q:'হাইব্রিড টপোলজির সুবিধা— i. কনফিগারেশন সহজ ii. ট্রাবল শুটিং সহজ iii. হাব যুক্ত করে নেটওয়ার্ক সম্প্রসারণ করা যায়।', opts:['i, ii','ii, iii','i, iii','i, ii, iii'], ans:1, exp:'হাইব্রিড টপোলজির সুবিধা হলো ট্রাবল শুটিং সহজ এবং হাব যুক্ত করে নেটওয়ার্ক সম্প্রসারণ করা যায়।' },
+
+  // রিং টপোলজি
+  { id:111, topic:'topology', q:'কলেজের কম্পিউটারগুলো চক্রাকারে যুক্ত — কলেজটিতে কোন ধরনের টপোলজি ব্যবহৃত হয়েছে?', opts:['স্টার','রিং','বাস','মেশ'], ans:1, exp:'রিং টপোলজিতে কম্পিউটারগুলো চক্রাকারে পরস্পর সংযুক্ত থাকে।' },
+  { id:112, topic:'topology', q:'আইসিটি বিভাগের শিক্ষক দ্রুত আদান-প্রদানের জন্য কোন ধরনের টপোলজি ব্যবহার করেছেন?', opts:['স্টার','রিং','বাস','মেশ'], ans:3, exp:'মেশ টপোলজিতে দ্রুত ডেটা আদান-প্রদান সম্ভব।' },
+  { id:113, topic:'topology', board:'দি. বো. ১৯', q:'কোন টপোলজিতে একটি কেন্দ্রীয় কম্পিউটার থাকে?', opts:['স্টার','রিং','বাস','মেশ'], ans:0, exp:'স্টার টপোলজিতে একটি কেন্দ্রীয় কম্পিউটার/হাব থাকে।' },
+  { id:114, topic:'topology', board:'দি. বো. ১৬', q:'একটি কেন্দ্রীয় হাব দ্বারা কোন টপোলজি সংযুক্ত থাকে?', opts:['BUS','MESH','RING','STSR'], ans:3, exp:'স্টার টপোলজিতে কেন্দ্রীয় হাব বা সুইচ দ্বারা সকল নোড সংযুক্ত থাকে।' },
+
+  // ক্লাউড কম্পিউটিং
+  { id:115, topic:'cloud', board:'য. বো. ২৩', q:'Amazon, Microsoft এগুলো কোন ক্লাউডের অন্তর্ভুক্ত?', opts:['প্রাইভেট','পাবলিক','হাইব্রিড','স্টার'], ans:1, exp:'Amazon, Microsoft হলো পাবলিক ক্লাউড সার্ভিস প্রদানকারী।' },
+  { id:116, topic:'cloud', board:'দি. বো. ১৬', q:'ক্লাউড কম্পিউটিং এর সুফল কোনটি?', opts:['সাশ্রয়ী ও সহজলভ্য','ইন্টারনেট সংযোগ লাগে না','অ্যাপ্লিকেশনের উপর নিয়ন্ত্রণ রাখা যায়','তথ্যের গোপনীয়তা বজায় থাকে'], ans:0, exp:'ক্লাউড কম্পিউটিং সাশ্রয়ী ও সহজলভ্য।' },
+  { id:117, topic:'cloud', board:'দি. বো. ২৩', q:'ক্লাউড কম্পিউটিং এর সুবিধা হলো— i. আগে থেকে কোনো সার্ভিস রিজার্ভ করতে হয় না ii. যতটুকু ব্যবহার, শুধু ততটুকুর জন্যই মূল পরিশোধ করতে হয় iii. গোপনীয়তা ও নিরাপত্তা বেশি', opts:['i, ii','ii, iii','i, iii','i, ii, iii'], ans:0, exp:'ক্লাউড কম্পিউটিং এর সুবিধা হলো আগে থেকে সার্ভিস রিজার্ভ করতে হয় না এবং ব্যবহার অনুযায়ী মূল পরিশোধ করতে হয়। তবে গোপনীয়তা ও নিরাপত্তা কম।' },
+  { id:118, topic:'cloud', board:'ঢা. বো. ১৯', q:'ক্লাউড কম্পিউটিং এর মাধ্যমে কাজ করা সুবিধাজনক, কারণ— i. শুধুমাত্র নিজস্ব হার্ডওয়্যার প্রয়োজন ii. সফটওয়্যার স্বয়ংক্রিয়ভাবে আপডেট হয় iii. সার্বক্ষণিক ব্যবহার করা যায়', opts:['i, ii','ii, iii','i, iii','i, ii, iii'], ans:1, exp:'ক্লাউড কম্পিউটিং ব্যবহারে নিজস্ব হার্ডওয়্যার প্রয়োজন নেই। সফটওয়্যার স্বয়ংক্রিয়ভাবে আপডেট হয় এবং সার্বক্ষণিক ব্যবহার করা যায়।' },
+  { id:119, topic:'cloud', board:'সি. বো., ম. বো., কু. বো. ২৩', q:'উদ্দীপকের সার্ভিস কী নামে পরিচিত? (সামিহা সফটওয়্যার স্বয়ংক্রিয়ভাবে আপডেট হয়, উচ্চগতিসম্পন্ন কম্পিউটারের সুবিধা পাওয়া যায় এবং খরচও কম)', opts:['Bluetooth','Wi-Fi','Wimax','Cloud computing'], ans:3, exp:'সামিহার সার্ভিসটি Cloud Computing নামে পরিচিত।' },
+  { id:120, topic:'cloud', board:'সি. বো., ম. বো., কু. বো. ২৩', q:'উদ্দীপকে ব্যবহৃত সার্ভিসটি পেতে প্রযোজ্য— i. নিরাপত্তা ঝুঁকি নাই ii. ব্যবহারের অতিরিক্ত মূল্য দিতে হয় না iii. রক্ষণাবেক্ষণের খরচ নেই', opts:['i, ii','i, iii','ii, iii','i, ii, iii'], ans:2, exp:'ক্লাউড কম্পিউটিং সার্ভিসে ব্যবহারের অতিরিক্ত মূল্য দিতে হয় না এবং রক্ষণাবেক্ষণের খরচ নেই। তবে নিরাপত্তা ঝুঁকি আছে।' },
+];
+
+// State
+let state = {};
+let currentFilter = 'all';
+
+function init() {
+  state = {};
+  updateHeader();
+  renderQuestions();
+}
+
+function getFiltered() {
+  if (currentFilter === 'all') return questions;
+  return questions.filter(q => q.topic === currentFilter);
+}
+
+function renderQuestions() {
+  const list = document.getElementById('questions-list');
+  list.innerHTML = '';
+  const filtered = getFiltered();
+  let lastTopic = null;
+
+  filtered.forEach((q, idx) => {
+    if (q.topic !== lastTopic) {
+      lastTopic = q.topic;
+      const div = document.createElement('div');
+      div.className = 'topic-divider';
+      div.innerHTML = `<span class="topic-name">${TOPICS[q.topic] || q.topic}</span>`;
+      list.appendChild(div);
+    }
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `q-${q.id}`;
+    card.style.animationDelay = `${Math.min(idx * 0.03, 0.5)}s`;
+
+    const optLabels = ['ক', 'খ', 'গ', 'ঘ'];
+    const optsHtml = q.opts.map((opt, i) => `
+      <button class="opt-btn" onclick="answer(${q.id}, ${i})" id="opt-${q.id}-${i}">
+        <span class="opt-label">${optLabels[i]}</span>
+        ${opt}
+      </button>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${q.id}</div>
+        <div class="q-text">${q.q}</div>
+        ${q.board ? `<div class="q-board">${q.board}</div>` : ''}
+      </div>
+      <div class="q-options">${optsHtml}</div>
+      ${q.exp ? `<div class="explanation" id="exp-${q.id}"><strong>ব্যাখ্যা:</strong> ${q.exp}</div>` : ''}
+    `;
+
+    // Restore state if answered
+    if (state[q.id] !== undefined) {
+      const chosen = state[q.id];
+      const correct = q.ans;
+      card.classList.add(chosen === correct ? 'answered-correct' : 'answered-wrong');
+      const opts = card.querySelectorAll('.opt-btn');
+      opts.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct && chosen !== correct) b.classList.add('reveal-correct');
+        if (i === chosen) b.classList.add(chosen === correct ? 'correct' : 'wrong');
+      });
+      if (q.exp) card.querySelector(`#exp-${q.id}`).classList.add('show');
+    }
+
+    list.appendChild(card);
+  });
+}
+
+function answer(qid, chosen) {
+  if (state[qid] !== undefined) return;
+  state[qid] = chosen;
+
+  const q = questions.find(x => x.id === qid);
+  const correct = q.ans;
+  const card = document.getElementById(`q-${qid}`);
+
+  card.classList.add(chosen === correct ? 'answered-correct' : 'answered-wrong');
+
+  const opts = card.querySelectorAll('.opt-btn');
+  opts.forEach((b, i) => {
+    b.disabled = true;
+    if (i === correct && chosen !== correct) b.classList.add('reveal-correct');
+    if (i === chosen) b.classList.add(chosen === correct ? 'correct' : 'wrong');
+  });
+
+  if (q.exp) {
+    const exp = document.getElementById(`exp-${qid}`);
+    if (exp) exp.classList.add('show');
+  }
+
+  updateHeader();
+}
+
+function updateHeader() {
+  const answered = Object.keys(state).length;
+  const correct = Object.values(state).filter((v, i) => {
+    const qid = Object.keys(state)[i];
+    return questions.find(q => q.id == qid)?.ans === v;
+  }).length;
+  const wrong = answered - correct;
+  const total = questions.length;
+  const pct = Math.round((answered / total) * 100);
+
+  document.getElementById('hdr-total').textContent = total;
+  document.getElementById('hdr-correct').textContent = correct;
+  document.getElementById('hdr-wrong').textContent = wrong;
+  document.getElementById('prog-text').textContent = `${answered} / ${total} উত্তর দেওয়া হয়েছে`;
+  document.getElementById('prog-pct').textContent = `${pct}%`;
+  document.getElementById('prog-fill').style.width = `${pct}%`;
+  document.getElementById('sc-correct').textContent = correct;
+  document.getElementById('sc-wrong').textContent = wrong;
+  document.getElementById('sc-skip').textContent = total - answered;
+}
+
+function filterTopic(topic, btn) {
+  currentFilter = topic;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuestions();
+}
+
+function showResult() {
+  const answered = Object.keys(state).length;
+  let correct = 0;
+  Object.entries(state).forEach(([qid, v]) => {
+    if (questions.find(q => q.id == qid)?.ans === v) correct++;
+  });
+  const wrong = answered - correct;
+  const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+  let emoji = '😕', title = 'চেষ্টা করুন';
+  if (pct >= 90) { emoji = '🏆'; title = 'অসাধারণ!'; }
+  else if (pct >= 75) { emoji = '🎓'; title = 'খুব ভালো!'; }
+  else if (pct >= 60) { emoji = '😊'; title = 'ভালো হয়েছে!'; }
+  else if (pct >= 40) { emoji = '📚'; title = 'আরো পড়ুন'; }
+
+  document.getElementById('res-emoji').textContent = emoji;
+  document.getElementById('res-title').textContent = title;
+  document.getElementById('res-sub').textContent = `${answered} টি প্রশ্নের উত্তর দেওয়া হয়েছে`;
+  document.getElementById('res-pct').textContent = `${pct}%`;
+  document.getElementById('res-c').textContent = correct;
+  document.getElementById('res-w').textContent = wrong;
+  document.getElementById('res-t').textContent = answered;
+  document.getElementById('result-overlay').classList.add('show');
+}
+
+function closeResult() {
+  document.getElementById('result-overlay').classList.remove('show');
+}
+
+function resetAll() {
+  state = {};
+  updateHeader();
+  renderQuestions();
+  closeResult();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Close modal on backdrop click
+document.getElementById('result-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeResult();
+});
+
+// Init
+init();
+</script>
+</body>
+</html>

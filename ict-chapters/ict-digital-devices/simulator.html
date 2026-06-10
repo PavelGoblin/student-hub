@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>লজিক গেইট সিমুলেটর | ICT Interactive</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  nav a {
+    color: var(--text2); text-decoration: none;
+    font-size: 0.85rem; padding: 6px 14px; border-radius: 6px;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--accent); background: rgba(0,212,255,0.08); }
+  .nav-logo { font-weight: 700; color: var(--accent); }
+  .nav-badge { background: var(--accent2); color: #fff; font-size: 0.65rem; padding: 2px 8px; border-radius: 20px; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 80px 20px 40px; }
+
+  .page-header { text-align: center; margin-bottom: 40px; }
+  .page-header h1 { font-size: 2rem; margin-bottom: 8px; }
+  .page-header h1 span { color: var(--accent); }
+  .page-header p { color: var(--text2); }
+
+  .sim-wrapper {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+  }
+  @media(max-width:900px){ .sim-wrapper { grid-template-columns: 1fr; } }
+
+  .gate-selector {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .gate-selector h3 {
+    font-size: 0.85rem; color: var(--accent);
+    margin-bottom: 16px; letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .gate-btn {
+    width: 100%; padding: 12px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    margin-bottom: 8px;
+    text-align: left;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .gate-btn:hover { border-color: var(--accent); background: rgba(0,212,255,0.06); }
+  .gate-btn.active {
+    border-color: var(--accent);
+    background: rgba(0,212,255,0.1);
+    color: var(--accent);
+  }
+  .gate-btn-icon {
+    width: 32px; height: 32px;
+    background: rgba(0,212,255,0.1);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; font-weight: 700;
+  }
+  .gate-btn-text { flex: 1; }
+  .gate-btn-sub { font-size: 0.7rem; color: var(--text3); margin-top: 2px; }
+
+  .canvas-area {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+  }
+  .canvas-title {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--accent); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .canvas-title .badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 2px 10px; border-radius: 6px;
+    font-size: 0.75rem; color: var(--text2);
+  }
+
+  .circuit-container {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0; flex-wrap: wrap;
+    padding: 30px 10px;
+    min-height: 340px;
+  }
+
+  .input-node {
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+    margin-right: 10px;
+  }
+  .input-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: var(--text2);
+    margin-bottom: 4px;
+  }
+  .switch-btn {
+    width: 60px; height: 36px;
+    border-radius: 18px;
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    display: flex; align-items: center;
+    padding: 4px;
+  }
+  .switch-btn::after {
+    content: '';
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--text3);
+    transition: all 0.3s ease;
+  }
+  .switch-btn.on {
+    background: rgba(16,185,129,0.2);
+    border-color: var(--accent3);
+  }
+  .switch-btn.on::after {
+    background: var(--accent3);
+    box-shadow: 0 0 12px rgba(16,185,129,0.6);
+    transform: translateX(24px);
+  }
+  .val-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem; font-weight: 700;
+    min-width: 24px; text-align: center;
+    transition: all 0.3s;
+  }
+  .val-0 { color: var(--accent5); }
+  .val-1 { color: var(--accent3); }
+
+  .wire {
+    width: 50px; height: 3px;
+    position: relative;
+    margin: 0 -1px;
+  }
+  .wire-line {
+    width: 100%; height: 3px;
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+  .wire-line.pulse-1 {
+    background: var(--accent3);
+    box-shadow: 0 0 8px rgba(16,185,129,0.6);
+    animation: pulseWire 0.5s ease;
+  }
+  .wire-line.pulse-0 {
+    background: var(--accent5);
+    box-shadow: 0 0 8px rgba(239,68,68,0.4);
+    animation: pulseWire 0.5s ease;
+  }
+  @keyframes pulseWire {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 1; }
+  }
+
+  .gate-shape {
+    display: flex; flex-direction: column; align-items: center;
+    margin: 0 10px; position: relative;
+  }
+  .gate-body {
+    width: 90px; height: 80px;
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .gate-body:hover { border-color: var(--accent); }
+  .gate-body.active-output {
+    border-color: var(--accent3);
+    box-shadow: 0 0 20px rgba(16,185,129,0.2);
+  }
+  .gate-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem; font-weight: 700;
+    color: var(--accent);
+  }
+  .gate-sub {
+    font-size: 0.65rem; color: var(--text3);
+    margin-top: 2px;
+  }
+  .gate-formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text2);
+    margin-top: 4px;
+  }
+
+  .output-node {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    margin-left: 10px;
+  }
+  .output-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text2); }
+  .output-bulb {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 3px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.2rem; font-weight: 700;
+    transition: all 0.4s;
+  }
+  .output-bulb.off {
+    background: rgba(239,68,68,0.1);
+    border-color: var(--accent5);
+    color: var(--accent5);
+  }
+  .output-bulb.on {
+    background: rgba(16,185,129,0.2);
+    border-color: var(--accent3);
+    color: var(--accent3);
+    box-shadow: 0 0 24px rgba(16,185,129,0.5);
+    animation: glowPulse 1s ease infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(16,185,129,0.5); }
+    50% { box-shadow: 0 0 35px rgba(16,185,129,0.8); }
+  }
+
+  .custom-builder {
+    margin-top: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .builder-title {
+    font-size: 1rem; font-weight: 700; color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .builder-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    margin-bottom: 12px;
+  }
+  .builder-comp {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .builder-comp-label { font-size: 0.7rem; color: var(--text3); font-family: 'JetBrains Mono', monospace; }
+  .builder-comp-box {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+    color: var(--accent);
+    cursor: pointer; transition: all 0.2s;
+    text-align: center; min-width: 80px;
+  }
+  .builder-comp-box:hover { border-color: var(--accent); }
+  .builder-plus {
+    font-size: 1.2rem; color: var(--text3);
+  }
+  .builder-equals {
+    font-size: 1.2rem; color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .truth-section { margin-top: 30px; }
+  .truth-section h3 {
+    font-size: 0.85rem; color: var(--accent);
+    letter-spacing: 1px; margin-bottom: 14px; text-transform: uppercase;
+  }
+  .truth-table-wrap { overflow-x: auto; }
+  .truth-table-wrap table {
+    width: 100%; border-collapse: collapse; font-size: 0.85rem;
+  }
+  .truth-table-wrap th {
+    background: var(--surface2); color: var(--accent);
+    font-family: 'JetBrains Mono', monospace; padding: 10px 20px;
+    border: 1px solid var(--border); text-align: center;
+  }
+  .truth-table-wrap td {
+    padding: 8px 20px; border: 1px solid var(--border);
+    text-align: center; font-family: 'JetBrains Mono', monospace;
+  }
+  .truth-table-wrap tr:hover td { background: rgba(0,212,255,0.04); }
+  .cell-0 { color: var(--accent5); }
+  .cell-1 { color: var(--accent3); font-weight: 700; }
+  .row-active td { background: rgba(16,185,129,0.06); }
+
+  .info-panel {
+    background: rgba(0,212,255,0.06);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 10px; padding: 16px; margin-top: 16px;
+    font-size: 0.85rem; color: var(--text2);
+  }
+  .info-panel strong { color: var(--accent4); }
+
+  .mode-toggle {
+    display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .mode-btn {
+    padding: 6px 18px; border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text2);
+    font-family: 'Hind Siliguri', sans-serif; font-size: 0.82rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .mode-btn.active {
+    background: rgba(0,212,255,0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .combo-gates {
+    display: none; flex-direction: column; align-items: center; gap: 16px;
+    padding: 20px;
+    background: var(--surface2);
+    border-radius: 12px; margin-top: 16px;
+  }
+  .combo-gates.show { display: flex; }
+  .combo-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+  }
+  .combo-legend {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+    color: var(--text3); text-align: center;
+  }
+
+  footer {
+    text-align: center; padding: 30px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text3); font-size: 0.8rem;
+    margin-top: 40px;
+  }
+  footer span { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ICT | সিমুলেটর</div>
+  <div class="nav-badge">Interactive</div>
+  <a href="index.html">📚 লেকচার</a>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>⚡ লজিক গেইট <span>সিমুলেটর</span></h1>
+    <p>ইনপুট টগল করুন — আউটপুট তাৎক্ষণিক দেখুন</p>
+  </div>
+
+  <div class="mode-toggle">
+    <button class="mode-btn active" onclick="setMode('basic')">মৌলিক গেইট</button>
+    <button class="mode-btn" onclick="setMode('combo')">যৌগিক সার্কিট</button>
+    <button class="mode-btn" onclick="setMode('truth')">সত্যক সারণি</button>
+  </div>
+
+  <div class="sim-wrapper">
+    <div class="gate-selector" id="gateList">
+      <h3>গেইট নির্বাচন করুন</h3>
+      <button class="gate-btn active" onclick="selectGate('OR')">
+        <div class="gate-btn-icon" style="background:rgba(0,212,255,0.15);color:#00d4ff">OR</div>
+        <div class="gate-btn-text">
+          <div>OR গেইট</div>
+          <div class="gate-btn-sub">যেকোনো একটি 1 → আউটপুট 1</div>
+        </div>
+      </button>
+      <button class="gate-btn" onclick="selectGate('AND')">
+        <div class="gate-btn-icon" style="background:rgba(124,58,237,0.15);color:#7c3aed">AND</div>
+        <div class="gate-btn-text">
+          <div>AND গেইট</div>
+          <div class="gate-btn-sub">দুটো 1 → আউটপুট 1</div>
+        </div>
+      </button>
+      <button class="gate-btn" onclick="selectGate('NOT')">
+        <div class="gate-btn-icon" style="background:rgba(245,158,11,0.15);color:#f59e0b">NOT</div>
+        <div class="gate-btn-text">
+          <div>NOT গেইট</div>
+          <div class="gate-btn-sub">0→1, 1→0 (পূরক)</div>
+        </div>
+      </button>
+      <button class="gate-btn" onclick="selectGate('NAND')">
+        <div class="gate-btn-icon" style="background:rgba(239,68,68,0.15);color:#ef4444">NAND</div>
+        <div class="gate-btn-text">
+          <div>NAND গেইট</div>
+          <div class="gate-btn-sub">সর্বজনীন গেইট</div>
+        </div>
+      </button>
+      <button class="gate-btn" onclick="selectGate('NOR')">
+        <div class="gate-btn-icon" style="background:rgba(236,72,153,0.15);color:#ec4899">NOR</div>
+        <div class="gate-btn-text">
+          <div>NOR গেইট</div>
+          <div class="gate-btn-sub">সর্বজনীন গেইট</div>
+        </div>
+      </button>
+      <button class="gate-btn" onclick="selectGate('XOR')">
+        <div class="gate-btn-icon" style="background:rgba(16,185,129,0.15);color:#10b981">XOR</div>
+        <div class="gate-btn-text">
+          <div>X-OR গেইট</div>
+          <div class="gate-btn-sub">বিজোড় 1 → আউটপুট 1</div>
+        </div>
+      </button>
+      <button class="gate-btn" onclick="selectGate('XNOR')">
+        <div class="gate-btn-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">XNOR</div>
+        <div class="gate-btn-text">
+          <div>X-NOR গেইট</div>
+          <div class="gate-btn-sub">জোড় 1 → আউটপুট 1</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="canvas-area">
+      <div class="canvas-title">
+        <span id="gateTitle">OR গেইট</span>
+        <span class="badge" id="gateFormula">F = A + B</span>
+      </div>
+
+      <div id="basicSim" class="circuit-container">
+        <div class="input-node">
+          <div class="input-label">A</div>
+          <div class="val-display val-0" id="dispA">0</div>
+          <button class="switch-btn" id="swA" onclick="toggleInput('A')"></button>
+        </div>
+        <div class="wire" id="wireA">
+          <div class="wire-line" id="wireLineA" style="background:var(--accent5)"></div>
+        </div>
+
+        <div class="gate-shape" id="gateShape">
+          <div class="gate-body" id="gateBody">
+            <div class="gate-label" id="gateLabel">OR</div>
+            <div class="gate-sub" id="gateSub">Logical OR</div>
+          </div>
+        </div>
+
+        <div class="wire" id="wireOut">
+          <div class="wire-line" id="wireLineOut" style="background:var(--accent5)"></div>
+        </div>
+
+        <div class="output-node">
+          <div class="output-label">OUTPUT</div>
+          <div class="output-bulb off" id="outBulb">0</div>
+        </div>
+
+        <div class="input-node" id="inputB" style="margin-left:0; margin-right:10px">
+          <div class="input-label">B</div>
+          <div class="val-display val-0" id="dispB">0</div>
+          <button class="switch-btn" id="swB" onclick="toggleInput('B')"></button>
+        </div>
+      </div>
+
+      <div id="comboSim" class="combo-gates">
+        <div class="combo-row">
+          <div class="input-node">
+            <div class="input-label">A</div>
+            <div class="val-display val-0" id="c-dispA">0</div>
+            <button class="switch-btn" id="c-swA" onclick="toggleCombo('A')"></button>
+          </div>
+          <div class="wire"><div class="wire-line" id="c-wireA" style="background:var(--accent5)"></div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+            <div class="gate-shape">
+              <div class="gate-body" style="width:70px;height:60px">
+                <div class="gate-label" style="font-size:0.8rem">NAND</div>
+              </div>
+            </div>
+            <div class="wire" style="width:3px;height:30px"><div class="wire-line" id="c-wireNand" style="background:var(--accent5)"></div></div>
+          </div>
+          <div class="wire"><div class="wire-line" id="c-wireMid" style="background:var(--accent5)"></div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+            <div class="gate-shape">
+              <div class="gate-body" style="width:70px;height:60px">
+                <div class="gate-label" style="font-size:0.8rem">NOT</div>
+              </div>
+            </div>
+            <div class="gate-shape">
+              <div class="gate-body" style="width:70px;height:60px">
+                <div class="gate-label" style="font-size:0.8rem">NOT</div>
+              </div>
+            </div>
+          </div>
+          <div class="wire"><div class="wire-line" id="c-wireA2" style="background:var(--accent5)"></div></div>
+          <div class="input-node">
+            <div class="input-label">A</div>
+            <div class="val-display val-0" id="c-dispA2">0</div>
+            <button class="switch-btn" id="c-swA2" onclick="toggleCombo('A2')"></button>
+          </div>
+        </div>
+        <div class="combo-legend" style="margin-top:8px">🔧 A এর দুটো ইনপুট একই সময়ে টগল হয় | ফলাফল: <strong id="c-result" style="color:var(--accent3);font-size:1rem">1</strong></div>
+      </div>
+
+      <div id="truthSim" class="truth-section" style="display:none">
+        <h3>সত্যক সারণি</h3>
+        <div class="truth-table-wrap">
+          <table id="truthTable">
+            <thead>
+              <tr><th>A</th><th>B</th><th>A + B</th></tr>
+            </thead>
+            <tbody id="truthBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-panel" id="infoPanel">
+        <strong>OR গেইট:</strong> যেকোনো একটি ইনপুট <strong>1</strong> হলে আউটপুট <strong>1</strong> হবে। শুধুমাত্র উভয় ইনপুট <strong>0</strong> হলে আউটপুট <strong>0</strong>।
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  তথ্য ও যোগাযোগ প্রযুক্তি | লজিক গেইট সিমুলেটর<br>
+  <span>Pavel Ibrahim</span>
+</footer>
+
+<script>
+let state = { A: 0, B: 0, A2: 0 };
+let currentGate = 'OR';
+let currentMode = 'basic';
+
+const gateInfo = {
+  OR: {
+    title: 'OR গেইট', formula: 'F = A + B', label: 'OR', sub: 'Logical OR',
+    inputs: 2, info: '<strong>OR গেইট:</strong> যেকোনো একটি ইনপুট <strong>1</strong> হলে আউটপুট <strong>1</strong> হবে। শুধুমাত্র উভয় ইনপুট <strong>0</strong> হলে আউটপুট <strong>0</strong>।',
+    truthCols: ['A', 'B', 'A + B']
+  },
+  AND: {
+    title: 'AND গেইট', formula: 'F = A · B', label: 'AND', sub: 'Logical AND',
+    inputs: 2, info: '<strong>AND গেইট:</strong> উভয় ইনপুট <strong>1</strong> হলে আউটপুট <strong>1</strong> হবে। যেকোনো একটি ইনপুট <strong>0</strong> হলে আউটপুট <strong>0</strong>।',
+    truthCols: ['A', 'B', 'A · B']
+  },
+  NOT: {
+    title: 'NOT গেইট', formula: 'F = Ā', label: 'NOT', sub: 'Inverter / Complement',
+    inputs: 1, info: '<strong>NOT গেইট:</strong> ইনপুটের পূরক (Complement) দেয়। ইনপুট <strong>0</strong> হলে আউটপুট <strong>1</strong>, ইনপুট <strong>1</strong> হলে আউটপুট <strong>0</strong>।',
+    truthCols: ['A', 'Ā']
+  },
+  NAND: {
+    title: 'NAND গেইট', formula: 'F = (AB)̄', label: 'NAND', sub: 'Universal Gate',
+    inputs: 2, info: '<strong>NAND গেইট:</strong> যেকোনো একটি ইনপুট <strong>0</strong> হলে আউটপুট <strong>1</strong>। উভয় ইনপুট <strong>1</strong> হলে আউটপুট <strong>0</strong>। এটি সর্বজনীন গেইট।',
+    truthCols: ['A', 'B', '(AB)̄']
+  },
+  NOR: {
+    title: 'NOR গেইট', formula: 'F = (A+B)̄', label: 'NOR', sub: 'Universal Gate',
+    inputs: 2, info: '<strong>NOR গেইট:</strong> যেকোনো একটি ইনপুট <strong>1</strong> হলে আউটপুট <strong>0</strong>। উভয় ইনপুট <strong>0</strong> হলে আউটপুট <strong>1</strong>। এটি সর্বজনীন গেইট।',
+    truthCols: ['A', 'B', '(A+B)̄']
+  },
+  XOR: {
+    title: 'X-OR গেইট', formula: 'F = A ⊕ B', label: 'X-OR', sub: 'Exclusive OR',
+    inputs: 2, info: '<strong>X-OR গেইট:</strong> ইনপুটে <strong>বিজোড় সংখ্যক 1</strong> থাকলে আউটপুট <strong>1</strong>, জোড় হলে <strong>0</strong>। দুটো 0 বা দুটো 1 → আউটপুট 0।',
+    truthCols: ['A', 'B', 'A ⊕ B']
+  },
+  XNOR: {
+    title: 'X-NOR গেইট', formula: 'F = (A ⊕ B)̄', label: 'X-NOR', sub: 'Exclusive NOR',
+    inputs: 2, info: '<strong>X-NOR গেইট:</strong> ইনপুটে <strong>জোড় সংখ্যক 1</strong> থাকলে আউটপুট <strong>1</strong>, বিজোড় হলে <strong>0</strong>। দুটো 0 বা দুটো 1 → আউটপুট 1।',
+    truthCols: ['A', 'B', '(A⊕B)̄']
+  }
+};
+
+function compute(gate, a, b) {
+  switch(gate) {
+    case 'OR': return a | b;
+    case 'AND': return a & b;
+    case 'NOT': return a ? 0 : 1;
+    case 'NAND': return (a & b) ? 0 : 1;
+    case 'NOR': return (a | b) ? 0 : 1;
+    case 'XOR': return a ^ b;
+    case 'XNOR': return (a ^ b) ? 0 : 1;
+    default: return 0;
+  }
+}
+
+function animateWire(id, val) {
+  const el = document.getElementById(id);
+  el.classList.remove('pulse-1', 'pulse-0');
+  void el.offsetWidth;
+  el.classList.add(val ? 'pulse-1' : 'pulse-0');
+  el.style.background = val ? 'var(--accent3)' : 'var(--accent5)';
+}
+
+function update() {
+  const g = gateInfo[currentGate];
+  let out = compute(currentGate, state.A, state.B);
+
+  if (currentGate === 'NOT') {
+    document.getElementById('dispA').textContent = state.A;
+    document.getElementById('dispA').className = 'val-display val-' + state.A;
+    document.getElementById('swA').className = 'switch-btn ' + (state.A ? 'on' : '');
+    document.getElementById('inputB').style.display = 'none';
+    document.getElementById('wireA').style.display = 'none';
+  } else {
+    document.getElementById('dispA').textContent = state.A;
+    document.getElementById('dispA').className = 'val-display val-' + state.A;
+    document.getElementById('swA').className = 'switch-btn ' + (state.A ? 'on' : '');
+    document.getElementById('dispB').textContent = state.B;
+    document.getElementById('dispB').className = 'val-display val-' + state.B;
+    document.getElementById('swB').className = 'switch-btn ' + (state.B ? 'on' : '');
+    document.getElementById('inputB').style.display = 'flex';
+    document.getElementById('wireA').style.display = 'block';
+    animateWire('wireLineA', state.A);
+    animateWire('wireLineA', state.B);
+  }
+
+  document.getElementById('gateBody').className = 'gate-body' + (out ? ' active-output' : '');
+  animateWire('wireLineOut', out);
+
+  const bulb = document.getElementById('outBulb');
+  bulb.textContent = out;
+  bulb.className = 'output-bulb ' + (out ? 'on' : 'off');
+
+  updateTruthTable();
+  updateCombo();
+}
+
+function updateCombo() {
+  const nandOut = state.A ? 0 : 1;
+  document.getElementById('c-dispA').textContent = state.A;
+  document.getElementById('c-dispA').className = 'val-display val-' + state.A;
+  document.getElementById('c-swA').className = 'switch-btn ' + (state.A ? 'on' : '');
+  document.getElementById('c-dispA2').textContent = state.A;
+  document.getElementById('c-dispA2').className = 'val-display val-' + state.A;
+  document.getElementById('c-swA2').className = 'switch-btn ' + (state.A ? 'on' : '');
+  animateWire('c-wireA', state.A);
+  animateWire('c-wireNand', nandOut);
+  animateWire('c-wireMid', nandOut);
+  animateWire('c-wireA2', nandOut ? 0 : 1);
+  document.getElementById('c-result').textContent = nandOut ? 0 : 1;
+}
+
+function toggleInput(key) {
+  state[key] = state[key] ? 0 : 1;
+  update();
+}
+
+function toggleCombo(key) {
+  state['A'] = state['A'] ? 0 : 1;
+  update();
+}
+
+function selectGate(name) {
+  currentGate = name;
+  const g = gateInfo[name];
+  document.getElementById('gateTitle').textContent = g.title;
+  document.getElementById('gateFormula').textContent = g.formula;
+  document.getElementById('gateLabel').textContent = g.label;
+  document.getElementById('gateSub').textContent = g.sub;
+  document.getElementById('infoPanel').innerHTML = g.info;
+
+  document.querySelectorAll('.gate-btn').forEach(b => b.classList.remove('active'));
+  event.target.closest('.gate-btn').classList.add('active');
+
+  if (g.inputs === 1) {
+    document.getElementById('inputB').style.display = 'none';
+    document.getElementById('wireA').style.display = 'none';
+  } else {
+    document.getElementById('inputB').style.display = 'flex';
+    document.getElementById('wireA').style.display = 'block';
+  }
+
+  updateTruthTable();
+  update();
+}
+
+function updateTruthTable() {
+  const g = gateInfo[currentGate];
+  const thead = document.querySelector('#truthTable thead tr');
+  thead.innerHTML = g.truthCols.map(c => `<th>${c}</th>`).join('');
+
+  const rows = currentGate === 'NOT'
+    ? [[0,1],[1,0]]
+    : [[0,0],[0,1],[1,0],[1,1]];
+
+  const tbody = document.getElementById('truthBody');
+  tbody.innerHTML = rows.map(([a,b]) => {
+    let out = compute(currentGate, a, b);
+    let active = state.A === a && (state.B === b || currentGate === 'NOT');
+    let cells = currentGate === 'NOT'
+      ? `<td class="cell-${a}">${a}</td><td class="cell-${out}">${out}</td>`
+      : `<td class="cell-${a}">${a}</td><td class="cell-${b}">${b}</td><td class="cell-${out}">${out}</td>`;
+    return `<tr class="${active ? 'row-active' : ''}">${cells}</tr>`;
+  }).join('');
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+
+  document.getElementById('basicSim').style.display = mode === 'basic' ? 'flex' : 'none';
+  document.getElementById('comboSim').className = 'combo-gates' + (mode === 'combo' ? ' show' : '');
+  document.getElementById('truthSim').style.display = mode === 'truth' ? 'block' : 'none';
+  document.getElementById('gateList').style.display = mode === 'basic' ? 'block' : 'none';
+  document.getElementById('gateShape').style.display = mode === 'basic' ? 'flex' : 'none';
+  document.getElementById('wireOut').style.display = mode === 'basic' ? 'block' : 'none';
+  document.getElementById('outBulb').parentElement.style.display = mode === 'basic' ? 'flex' : 'none';
+
+  if (mode !== 'basic') {
+    document.getElementById('basicSim').style.display = 'none';
+  }
+
+  updateTruthTable();
+}
+
+update();
+</script>
+</body>
+</html>

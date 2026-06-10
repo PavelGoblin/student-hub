@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>তথ্য ও যোগাযোগ প্রযুক্তি | ডিজিটাল ডিভাইস</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --card-glow: 0 0 30px rgba(0,212,255,0.08);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== TOP NAV ===== */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .nav-logo {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .nav-badge {
+    background: var(--accent2); color: #fff;
+    font-size: 0.65rem; padding: 2px 8px; border-radius: 20px;
+    font-weight: 600; letter-spacing: 0.5px;
+  }
+  .nav-links {
+    display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--text2); text-decoration: none;
+    font-size: 0.78rem; padding: 4px 10px; border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); background: rgba(0,212,255,0.08); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 100px 24px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,212,255,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 80% 80%, rgba(124,58,237,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .circuit-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--accent) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    color: var(--accent); font-size: 0.75rem;
+    padding: 4px 14px; border-radius: 20px; margin-bottom: 20px;
+    letter-spacing: 1px; font-weight: 600;
+    animation: fadeDown 0.6s ease both;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700; line-height: 1.2;
+    margin-bottom: 16px;
+    animation: fadeDown 0.7s ease 0.1s both;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 1.05rem; color: var(--text2); max-width: 560px;
+    margin-bottom: 36px;
+    animation: fadeDown 0.7s ease 0.2s both;
+  }
+  .hero-stats {
+    display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+    animation: fadeDown 0.7s ease 0.3s both;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+  .stat-lbl { font-size: 0.75rem; color: var(--text3); }
+
+  .scroll-hint {
+    position: absolute; bottom: 30px;
+    animation: bounce 2s infinite;
+    color: var(--text3); font-size: 0.75rem;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .scroll-hint::after {
+    content: '▼'; font-size: 0.8rem;
+  }
+
+  /* ===== SECTION LAYOUT ===== */
+  .section {
+    max-width: 1100px; margin: 0 auto;
+    padding: 80px 24px;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 48px;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 6px;
+    white-space: nowrap;
+  }
+  .section-title {
+    font-size: 1.6rem; font-weight: 700;
+  }
+  .section-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* ===== TOPIC CARDS ===== */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative; overflow: hidden;
+  }
+  .topic-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--card-accent, var(--accent));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .topic-card:hover { 
+    border-color: rgba(0,212,255,0.3);
+    transform: translateY(-4px);
+    box-shadow: var(--card-glow);
+  }
+  .topic-card:hover::before { transform: scaleX(1); }
+  .topic-icon {
+    width: 44px; height: 44px;
+    background: rgba(0,212,255,0.1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 14px;
+  }
+  .topic-name {
+    font-size: 1rem; font-weight: 600; margin-bottom: 6px;
+  }
+  .topic-sub {
+    font-size: 0.8rem; color: var(--text3);
+  }
+  .topic-badge {
+    display: inline-block; margin-top: 12px;
+    font-size: 0.65rem; padding: 2px 8px;
+    border-radius: 4px; font-weight: 600;
+    background: rgba(0,212,255,0.1); color: var(--accent);
+  }
+
+  /* ===== CONTENT PANELS ===== */
+  .content-panel {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .content-panel.active { display: block; }
+
+  /* ===== BOOLEAN ALGEBRA ===== */
+  .theorem-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media(max-width:600px){ .theorem-grid { grid-template-columns: 1fr; } }
+  .theorem-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .theorem-label {
+    font-size: 0.7rem; font-weight: 600;
+    color: var(--accent); letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 14px;
+  }
+  .formula-row {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .formula {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 6px;
+    font-size: 0.85rem; color: var(--accent3);
+  }
+
+  /* ===== TRUTH TABLE ===== */
+  .truth-table-wrap { overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  td {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  td.val-1 { color: var(--accent3); background: rgba(16,185,129,0.06); }
+  td.val-0 { color: var(--accent5); background: rgba(239,68,68,0.04); }
+  tr:hover td { background: rgba(0,212,255,0.04); }
+
+  /* ===== GATE CARDS ===== */
+  .gate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .gate-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: all 0.2s;
+  }
+  .gate-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(0,212,255,0.1);
+  }
+  .gate-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .gate-name-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem; font-weight: 700;
+    color: var(--accent);
+    background: rgba(0,212,255,0.1);
+    padding: 4px 12px; border-radius: 6px;
+  }
+  .gate-full-name {
+    font-size: 0.85rem; color: var(--text2);
+  }
+  .gate-formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem; color: var(--accent3);
+    background: var(--surface2); padding: 8px 14px;
+    border-radius: 6px; margin-bottom: 14px;
+    border-left: 3px solid var(--accent3);
+  }
+  .gate-rule {
+    font-size: 0.82rem; color: var(--text2);
+    background: var(--surface2); border-radius: 6px;
+    padding: 8px 12px; margin-top: 12px;
+  }
+  .gate-rule strong { color: var(--accent4); }
+  .gate-mini-table { margin-top: 12px; }
+  .gate-mini-table table { font-size: 0.78rem; }
+
+  /* ===== ADDER ===== */
+  .adder-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px; margin-bottom: 20px;
+  }
+  .adder-title {
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  .adder-def {
+    font-size: 0.9rem; color: var(--text2); margin-bottom: 20px;
+  }
+  .formula-group {
+    display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .formula-chip {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 8px;
+    font-size: 0.85rem;
+  }
+  .formula-chip span { color: var(--accent3); }
+
+  /* ===== SIMPLIFICATION ===== */
+  .simp-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;
+  }
+  .simp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .simp-num {
+    font-size: 0.7rem; font-weight: 700;
+    color: var(--accent2); letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .simp-steps {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 2;
+    color: var(--text2);
+  }
+  .simp-steps .highlight { color: var(--accent3); }
+  .simp-final {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--accent);
+    border-top: 1px solid var(--border);
+    padding-top: 10px; margin-top: 10px;
+    font-weight: 700;
+  }
+
+  /* ===== ENCODER/DECODER ===== */
+  .enc-dec-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  @media(max-width:700px){ .enc-dec-grid { grid-template-columns: 1fr; } }
+  .enc-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .enc-title { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .enc-title.enc { color: var(--accent); }
+  .enc-title.dec { color: var(--accent4); }
+  .flow-arrow {
+    display: flex; align-items: center; gap: 12px;
+    margin: 16px 0; font-size: 0.85rem;
+  }
+  .flow-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 6px;
+    font-size: 0.82rem;
+  }
+  .flow-arrow-sym { color: var(--accent); font-size: 1.2rem; }
+
+  /* ===== QUESTIONS ===== */
+  .q-grid {
+    display: grid; gap: 12px;
+  }
+  .q-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .q-item:hover { border-color: var(--accent); background: var(--surface2); }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .q-text { font-size: 0.9rem; }
+  .q-answer {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--surface2);
+    border-radius: 8px;
+    font-size: 0.85rem; color: var(--text2);
+    border-left: 3px solid var(--accent3);
+  }
+  .q-item.open .q-answer { display: block; }
+  .q-toggle {
+    float: right; color: var(--text3); font-size: 0.8rem;
+    transition: transform 0.2s;
+  }
+  .q-item.open .q-toggle { transform: rotate(180deg); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+  .fade-in { animation: fadeIn 0.5s ease both; }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex; gap: 4px; flex-wrap: wrap;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+  .tab {
+    padding: 8px 18px; border-radius: 6px 6px 0 0;
+    font-size: 0.82rem; cursor: pointer;
+    color: var(--text3); transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: rgba(0,212,255,0.05);
+  }
+
+  /* ===== INFO BOXES ===== */
+  .info-box {
+    background: rgba(0,212,255,0.06);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+  }
+  .info-box.warn {
+    background: rgba(245,158,11,0.06);
+    border-color: rgba(245,158,11,0.25);
+  }
+  .info-box.green {
+    background: rgba(16,185,129,0.06);
+    border-color: rgba(16,185,129,0.25);
+    color: var(--accent3);
+  }
+  .info-title {
+    font-weight: 700; margin-bottom: 6px; font-size: 0.9rem;
+  }
+
+  /* ===== REGISTER/COUNTER ===== */
+  .rc-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  @media(max-width:700px){ .rc-grid { grid-template-columns: 1fr; } }
+  .rc-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .rc-title { font-size: 1rem; font-weight: 700; color: var(--accent2); margin-bottom: 12px; }
+  .rc-def { font-size: 0.88rem; color: var(--text2); margin-bottom: 14px; }
+  .rc-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .rc-list li {
+    font-size: 0.82rem; padding: 6px 12px;
+    background: var(--surface2); border-radius: 6px;
+    border-left: 3px solid var(--accent2);
+  }
+
+  /* ===== UNIVERSAL GATE ===== */
+  .impl-block {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+  }
+  .impl-title {
+    font-size: 0.9rem; font-weight: 700; color: var(--accent4);
+    margin-bottom: 14px;
+  }
+  .impl-steps {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem; line-height: 2.2;
+    color: var(--text2);
+  }
+  .impl-steps .eq { color: var(--accent3); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center; padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text3); font-size: 0.8rem;
+  }
+  footer span { color: var(--accent); }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:768px){
+    .nav-links { display: none; }
+    .theorem-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ICT | ডিজিটাল ডিভাইস</div>
+  <div class="nav-badge">HSC</div>
+  <div class="nav-links">
+    <a href="#topics">টপিক</a>
+    <a href="#boolean">বুলিয়ান</a>
+    <a href="#gates">গেইট</a>
+    <a href="#adder">অ্যাডার</a>
+    <a href="#questions">প্রশ্ন</a>
+    <a href="simulator.html">🎮 সিমুলেটর</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="circuit-grid"></div>
+  <div class="hero-tag">অধ্যায় ৩ • ২য় পার্ট</div>
+  <h1>তথ্য ও যোগাযোগ <span>প্রযুক্তি</span></h1>
+  <p>ডিজিটাল ডিভাইস — বুলিয়ান বীজগণিত, লজিক গেইট, অ্যাডার, এনকোডার, ডিকোডার, রেজিস্টার ও কাউন্টার</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">৯</div><div class="stat-lbl">লেকচার</div></div>
+    <div class="stat"><div class="stat-num">৭</div><div class="stat-lbl">লজিক গেইট</div></div>
+    <div class="stat"><div class="stat-num">১৩</div><div class="stat-lbl">সরলীকরণ উদাহরণ</div></div>
+    <div class="stat"><div class="stat-num">৯</div><div class="stat-lbl">সৃজনশীল প্রশ্ন</div></div>
+  </div>
+  <div class="scroll-hint">নিচে স্ক্রল করুন</div>
+</div>
+
+<!-- TOPICS OVERVIEW -->
+<section id="topics" class="section">
+  <div class="section-header">
+    <span class="section-num">OVERVIEW</span>
+    <h2 class="section-title">সব টপিক</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="topic-grid">
+    <div class="topic-card" style="--card-accent:#00d4ff" onclick="goTo('boolean')">
+      <div class="topic-icon">🔢</div>
+      <div class="topic-name">বুলিয়ান বীজগণিত</div>
+      <div class="topic-sub">মৌলিক ক্রিয়া, উপপাদ্য, ডুয়েল নীতি</div>
+      <div class="topic-badge">লেকচার ১</div>
+    </div>
+    <div class="topic-card" style="--card-accent:#7c3aed" onclick="goTo('simp')">
+      <div class="topic-icon">✏️</div>
+      <div class="topic-name">লজিক ফাংশন সরলীকরণ</div>
+      <div class="topic-sub">১৩টি সমাধান সহ উদাহরণ</div>
+      <div class="topic-badge">লেকচার ১</div>
+    </div>
+    <div class="topic-card" style="--card-accent:#10b981" onclick="goTo('gates')">
+      <div class="topic-icon">⚡</div>
+      <div class="topic-name">লজিক গেইট</div>
+      <div class="topic-sub">OR, AND, NOT, NOR, NAND, X-OR, X-NOR</div>
+      <div class="topic-badge">লেকচার ২</div>
+    </div>
+    <div class="topic-card" style="--card-accent:#f59e0b" onclick="goTo('truth')">
+      <div class="topic-icon">📊</div>
+      <div class="topic-name">সত্যক সারণি</div>
+      <div class="topic-sub">লজিক ফাংশন থেকে সারণি নির্ণয়</div>
+      <div class="topic-badge">লেকচার ৩</div>
+    </div>
+    <div class="topic-card" style="--card-accent:#ef4444" onclick="goTo('demorgan')">
+      <div class="topic-icon">📐</div>
+      <div class="topic-name">ডি-মরগ্যানের সূত্র</div>
+      <div class="topic-sub">দুই ও তিন চলকের প্রমাণ</div>
+      <div class="topic-badge">লেকচার ৪</div>
+    </div>
+    <div class="topic-card" style="--card-accent:#00d4ff" onclick="goTo('adder')">
+      <div class="topic-icon">➕</div>
+      <div class="topic-name">অ্যাডার (হাফ ও ফুল)</div>
+      <div class="topic-sub">সত্যক সারণি, সমীকরণ, লজিক ডায়াগ্রাম</div>
+      <div class="topic-badge">লেকচার ৫</div>
+    </div>
+    <div class="topic-card" style="--card-accent:#7c3aed" onclick="goTo('encdec')">
+      <div class="topic-icon">🔄</div>
+      <div class="topic-name">এনকোডার ও ডিকোডার</div>
+      <div class="topic-sub">4→2, 8→3 / 2→4, 3→8 লাইন</div>
+      <div class="topic-badge">লেকচার ৬-৭</div>
+    </div>
+    <div class="topic-card" style="--card-accent:#10b981" onclick="goTo('universal')">
+      <div class="topic-icon">🌐</div>
+      <div class="topic-name">সর্বজনীন গেইট</div>
+      <div class="topic-sub">NAND ও NOR দিয়ে মৌলিক গেইট বাস্তবায়ন</div>
+      <div class="topic-badge">লেকচার ৮</div>
+    </div>
+    <div class="topic-card" style="--card-accent:#f59e0b" onclick="goTo('regcnt')">
+      <div class="topic-icon">💾</div>
+      <div class="topic-name">রেজিস্টার ও কাউন্টার</div>
+      <div class="topic-sub">প্রকারভেদ, ব্যবহার, মডুলাস</div>
+      <div class="topic-badge">লেকচার ৯</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOLEAN ALGEBRA -->
+<section id="boolean" class="section">
+  <div class="section-header">
+    <span class="section-num">LECTURE 01</span>
+    <h2 class="section-title">বুলিয়ান বীজগণিত</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-title">📖 পরিচয়</div>
+    বিখ্যাত ইংরেজ গণিতবিদ <strong>জর্জ বুল (George Boole)</strong> ১৮৪৭ সালে "The Mathematical Analysis of Logic" গ্রন্থে প্রথম বুলিয়ান বীজগণিত প্রকাশ করেন। এতে <strong>সত্য (1)</strong> ও <strong>মিথ্যা (0)</strong> — এই দুই মানের উপর ভিত্তি করে গণিতের শাখা উন্মোচিত হয়।
+  </div>
+
+  <div class="info-box warn">
+    <div class="info-title">⚡ ভোল্টেজ মান</div>
+    <strong>0</strong> = 0V থেকে +0.8V &nbsp;|&nbsp; <strong>1</strong> = +2V থেকে +5V<br>
+    কম্পিউটারের ইলেকট্রনিক সার্কিট মাঝামাঝি কোনো মান ধারণ করে না।
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'bool-ops')">মৌলিক ক্রিয়া</div>
+    <div class="tab" onclick="switchTab(this,'bool-theorems')">উপপাদ্য</div>
+    <div class="tab" onclick="switchTab(this,'bool-props')">বৈশিষ্ট্য</div>
+  </div>
+
+  <div id="bool-ops" class="content-panel active">
+    <div class="theorem-grid">
+      <div class="theorem-box">
+        <div class="theorem-label">OR যোগের নিয়ম</div>
+        <div class="formula-row">
+          <span class="formula">0 + 0 = 0</span>
+          <span class="formula">0 + 1 = 1</span>
+        </div>
+        <div class="formula-row">
+          <span class="formula">1 + 0 = 1</span>
+          <span class="formula">1 + 1 = 1</span>
+        </div>
+      </div>
+      <div class="theorem-box">
+        <div class="theorem-label">AND গুণের নিয়ম</div>
+        <div class="formula-row">
+          <span class="formula">0 · 0 = 0</span>
+          <span class="formula">0 · 1 = 0</span>
+        </div>
+        <div class="formula-row">
+          <span class="formula">1 · 0 = 0</span>
+          <span class="formula">1 · 1 = 1</span>
+        </div>
+      </div>
+    </div>
+    <div class="info-box green">তিনটি মৌলিক ক্রিয়া: <strong>OR (যোগ)</strong>, <strong>AND (গুণ)</strong>, <strong>NOT (পূরক)</strong></div>
+  </div>
+
+  <div id="bool-theorems" class="content-panel">
+    <div class="truth-table-wrap">
+      <table>
+        <thead>
+          <tr><th>Identity Name</th><th>AND</th><th>OR</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>মৌলিক উপপাদ্য</td><td class="formula">A · A = A</td><td class="formula">A + A = A</td></tr>
+          <tr><td></td><td class="formula">A · 1 = A</td><td class="formula">A + 1 = 1</td></tr>
+          <tr><td></td><td class="formula">A · 0 = 0</td><td class="formula">A + 0 = A</td></tr>
+          <tr><td></td><td class="formula">A · Ā = 0</td><td class="formula">A + Ā = 1</td></tr>
+          <tr><td>বিনিময় উপপাদ্য</td><td class="formula">AB = BA</td><td class="formula">A + B = B + A</td></tr>
+          <tr><td>অনুষঙ্গ উপপাদ্য</td><td class="formula">A(BC) = (AB)C</td><td class="formula">A+(B+C) = (A+B)+C</td></tr>
+          <tr><td>বিভাজন উপপাদ্য</td><td class="formula">A(B+C) = AB+AC</td><td class="formula">A+BC = (A+B)(A+C)</td></tr>
+          <tr><td>ডি-মরগ্যান</td><td class="formula">A̅B̅ = Ā + B̄</td><td class="formula">Ā+B̄ = Ā · B̄</td></tr>
+          <tr><td>সহায়ক উপপাদ্য</td><td class="formula">A(A+B) = A</td><td class="formula">A + AB = A</td></tr>
+          <tr><td>ডাবল কমপ্লিমেন্ট</td><td colspan="2" class="formula">Ā̄ = A</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="bool-props" class="content-panel">
+    <div class="info-box">
+      <div class="info-title">বুলিয়ান অ্যালজেব্রার বৈশিষ্ট্য</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:8px">
+        <li>✅ শুধুমাত্র <strong>0</strong> ও <strong>1</strong> — এই দুটি মাত্র অঙ্ক ব্যবহৃত হয়</li>
+        <li>✅ শুধুমাত্র <strong>যোগ ও গুণ</strong>-এর মাধ্যমে সমস্ত গাণিতিক কাজ</li>
+        <li>❌ কোনো ভগ্নাংশ, লগারিদম, বর্গ, ঋণাত্মক সংখ্যা, কাল্পনিক সংখ্যা নেই</li>
+        <li>❌ কোনো জ্যামিতিক ও ত্রিকোণমিতিক সূত্র নেই</li>
+        <li>✅ দশমিক অ্যালজেব্রার তুলনায় এই পদ্ধতি অনেক <strong>সহজ</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SIMPLIFICATION -->
+<section id="simp" class="section">
+  <div class="section-header">
+    <span class="section-num">LECTURE 01</span>
+    <h2 class="section-title">লজিক ফাংশন সরলীকরণ</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="simp-grid">
+    <div class="simp-card">
+      <div class="simp-num">উদাহরণ ০১</div>
+      <div class="simp-steps">
+        Y̅Z(X + X̄) + XYZ<br>
+        = Y̅Z·1 + XYZ<br>
+        = Y̅Z + XYZ<br>
+        = Z(Y̅ + XY)<br>
+        = Z(Y̅ + X)(Y̅ + Y)<br>
+        = Z(Y̅ + X)·1
+      </div>
+      <div class="simp-final">= Z(Ȳ + X)</div>
+    </div>
+    <div class="simp-card">
+      <div class="simp-num">উদাহরণ ০২</div>
+      <div class="simp-steps">
+        (M + N̄)(M̄ + N)<br>
+        = (M+N̄) + (M̄+N) [DM]<br>
+        = M̄·N + M·N̄<br>
+      </div>
+      <div class="simp-final">= M̄N + MN̄</div>
+    </div>
+    <div class="simp-card">
+      <div class="simp-num">উদাহরণ ০৩</div>
+      <div class="simp-steps">
+        (Ā+C) + (B+D̄)<br>
+        = Ā·C̄ + B̄·D̄ [DM]<br>
+      </div>
+      <div class="simp-final">= AC̄ + B̄D</div>
+    </div>
+    <div class="simp-card">
+      <div class="simp-num">উদাহরণ ০৪</div>
+      <div class="simp-steps">
+        ĀB(Ā + B)<br>
+        = (A+B̄)(Ā+B)<br>
+        = ĀA + AB + ĀB̄ + B̄B<br>
+        = Ā + ĀB + ĀB̄ + 0<br>
+        = Ā(1 + B + B̄) = Ā·1
+      </div>
+      <div class="simp-final">= Ā</div>
+    </div>
+    <div class="simp-card">
+      <div class="simp-num">উদাহরণ ০৫</div>
+      <div class="simp-steps">
+        Ā+B̄ + A<br>
+        = ĀB̄ + A<br>
+        = (Ā+A)(B̄+A)<br>
+        = 1·(B̄+A)
+      </div>
+      <div class="simp-final">= A + B̄</div>
+    </div>
+    <div class="simp-card">
+      <div class="simp-num">উদাহরণ ০৬</div>
+      <div class="simp-steps">
+        AB + ĀB + AB̄ + ĀB̄<br>
+        = B(A+Ā) + Ā(B+B̄)... <br>
+        = B·1 + A·1
+      </div>
+      <div class="simp-final">= A + B</div>
+    </div>
+    <div class="simp-card">
+      <div class="simp-num">উদাহরণ ০৭</div>
+      <div class="simp-steps">
+        (A+B+C̄) + BC<br>
+        = (Ā·B̄·C) + BC<br>
+        = Ā·B̄·C + BC<br>
+        = C(ĀB̄ + B)<br>
+        = C(Ā+B)(B̄+B)<br>
+        = C(Ā+B)·1
+      </div>
+      <div class="simp-final">= C(Ā + B)</div>
+    </div>
+    <div class="simp-card">
+      <div class="simp-num">উদাহরণ ০৮</div>
+      <div class="simp-steps">
+        X̄·Ȳ(Z + X̄)<br>
+        = X̄(Ȳ + (Z·X̄))<br>
+        = X̄(Y + Z̄X)<br>
+        = X̄Y + X̄ZX<br>
+        = X̄Y + Z̄·0
+      </div>
+      <div class="simp-final">= X̄Y</div>
+    </div>
+    <div class="simp-card">
+      <div class="simp-num">উদাহরণ ০৯</div>
+      <div class="simp-steps">
+        A + ĀB + ĀB̄<br>
+        = A + Ā(B+B̄)<br>
+        = A + Ā·1<br>
+        = A + Ā
+      </div>
+      <div class="simp-final">= 1</div>
+    </div>
+    <div class="simp-card">
+      <div class="simp-num">উদাহরণ ১০</div>
+      <div class="simp-steps">
+        ABC + ĀBC + AB̄C + ĀB̄C<br>
+        = BC(A+Ā) + B̄C(A+Ā)<br>
+        = BC·1 + B̄C·1<br>
+        = C(B+B̄)
+      </div>
+      <div class="simp-final">= C</div>
+    </div>
+    <div class="simp-card">
+      <div class="simp-num">উদাহরণ ১১</div>
+      <div class="simp-steps">
+        ABC + ĀBC + ABC + ĀC<br>
+        = ABC + ĀBC + ĀC<br>
+        = AC(B+B̄) + ĀC<br>
+        = AC + ĀC = C(A+Ā)
+      </div>
+      <div class="simp-final">= C</div>
+    </div>
+    <div class="simp-card">
+      <div class="simp-num">উদাহরণ ১২</div>
+      <div class="simp-steps">
+        B̄C + BC̄ + BC<br>
+        = C̄(B+B̄) + BC<br>
+        = C̄·1 + BC<br>
+        = C̄ + BC<br>
+        = (C̄+B)(C̄+C)
+      </div>
+      <div class="simp-final">= C̄ + B</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGIC GATES -->
+<section id="gates" class="section">
+  <div class="section-header">
+    <span class="section-num">LECTURE 02</span>
+    <h2 class="section-title">লজিক গেইট</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-title">লজিক গেইট কাকে বলে?</div>
+    বুলিয়ান অ্যালজেব্রার ব্যবহারিক প্রয়োগের জন্য যে ইলেকট্রিক সার্কিট ব্যবহার করা হয় তাকে লজিক গেইট বলে।
+    <br><br>
+    <strong>মৌলিক গেইট:</strong> AND, OR, NOT &nbsp;|&nbsp; <strong>যৌগিক গেইট:</strong> NAND, NOR, X-OR, X-NOR
+  </div>
+
+  <div class="gate-grid">
+    <div class="gate-card">
+      <div class="gate-header">
+        <span class="gate-name-badge">OR</span>
+        <span class="gate-full-name">Logical OR Gate</span>
+      </div>
+      <div class="gate-formula">F = A + B</div>
+      <div class="gate-rule"><strong>নিয়ম:</strong> যে কোনো একটি ইনপুট 1 হলেই আউটপুট 1 হবে।</div>
+      <div class="gate-mini-table">
+        <table><tr><th>A</th><th>B</th><th>A+B</th></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr></table>
+      </div>
+    </div>
+    <div class="gate-card">
+      <div class="gate-header">
+        <span class="gate-name-badge">AND</span>
+        <span class="gate-full-name">Logical AND Gate</span>
+      </div>
+      <div class="gate-formula">F = A · B = AB</div>
+      <div class="gate-rule"><strong>নিয়ম:</strong> যে কোনো একটি ইনপুট 0 হলেই আউটপুট 0 হবে।</div>
+      <div class="gate-mini-table">
+        <table><tr><th>A</th><th>B</th><th>AB</th></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr></table>
+      </div>
+    </div>
+    <div class="gate-card">
+      <div class="gate-header">
+        <span class="gate-name-badge">NOT</span>
+        <span class="gate-full-name">Logical NOT Gate</span>
+      </div>
+      <div class="gate-formula">F = Ā</div>
+      <div class="gate-rule"><strong>নিয়ম:</strong> ইনপুট 0 হলে আউটপুট 1, ইনপুট 1 হলে আউটপুট 0।</div>
+      <div class="gate-mini-table">
+        <table><tr><th>A</th><th>Ā</th></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td></tr></table>
+      </div>
+    </div>
+    <div class="gate-card">
+      <div class="gate-header">
+        <span class="gate-name-badge" style="background:rgba(239,68,68,0.15);color:#f87171">NOR</span>
+        <span class="gate-full-name">OR + NOT</span>
+      </div>
+      <div class="gate-formula" style="border-left-color:#f87171;color:#f87171">F = (A+B)̄</div>
+      <div class="gate-rule"><strong>নিয়ম:</strong> যে কোনো একটি ইনপুট 1 হলেই আউটপুট 0। সকল ইনপুট 0 হলে আউটপুট 1।</div>
+      <div class="gate-mini-table">
+        <table><tr><th>A</th><th>B</th><th>A+B̄</th></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td></tr></table>
+      </div>
+    </div>
+    <div class="gate-card">
+      <div class="gate-header">
+        <span class="gate-name-badge" style="background:rgba(245,158,11,0.15);color:#fbbf24">NAND</span>
+        <span class="gate-full-name">AND + NOT</span>
+      </div>
+      <div class="gate-formula" style="border-left-color:#fbbf24;color:#fbbf24">F = AB̄</div>
+      <div class="gate-rule"><strong>নিয়ম:</strong> যে কোনো একটি ইনপুট 0 হলেই আউটপুট 1। সকল ইনপুট 1 হলে আউটপুট 0।</div>
+      <div class="gate-mini-table">
+        <table><tr><th>A</th><th>B</th><th>AB̄</th></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td></tr></table>
+      </div>
+    </div>
+    <div class="gate-card">
+      <div class="gate-header">
+        <span class="gate-name-badge" style="background:rgba(124,58,237,0.15);color:#a78bfa">X-OR</span>
+        <span class="gate-full-name">Exclusive OR ⭐</span>
+      </div>
+      <div class="gate-formula" style="border-left-color:#a78bfa;color:#a78bfa">F = A ⊕ B</div>
+      <div class="gate-rule"><strong>নিয়ম:</strong> ইনপুটের 1-এর সংখ্যা <strong>বিজোড়</strong> হলে আউটপুট 1, অন্যথায় 0।</div>
+      <div class="gate-mini-table">
+        <table><tr><th>A</th><th>B</th><th>A⊕B</th></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td></tr></table>
+      </div>
+    </div>
+    <div class="gate-card">
+      <div class="gate-header">
+        <span class="gate-name-badge" style="background:rgba(16,185,129,0.15);color:#34d399">X-NOR</span>
+        <span class="gate-full-name">Exclusive NOR ⭐</span>
+      </div>
+      <div class="gate-formula" style="border-left-color:#34d399;color:#34d399">F = A ⊕ B̄</div>
+      <div class="gate-rule"><strong>নিয়ম:</strong> ইনপুটের 1-এর সংখ্যা বিজোড় হলে আউটপুট 0, অন্যথায় 1।</div>
+      <div class="gate-mini-table">
+        <table><tr><th>A</th><th>B</th><th>A⊕B̄</th></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUTH TABLES -->
+<section id="truth" class="section">
+  <div class="section-header">
+    <span class="section-num">LECTURE 03</span>
+    <h2 class="section-title">সত্যক সারণি</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-title">সত্যক সারণি কী?</div>
+    যে সারণির মাধ্যমে বুলিয়ান বীজগণিতের বিভিন্ন ইনপুটের মানগুলোর সম্ভাব্য আউটপুট মান দেখানো যায় তাকে সত্যক সারণি বলে।
+    <br><strong>ইনপুট n হলে সারির সংখ্যা = 2ⁿ</strong>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'tt1')">A+B̄</div>
+    <div class="tab" onclick="switchTab(this,'tt2')">(A+B)(A+C)</div>
+    <div class="tab" onclick="switchTab(this,'tt3')">3 ইনপুট X-OR</div>
+  </div>
+
+  <div id="tt1" class="content-panel active">
+    <div class="truth-table-wrap">
+      <table>
+        <tr><th>A</th><th>B</th><th>B̄</th><th>A+B̄</th></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+      </table>
+    </div>
+  </div>
+  <div id="tt2" class="content-panel">
+    <div class="truth-table-wrap">
+      <table>
+        <tr><th>A</th><th>B</th><th>C</th><th>A+B</th><th>A+C</th><th>(A+B)(A+C)</th></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+      </table>
+    </div>
+  </div>
+  <div id="tt3" class="content-panel">
+    <div class="info-box warn">তিন ইনপুট XOR = A ⊕ B ⊕ C</div>
+    <div class="truth-table-wrap">
+      <table>
+        <tr><th>A</th><th>B</th><th>C</th><th>A⊕B⊕C</th></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- DE MORGAN -->
+<section id="demorgan" class="section">
+  <div class="section-header">
+    <span class="section-num">LECTURE 04</span>
+    <h2 class="section-title">ডি-মরগ্যানের সূত্র ও প্রমাণ</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="theorem-grid">
+    <div class="theorem-box">
+      <div class="theorem-label">দুই চলকের জন্য</div>
+      <div class="formula-row"><span class="formula">প্রথম: A̅+̅B̅ = Ā · B̄</span></div>
+      <div class="formula-row"><span class="formula">দ্বিতীয়: AB̄ = Ā + B̄</span></div>
+      <div style="font-size:0.75rem;color:var(--text3);margin-top:10px">কলাম ১০ টি | সারি ৪ টি | হেডিং সহ ৫ টি</div>
+    </div>
+    <div class="theorem-box">
+      <div class="theorem-label">তিন চলকের জন্য</div>
+      <div class="formula-row"><span class="formula">প্রথম: A̅+̅B̅+̅C̅ = Ā·B̄·C̄</span></div>
+      <div class="formula-row"><span class="formula">দ্বিতীয়: ABC̄ = Ā+B̄+C̄</span></div>
+      <div style="font-size:0.75rem;color:var(--text3);margin-top:10px">কলাম ১২ টি | সারি ৮ টি | হেডিং সহ ৯ টি</div>
+    </div>
+  </div>
+
+  <div class="info-box green">
+    <strong>💡 মনে রাখার নিয়ম:</strong> বার/লাইন ভাঙলে — OR ↔ AND বদলায়, প্রতিটি ভেরিয়েবলে কমপ্লিমেন্ট যোগ হয়।
+  </div>
+</section>
+
+<!-- ADDER -->
+<section id="adder" class="section">
+  <div class="section-header">
+    <span class="section-num">LECTURE 05</span>
+    <h2 class="section-title">অ্যাডার (যোগের বর্তনী)</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="adder-block">
+    <div class="adder-title">হাফ অ্যাডার (Half Adder)</div>
+    <div class="adder-def">যে অ্যাডার দুটো বিট যোগ করে যোগফল (Sum) ও হাতে থাকা সংখ্যা (Carry) বের করতে পারে।</div>
+    <div class="formula-group">
+      <div class="formula-chip">S = <span>X̄Y + XȲ = X ⊕ Y</span></div>
+      <div class="formula-chip">C = <span>XY</span></div>
+    </div>
+    <div class="truth-table-wrap">
+      <table>
+        <tr><th>X</th><th>Y</th><th>S (Sum)</th><th>C (Carry)</th></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="adder-block">
+    <div class="adder-title">ফুল অ্যাডার (Full Adder)</div>
+    <div class="adder-def">যে অ্যাডার ক্যারিসহ তিনটি বিট (A, B, Cᵢ) যোগ করতে পারে। দুটো হাফ অ্যাডার + একটি OR গেইট দিয়ে বাস্তবায়ন করা যায়।</div>
+    <div class="formula-group">
+      <div class="formula-chip">S = <span>ĀB̄Cᵢ + ĀBC̄ᵢ + AB̄C̄ᵢ + ABCᵢ</span></div>
+      <div class="formula-chip">Cₒ = <span>ĀBCᵢ + AB̄Cᵢ + ABC̄ᵢ + ABCᵢ</span></div>
+    </div>
+    <div class="truth-table-wrap">
+      <table>
+        <tr><th>A</th><th>B</th><th>Cᵢ</th><th>S</th><th>Cₒ</th></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+        <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+        <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+        <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+        <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+      </table>
+    </div>
+    <div class="info-box green" style="margin-top:16px">
+      <strong>হাফ অ্যাডার দিয়ে ফুল অ্যাডার:</strong><br>
+      S₁ = A ⊕ B, C₁ = AB | S₂ = A ⊕ B ⊕ Cᵢ, C₂ = Cᵢ(A⊕B) + AB
+    </div>
+  </div>
+</section>
+
+<!-- ENCODER / DECODER -->
+<section id="encdec" class="section">
+  <div class="section-header">
+    <span class="section-num">LECTURE 06-07</span>
+    <h2 class="section-title">এনকোডার ও ডিকোডার</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="enc-dec-grid">
+    <div class="enc-box">
+      <div class="enc-title enc">🔒 এনকোডার (Encoder)</div>
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:12px">মানুষের বোধগম্য ভাষা → কম্পিউটারের বোধগম্য ভাষা। ইনপুট 2ⁿ হলে আউটপুট n।</p>
+      <div class="flow-arrow">
+        <div class="flow-box">মানুষের ভাষা</div>
+        <span class="flow-arrow-sym">→</span>
+        <div class="flow-box" style="border-color:var(--accent);color:var(--accent)">Encoder</div>
+        <span class="flow-arrow-sym">→</span>
+        <div class="flow-box">কম্পিউটার ভাষা</div>
+      </div>
+      <div class="info-box" style="margin-top:12px">
+        <strong>4 to 2 লাইন:</strong><br>
+        A = D₂ + D₃ &nbsp;|&nbsp; B = D₁ + D₃
+      </div>
+      <div class="info-box">
+        <strong>8 to 3 লাইন (Binary Encoder):</strong><br>
+        A = Q₄+Q₅+Q₆+Q₇<br>
+        B = Q₂+Q₃+Q₆+Q₇<br>
+        C = Q₁+Q₃+Q₅+Q₇
+      </div>
+    </div>
+    <div class="enc-box">
+      <div class="enc-title dec">🔓 ডিকোডার (Decoder)</div>
+      <p style="font-size:0.85rem;color:var(--text2);margin-bottom:12px">কম্পিউটারের বোধগম্য ভাষা → মানুষের বোধগম্য ভাষা। ইনপুট n হলে আউটপুট 2ⁿ।</p>
+      <div class="flow-arrow">
+        <div class="flow-box">কম্পিউটার ভাষা</div>
+        <span class="flow-arrow-sym" style="color:var(--accent4)">→</span>
+        <div class="flow-box" style="border-color:var(--accent4);color:var(--accent4)">Decoder</div>
+        <span class="flow-arrow-sym" style="color:var(--accent4)">→</span>
+        <div class="flow-box">মানুষের ভাষা</div>
+      </div>
+      <div class="info-box" style="margin-top:12px">
+        <strong>2 to 4 লাইন:</strong><br>
+        D₀=ĀB̄, D₁=ĀB, D₂=AB̄, D₃=AB
+      </div>
+      <div class="info-box">
+        <strong>3 to 8 লাইন:</strong><br>
+        D₀=ĀB̄C̄, D₁=ĀB̄C, D₂=ĀBC̄, D₃=ĀBC<br>
+        D₄=AB̄C̄, D₅=AB̄C, D₆=ABC̄, D₇=ABC
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIVERSAL GATE -->
+<section id="universal" class="section">
+  <div class="section-header">
+    <span class="section-num">LECTURE 08</span>
+    <h2 class="section-title">সর্বজনীন গেইট (NAND ও NOR)</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="info-box">
+    <div class="info-title">সর্বজনীন গেইট কী?</div>
+    যে সকল গেইট দ্বারা মৌলিক গেইটগুলো (OR, AND, NOT) বাস্তবায়ন করা যায় তাদের সর্বজনীন গেইট বলে। <strong>NAND ও NOR</strong> উভয়ই সর্বজনীন গেইট।
+  </div>
+
+  <div class="theorem-grid">
+    <div class="impl-block">
+      <div class="impl-title">NAND দিয়ে মৌলিক গেইট</div>
+      <div class="impl-steps">
+        NOT: <span class="eq">Ā = A̿·A̿</span><br>
+        AND: <span class="eq">AB = A̿B̿̿</span><br>
+        OR: <span class="eq">A+B = Ā̿·B̄̿ = Ā·B</span>
+      </div>
+    </div>
+    <div class="impl-block">
+      <div class="impl-title">NOR দিয়ে মৌলিক গেইট</div>
+      <div class="impl-steps">
+        NOT: <span class="eq">Ā = A+A̿</span><br>
+        OR: <span class="eq">A+B = A̿+B̿̿</span><br>
+        AND: <span class="eq">AB = Ā̿+B̄̿</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="impl-block">
+    <div class="impl-title">NOR দিয়ে X-OR বাস্তবায়ন (F = ĀB + AB̄)</div>
+    <div class="impl-steps">
+      F = ĀB + AB̄<br>
+      = <span class="eq">ĀB + AB̄</span> [ডাবল কমপ্লিমেন্ট]<br>
+      = <span class="eq">(A+B̄) + (Ā+B)</span> [DM]<br>
+      = <span class="eq">A+B̄+Ā+B</span>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER & COUNTER -->
+<section id="regcnt" class="section">
+  <div class="section-header">
+    <span class="section-num">LECTURE 09</span>
+    <h2 class="section-title">রেজিস্টার ও কাউন্টার</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="rc-grid">
+    <div class="rc-box">
+      <div class="rc-title">💾 রেজিস্টার (Register)</div>
+      <div class="rc-def">এক গুচ্ছ ফ্লিপ-ফ্লপ ও গেইটের সমন্বয়ে গঠিত সার্কিট যা <strong>অস্থায়ী মেমরি</strong> হিসেবে কাজ করে। প্রতিটি ফ্লিপ-ফ্লপ একটি করে বাইনারি বিট সংরক্ষণ করতে পারে।</div>
+      <ul class="rc-list">
+        <li>n বিটের তথ্য ধারণে n সংখ্যক ফ্লিপ-ফ্লপ প্রয়োজন</li>
+        <li>8-bit, 16-bit, 32-bit রেজিস্টার</li>
+        <li>CPU-র অভ্যন্তরীণ সঞ্চয় ব্যবস্থা</li>
+        <li>গঠন অনুযায়ী: প্যারালাল লোড ও শিফট রেজিস্টার</li>
+        <li>কাজ অনুযায়ী: অ্যাকিউমুলেটর, সাধারণ, বিশেষ রেজিস্টার</li>
+      </ul>
+    </div>
+    <div class="rc-box">
+      <div class="rc-title" style="color:var(--accent4)">🔢 কাউন্টার (Counter)</div>
+      <div class="rc-def">ফ্লিপ-ফ্লপ ও লজিক গেইট দিয়ে গঠিত সিকুয়েন্সিয়াল সার্কিট যা ইনপুট পালসের সংখ্যা গণনা করতে পারে। n-বিট কাউন্টার <strong>0 থেকে 2ⁿ-1</strong> পর্যন্ত গণনা করতে পারে।</div>
+      <ul class="rc-list" style="--list-color:var(--accent4)">
+        <li>মডুলাস = সর্বোচ্চ গণনার সংখ্যা = <strong>2ⁿ</strong></li>
+        <li>ক্লক পালসের সংখ্যা গণনা</li>
+        <li>টাইমিং সিগন্যাল প্রদান</li>
+        <li>ডিজিটাল কম্পিউটার ও ঘড়িতে ব্যবহার</li>
+        <li>বৈদ্যুতিক স্পন্দন গণনা</li>
+        <li>প্যারালাল → সিরিয়াল ডেটা রূপান্তর</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section id="questions" class="section">
+  <div class="section-header">
+    <span class="section-num">LECTURE 10</span>
+    <h2 class="section-title">জ্ঞানমূলক প্রশ্ন ও উত্তর</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="q-grid">
+    <div class="q-item" onclick="toggleQ(this)">
+      <div class="q-num">Q-01 <span class="q-toggle">▼</span></div>
+      <div class="q-text">বুলিয়ান অ্যালজেব্রা কাকে বলে?</div>
+      <div class="q-answer">জর্জ বুল প্রদত্ত যুক্তির উপর ভিত্তি করে গণিতের যে শাখা উন্মোচিত হয়েছে তাকে বুলিয়ান অ্যালজেব্রা বলে।</div>
+    </div>
+    <div class="q-item" onclick="toggleQ(this)">
+      <div class="q-num">Q-02 <span class="q-toggle">▼</span></div>
+      <div class="q-text">লজিক গেইট কাকে বলে?</div>
+      <div class="q-answer">বুলিয়ান অ্যালজেব্রার ব্যবহারিক প্রয়োগের জন্য যে ইলেকট্রিক সার্কিট ব্যবহার করা হয় তাকে লজিক গেইট বলে। যে সকল ইলেকট্রনিক্স সার্কিট যুক্তিভিত্তিক সংকেত প্রবাহ নিয়ন্ত্রণ করে সে সকল সার্কিটকে লজিক গেইট বলা হয়।</div>
+    </div>
+    <div class="q-item" onclick="toggleQ(this)">
+      <div class="q-num">Q-03 <span class="q-toggle">▼</span></div>
+      <div class="q-text">মৌলিক গেইট ও যৌগিক গেইট কাকে বলে?</div>
+      <div class="q-answer"><strong>মৌলিক গেইট:</strong> যে সকল গেইট অন্য কোনো গেইটের সাহায্য ছাড়া তৈরি করা যায় তাদেরকে মৌলিক গেইট বলে।<br><br><strong>যৌগিক গেইট:</strong> দুই বা ততোধিক মৌলিক গেইটের সমন্বয়ে যে গেইট তৈরি হয়, তাকে যৌগিক গেইট বলে।</div>
+    </div>
+    <div class="q-item" onclick="toggleQ(this)">
+      <div class="q-num">Q-04 <span class="q-toggle">▼</span></div>
+      <div class="q-text">সর্বজনীন গেইট কী?</div>
+      <div class="q-answer">যে সকল গেইট দ্বারা মৌলিক গেইটসহ অন্যান্য সকল প্রকার গেইট তৈরি বা বাস্তবায়ন করা যায় তাদের সর্বজনীন গেইট বলে। <strong>NAND ও NOR</strong> গেইট সর্বজনীন গেইট।</div>
+    </div>
+    <div class="q-item" onclick="toggleQ(this)">
+      <div class="q-num">Q-05 <span class="q-toggle">▼</span></div>
+      <div class="q-text">সত্যক সারণি কী?</div>
+      <div class="q-answer">যে সারণির মাধ্যমে বুলিয়ান বীজগণিতের বিভিন্ন ইনপুটের মানগুলোর সম্ভাব্য আউটপুট মান দেখানো যায় তাকে সত্যক সারণি বলে। Truth Table বা সত্যক সারণির সাহায্যে বুলিয়ান সব সূত্র প্রমাণ করা যায়।</div>
+    </div>
+    <div class="q-item" onclick="toggleQ(this)">
+      <div class="q-num">Q-06 <span class="q-toggle">▼</span></div>
+      <div class="q-text">হাফ অ্যাডার ও ফুল অ্যাডার কী?</div>
+      <div class="q-answer"><strong>হাফ অ্যাডার:</strong> যে অ্যাডার দুটো বিট যোগ করে যোগফল (Sum) ও হাতে থাকা সংখ্যা (Carry) বের করতে পারে।<br><br><strong>ফুল অ্যাডার:</strong> যে অ্যাডার ক্যারিসহ তিনটি বাইনারি বিট যোগ করে যোগফল ও হাতে থাকা ক্যারি বের করতে পারে।</div>
+    </div>
+    <div class="q-item" onclick="toggleQ(this)">
+      <div class="q-num">Q-07 <span class="q-toggle">▼</span></div>
+      <div class="q-text">এনকোডার ও ডিকোডার কাকে বলে?</div>
+      <div class="q-answer"><strong>এনকোডার:</strong> যে ডিজিটাল বর্তনীর মাধ্যমে মানুষের বোধগম্য ভাষাকে কম্পিউটারের বোধগম্য ভাষায় রূপান্তর করা হয় তাকে এনকোডার বলে।<br><br><strong>ডিকোডার:</strong> যে ডিজিটাল বর্তনীর সাহায্যে কম্পিউটারের বোধগম্য ভাষাকে মানুষের বোধগম্য ভাষায় রূপান্তর করা হয় তাকে ডিকোডার বলে।</div>
+    </div>
+    <div class="q-item" onclick="toggleQ(this)">
+      <div class="q-num">Q-08 <span class="q-toggle">▼</span></div>
+      <div class="q-text">রেজিস্টার ও কাউন্টার কী?</div>
+      <div class="q-answer"><strong>রেজিস্টার:</strong> এক গুচ্ছ ফ্লিপ-ফ্লপ ও গেইটের সমন্বয়ে গঠিত সার্কিট যা অস্থায়ী মেমরি হিসেবে কাজ করে।<br><br><strong>কাউন্টার:</strong> ফ্লিপ-ফ্লপ ও লজিক গেইট দিয়ে গঠিত সিকুয়েন্সিয়াল সার্কিট যাতে দেওয়া ইনপুট পালসের সংখ্যা গুনতে পারে।</div>
+    </div>
+    <div class="q-item" onclick="toggleQ(this)">
+      <div class="q-num">Q-09 <span class="q-toggle">▼</span></div>
+      <div class="q-text">ডুয়েল নীতি / দ্বৈত নীতি কাকে বলে?</div>
+      <div class="q-answer">OR এবং AND অপারেশনের সাথে সম্পর্কযুক্ত সূত্রকে দ্বৈত নীতি বলা হয়। OR এবং AND অপারেশনের সাথে সম্পর্কযুক্ত সকল উপপাদ্য বা সমীকরণ দ্বৈত নীতি মেনে চলে।</div>
+    </div>
+    <div class="q-item" onclick="toggleQ(this)">
+      <div class="q-num">Q-10 <span class="q-toggle">▼</span></div>
+      <div class="q-text">কাউন্টারের মোড নম্বর কী?</div>
+      <div class="q-answer">কাউন্টারের মোড নম্বর বা মডুলাস হলো কাউন্টারটি সর্বোচ্চ কত সংখ্যা গণনা করতে পারে। n বিট কাউন্টারের মডুলাস সংখ্যা <strong>2ⁿ</strong>।</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>তথ্য ও যোগাযোগ প্রযুক্তি | অধ্যায়: তৃতীয় | ২য় পার্ট: ডিজিটাল ডিভাইস</p>
+  <p style="margin-top:8px">তৈরি করা হয়েছে <span>Pavel Ibrahim</span>-এর লেকচার শিট অবলম্বনে</p>
+</footer>
+
+<script>
+function switchTab(el, targetId) {
+  const section = el.closest('.section') || el.closest('section') || document.body;
+  const parent = el.parentElement;
+  parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  // find sibling panels
+  const panels = parent.parentElement.querySelectorAll('.content-panel');
+  panels.forEach(p => p.classList.remove('active'));
+  const target = document.getElementById(targetId);
+  if(target) target.classList.add('active');
+}
+
+function toggleQ(el) {
+  el.classList.toggle('open');
+}
+
+function goTo(id) {
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Add smooth fade on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.style.opacity = '1';
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.gate-card, .topic-card, .simp-card, .adder-block').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transition = 'opacity 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>

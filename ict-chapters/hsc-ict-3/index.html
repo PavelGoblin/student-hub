@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSC ICT Chapter 3 — সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#06060f;--bg2:#0c0c1e;--bg3:#10102a;
+  --card:#13132e;--card2:#1a1a3a;
+  --border:#252550;--border2:#353575;
+  --text:#eeeeff;--text2:#aaaadd;--text3:#666699;
+  --cyan:#00f0ff;--blue:#4488ff;--purple:#cc55ff;
+  --green:#00ff99;--orange:#ffaa33;--pink:#ff55cc;
+  --red:#ff5555;--yellow:#ffee44;--teal:#33ffee;--gold:#ffd700;
+}
+body{background:var(--bg);color:var(--text);font-family:'Hind Siliguri',sans-serif;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse at 10% 30%,rgba(0,240,255,0.05),transparent 50%),
+  radial-gradient(ellipse at 90% 20%,rgba(204,85,255,0.05),transparent 50%),
+  radial-gradient(ellipse at 50% 80%,rgba(0,255,153,0.03),transparent 50%);
+  pointer-events:none;z-index:0}
+.hdr{text-align:center;padding:60px 20px 40px;position:relative;z-index:1}
+.hdr-badge{display:inline-block;background:linear-gradient(135deg,rgba(0,240,255,0.1),rgba(204,85,255,0.1));border:1px solid rgba(0,240,255,0.3);border-radius:40px;padding:6px 22px;font-size:12px;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:20px}
+.hdr h1{font-family:'Orbitron',monospace;font-size:clamp(1.8rem,5vw,3.5rem);font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin-bottom:10px}
+.hdr-sub{font-size:clamp(1rem,2.5vw,1.4rem);color:var(--text2);margin-bottom:16px}
+.hdr p{color:var(--text2);font-size:1rem;max-width:700px;margin:0 auto 20px;line-height:1.8}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:30px;padding:6px 16px;font-size:13px;color:var(--text2)}
+.stat strong{color:var(--cyan)}
+.topnav{position:sticky;top:0;z-index:100;background:rgba(6,6,15,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 16px}
+.topnav-inner{display:flex;gap:3px;overflow-x:auto;padding:10px 0;scrollbar-width:none;max-width:1300px;margin:0 auto}
+.topnav-inner::-webkit-scrollbar{display:none}
+.tnbtn{background:none;border:1px solid transparent;border-radius:8px;padding:7px 12px;color:var(--text3);font-family:'Hind Siliguri',sans-serif;font-size:12px;cursor:pointer;white-space:nowrap;transition:all 0.15s}
+.tnbtn:hover{color:var(--text);border-color:var(--border2);background:rgba(255,255,255,0.04)}
+.tnbtn.active{color:var(--cyan);border-color:rgba(0,240,255,0.35);background:rgba(0,240,255,0.08)}
+.layout{display:flex;max-width:1300px;margin:0 auto;padding:20px;gap:20px;position:relative;z-index:1}
+.sidebar{width:220px;flex-shrink:0;position:sticky;top:70px;height:calc(100vh - 90px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border2) transparent}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.content{flex:1;min-width:0}
+.sbnav{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 10px}
+.sbnav-title{font-size:11px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;padding:0 6px 10px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.sbtn{display:flex;align-items:center;gap:8px;width:100%;background:none;border:1px solid transparent;border-radius:7px;padding:7px 9px;color:var(--text2);font-family:'Hind Siliguri',sans-serif;font-size:12px;cursor:pointer;text-align:left;transition:all 0.15s}
+.sbtn:hover{color:var(--text);background:rgba(255,255,255,0.04);border-color:var(--border)}
+.sbtn.active{color:var(--cyan);background:rgba(0,240,255,0.07);border-color:rgba(0,240,255,0.28)}
+.sec{display:none;animation:fi 0.3s ease}
+.sec.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.stitle{font-family:'Orbitron',monospace;font-size:1.8rem;font-weight:900;margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid var(--border2)}
+.stitle.c1{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stitle.c2{background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stitle.c3{background:linear-gradient(90deg,var(--green),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stitle.c4{background:linear-gradient(90deg,var(--orange),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stitle.c5{background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sdesc{color:var(--text2);font-size:1rem;margin:10px 0 24px;line-height:1.9}
+.ch{font-size:1.05rem;font-weight:600;color:var(--text);margin:26px 0 12px;padding:9px 14px;border-left:3px solid var(--cyan);background:rgba(0,240,255,0.03);border-radius:0 8px 8px 0;display:flex;align-items:center;gap:8px}
+.ch.p{border-left-color:var(--purple);background:rgba(204,85,255,0.03)}
+.ch.g{border-left-color:var(--green);background:rgba(0,255,153,0.03)}
+.ch.o{border-left-color:var(--orange);background:rgba(255,170,51,0.03)}
+.ch.pk{border-left-color:var(--pink);background:rgba(255,85,204,0.03)}
+.ch.gl{border-left-color:var(--gold);background:rgba(255,215,0,0.03)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden;transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.05),transparent);pointer-events:none}
+.card:hover{transform:translateY(-2px)}
+.card.gc:hover{border-color:rgba(0,240,255,0.25);box-shadow:0 6px 30px rgba(0,240,255,0.1)}
+.card.gp:hover{border-color:rgba(204,85,255,0.25);box-shadow:0 6px 30px rgba(204,85,255,0.1)}
+.card.gg:hover{border-color:rgba(0,255,153,0.25);box-shadow:0 6px 30px rgba(0,255,153,0.1)}
+.card.go:hover{border-color:rgba(255,170,51,0.25);box-shadow:0 6px 30px rgba(255,170,51,0.1)}
+.card.gpk:hover{border-color:rgba(255,85,204,0.25);box-shadow:0 6px 30px rgba(255,85,204,0.1)}
+.card.gy:hover{border-color:rgba(255,215,0,0.25);box-shadow:0 6px 30px rgba(255,215,0,0.1)}
+.ctitle{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.card p{color:var(--text2);font-size:14px;line-height:1.9;margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.card ul,.card ol{color:var(--text2);font-size:14px;line-height:2.1;padding-left:22px;margin-bottom:10px}
+.formula{background:rgba(0,0,0,0.5);border:1px solid var(--border2);border-radius:10px;padding:16px 20px;margin:12px 0;font-family:'JetBrains Mono',monospace;font-size:13.5px;color:var(--cyan);text-align:center;line-height:2}
+.formula span{color:var(--green)}
+.formula .num{color:var(--orange)}
+.formula .eq{color:var(--yellow)}
+.step-box{background:rgba(0,0,0,0.4);border:1px solid var(--border);border-radius:10px;padding:16px;margin:10px 0;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text2);line-height:2}
+.step-box .hl{color:var(--cyan)}
+.step-box .ans{color:var(--green);font-weight:700}
+.step-box .cm{color:var(--text3);font-style:italic}
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead{background:rgba(0,240,255,0.06)}
+th{padding:10px 14px;text-align:center;color:var(--cyan);font-weight:600;font-size:12.5px;letter-spacing:0.5px;border-bottom:1px solid var(--border)}
+td{padding:9px 14px;color:var(--text2);border-bottom:1px solid rgba(255,255,255,0.03);text-align:center}
+td.hi{color:var(--green);font-weight:700;font-family:'JetBrains Mono',monospace}
+td.lo{color:var(--red);font-family:'JetBrains Mono',monospace}
+td.label{color:var(--text);text-align:left;font-weight:500}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,0.02)}
+td:first-child,th:first-child{text-align:left}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.ibox{border-radius:10px;padding:13px 16px;margin:12px 0;font-size:13.5px;line-height:1.8}
+.itip{background:rgba(0,255,153,0.05);border-left:3px solid var(--green);border:1px solid rgba(0,255,153,0.18);color:#77ddaa}
+.iwarn{background:rgba(255,170,51,0.05);border-left:3px solid var(--orange);border:1px solid rgba(255,170,51,0.18);color:#ddaa66}
+.inote{background:rgba(68,136,255,0.05);border-left:3px solid var(--blue);border:1px solid rgba(68,136,255,0.18);color:#88aaff}
+.ierr{background:rgba(255,85,85,0.05);border-left:3px solid var(--red);border:1px solid rgba(255,85,85,0.18);color:#ff9999}
+.ibox strong{color:inherit;font-weight:700}
+.b{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;margin:2px}
+.bc{background:rgba(0,240,255,0.1);color:var(--cyan);border:1px solid rgba(0,240,255,0.25)}
+.bp{background:rgba(204,85,255,0.1);color:var(--purple);border:1px solid rgba(204,85,255,0.25)}
+.bg{background:rgba(0,255,153,0.1);color:var(--green);border:1px solid rgba(0,255,153,0.25)}
+.bo{background:rgba(255,170,51,0.1);color:var(--orange);border:1px solid rgba(255,170,51,0.25)}
+.br{background:rgba(255,85,85,0.1);color:var(--red);border:1px solid rgba(255,85,85,0.25)}
+.by{background:rgba(255,215,0,0.1);color:var(--gold);border:1px solid rgba(255,215,0,0.25)}
+.conv-box{background:rgba(0,0,0,0.5);border:1px solid var(--border2);border-radius:12px;padding:20px;margin:14px 0;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:2.2}
+.conv-box .q{color:var(--text);font-weight:700;margin-bottom:8px;font-family:'Hind Siliguri',sans-serif;font-size:14px}
+.conv-box .step{color:var(--text2);padding:2px 0}
+.conv-box .step .op{color:var(--orange)}
+.conv-box .step .val{color:var(--cyan)}
+.conv-box .step .res{color:var(--green)}
+.conv-box .step .cm{color:var(--text3);font-style:italic}
+.conv-box .final{color:var(--green);font-weight:700;font-size:14.5px;border-top:1px solid var(--border2);padding-top:10px;margin-top:8px}
+/* Gate cards */
+.gate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:14px 0}
+.gate-card{background:var(--card2);border:1px solid var(--border2);border-radius:14px;padding:20px;transition:border-color 0.2s,box-shadow 0.2s}
+.gate-card:hover{border-color:rgba(0,240,255,0.3);box-shadow:0 4px 20px rgba(0,240,255,0.1)}
+.gate-name{font-size:1rem;font-weight:700;color:var(--cyan);margin-bottom:4px}
+.gate-expr{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--orange);margin-bottom:12px}
+.gate-desc{color:var(--text2);font-size:13.5px;line-height:1.7;margin-bottom:12px}
+.gate-symbol{text-align:center;margin:12px 0;background:rgba(0,0,0,0.3);border-radius:10px;padding:14px}
+.gate-symbol svg{max-width:200px;height:auto}
+/* MCQ */
+.mcq-box{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+.mcq-q{color:var(--text);font-weight:600;font-size:14px;margin-bottom:12px;line-height:1.8}
+.mcq-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcq-opt{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--text2);cursor:pointer;transition:all 0.15s;text-align:left;font-family:'Hind Siliguri',sans-serif}
+.mcq-opt:hover{background:rgba(0,240,255,0.07);border-color:rgba(0,240,255,0.3);color:var(--text)}
+.mcq-opt.correct{background:rgba(0,255,153,0.1);border-color:rgba(0,255,153,0.4);color:var(--green)}
+.mcq-opt.wrong{background:rgba(255,85,85,0.1);border-color:rgba(255,85,85,0.3);color:var(--red)}
+.mcq-feedback{margin-top:10px;padding:10px 14px;border-radius:8px;font-size:13px;display:none;line-height:1.7}
+/* Calculator */
+.calc-box{background:rgba(0,0,0,0.45);border:1px solid var(--border2);border-radius:14px;padding:20px;margin:16px 0}
+.calc-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.calc-input{background:rgba(0,0,0,0.4);border:1px solid var(--border2);border-radius:8px;padding:9px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--cyan);width:180px;outline:none;transition:border-color 0.2s}
+.calc-input:focus{border-color:rgba(0,240,255,0.5)}
+.calc-select{background:rgba(0,0,0,0.4);border:1px solid var(--border2);border-radius:8px;padding:9px 14px;color:var(--text2);font-size:13px;outline:none;cursor:pointer}
+.calc-btn{background:linear-gradient(135deg,rgba(0,240,255,0.15),rgba(68,136,255,0.15));border:1px solid rgba(0,240,255,0.35);border-radius:8px;padding:9px 20px;color:var(--cyan);font-size:13px;cursor:pointer;transition:all 0.2s;font-family:'Hind Siliguri',sans-serif;font-weight:600}
+.calc-btn:hover{background:linear-gradient(135deg,rgba(0,240,255,0.25),rgba(68,136,255,0.25))}
+.calc-result{background:rgba(0,0,0,0.4);border:1px solid rgba(0,255,153,0.2);border-radius:10px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:13.5px;color:var(--green);line-height:2;min-height:60px;white-space:pre-wrap}
+code{font-family:'JetBrains Mono',monospace;background:rgba(0,240,255,0.09);color:var(--cyan);padding:2px 7px;border-radius:5px;font-size:12.5px}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:22px 0}
+.particle{position:fixed;width:2px;height:2px;border-radius:50%;pointer-events:none;z-index:0;animation:pf linear infinite}
+@keyframes pf{0%{transform:translateY(100vh);opacity:0}10%{opacity:.7}90%{opacity:.2}100%{transform:translateY(-50px);opacity:0}}
+@media(max-width:800px){.sidebar{display:none}.layout{padding:12px}.stitle{font-size:1.3rem}.mcq-opts{grid-template-columns:1fr}.gate-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="pts"></div>
+<div class="hdr">
+  <div class="hdr-badge">📚 HSC ICT · তৃতীয় অধ্যায়</div>
+  <h1>সংখ্যা পদ্ধতি ও<br>ডিজিটাল ডিভাইস</h1>
+  <div class="hdr-sub">Number System &amp; Digital Device — সম্পূর্ণ গাইড</div>
+  <p>NCTB পাঠ্যক্রম অনুযায়ী সম্পূর্ণ গাইড। Analog/Digital থেকে Logic Gate, সব টপিক বিস্তারিত উদাহরণ সহ।</p>
+  <div class="stats">
+    <div class="stat"><strong>১৭+</strong> টপিক</div>
+    <div class="stat"><strong>১০০+</strong> উদাহরণ</div>
+    <div class="stat"><strong>২৫+</strong> MCQ</div>
+    <div class="stat"><strong>ইন্টারেক্টিভ</strong> ক্যালকুলেটর</div>
+    <div class="stat"><strong>সব গেইটের</strong> সত্যক সারণি ও চিহ্ন</div>
+  </div>
+</div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <button class="tnbtn active" onclick="go('intro',this)">🏠 ভূমিকা</button>
+    <button class="tnbtn" onclick="go('analog',this)">📡 Analog/Digital</button>
+    <button class="tnbtn" onclick="go('decimal',this)">🔟 দশমিক</button>
+    <button class="tnbtn" onclick="go('binary',this)">💻 বাইনারি</button>
+    <button class="tnbtn" onclick="go('octal',this)">8️⃣ অক্টাল</button>
+    <button class="tnbtn" onclick="go('hex',this)">🔡 হেক্সা</button>
+    <button class="tnbtn" onclick="go('convert',this)">🔄 রূপান্তর</button>
+    <button class="tnbtn" onclick="go('arithmetic',this)">➕ গাণিতিক</button>
+    <button class="tnbtn" onclick="go('complement',this)">🔃 পরিপূরক</button>
+    <button class="tnbtn" onclick="go('codes',this)">🔑 কোড</button>
+    <button class="tnbtn" onclick="go('boolean',this)">⚡ বুলিয়ান</button>
+    <button class="tnbtn" onclick="go('gates',this)">🔧 লজিক গেইট</button>
+    <button class="tnbtn" onclick="go('universal',this)">🌐 সার্বজনীন</button>
+    <button class="tnbtn" onclick="go('circuits',this)">🔌 সার্কিট</button>
+    <button class="tnbtn" onclick="go('mcq',this)">📝 MCQ</button>
+    <button class="tnbtn" onclick="go('cq',this)">✏️ সৃজনশীল</button>
+    <button class="tnbtn" onclick="go('calc',this)">🧮 ক্যালকুলেটর</button>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="sbnav">
+    <div class="sbnav-title">📋 বিষয়সূচি</div>
+    <div id="snav"></div>
+  </div>
+</aside>
+<main class="content">
+
+<!-- ========== INTRO ========== -->
+<div class="sec active" id="s-intro">
+<div class="stitle c1">তৃতীয় অধ্যায় পরিচিতি</div>
+<p class="sdesc">এই অধ্যায়ে কম্পিউটারে ব্যবহৃত সংখ্যা পদ্ধতি, কোড সিস্টেম, বুলিয়ান অ্যালজেব্রা এবং লজিক গেইট সম্পর্কে বিস্তারিত আলোচনা করা হয়েছে।</p>
+<div class="ch">📌 অধ্যায়ের সারসংক্ষেপ (৩.১ থেকে ৩.৮)</div>
+<div class="g3">
+  <div class="card gc"><div class="ctitle">📡 ৩.১ Analog ও Digital</div><p>এনালগ ও ডিজিটাল সংকেতের পার্থক্য, সুবিধা-অসুবিধা এবং বাস্তব উদাহরণ।</p></div>
+  <div class="card gp"><div class="ctitle">🔢 ৩.২ সংখ্যা পদ্ধতি</div><p>দশমিক, বাইনারি, অক্টাল ও হেক্সাডেসিমেল — চারটি সংখ্যা পদ্ধতি এবং রূপান্তর।</p></div>
+  <div class="card gg"><div class="ctitle">➕ ৩.৩ গাণিতিক ক্রিয়া</div><p>বাইনারি যোগ, বিয়োগ, গুণ এবং 1's ও 2's complement পদ্ধতি।</p></div>
+  <div class="card go"><div class="ctitle">🔑 ৩.৪ কোড সিস্টেম</div><p>BCD, ASCII, EBCDIC, Unicode — প্রতিটি কোডের বিস্তারিত আলোচনা।</p></div>
+  <div class="card gpk"><div class="ctitle">⚡ ৩.৫ বুলিয়ান অ্যালজেব্রা</div><p>Boolean সূত্র, De Morgan's theorem এবং expression সরলীকরণ।</p></div>
+  <div class="card gy"><div class="ctitle">🔧 ৩.৬-৩.৮ লজিক গেইট ও সার্কিট</div><p>AND, OR, NOT, NAND, NOR, XOR, XNOR গেইট এবং Half/Full Adder।</p></div>
+</div>
+<div class="ch p">📊 চারটি সংখ্যা পদ্ধতির তুলনা</div>
+<div class="card gp">
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>বৈশিষ্ট্য</th><th>Decimal</th><th>Binary</th><th>Octal</th><th>Hexadecimal</th></tr></thead>
+<tbody>
+<tr><td class="label">ভিত্তি (Base)</td><td>10</td><td>2</td><td>8</td><td>16</td></tr>
+<tr><td class="label">ব্যবহৃত অঙ্ক</td><td>0–9</td><td>0, 1</td><td>0–7</td><td>0–9, A–F</td></tr>
+<tr><td class="label">উদাহরণ</td><td>(255)₁₀</td><td>(11111111)₂</td><td>(377)₈</td><td>(FF)₁₆</td></tr>
+<tr><td class="label">প্রতি অঙ্কে বিট</td><td>—</td><td>1 bit</td><td>3 bits</td><td>4 bits</td></tr>
+<tr><td class="label">ব্যবহার</td><td>দৈনন্দিন জীবন</td><td>কম্পিউটার অভ্যন্তরীণ</td><td>Unix Permission</td><td>মেমোরি ঠিকানা, রং</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="ch g">🎯 পরীক্ষায় সবচেয়ে বেশি আসে</div>
+<div class="card gg">
+<div class="g2">
+<div>
+<p style="color:var(--yellow);font-weight:700;margin-bottom:8px">⭐ সৃজনশীলে বেশি আসে</p>
+<ul style="color:var(--text2);line-height:2.2;font-size:14px">
+  <li>Decimal ↔ Binary রূপান্তর</li>
+  <li>2's complement দিয়ে বিয়োগ</li>
+  <li>De Morgan's Theorem প্রমাণ</li>
+  <li>Boolean Expression সরলীকরণ</li>
+  <li>NAND/NOR দিয়ে গেইট বাস্তবায়ন</li>
+  <li>Half Adder ও Full Adder</li>
+</ul>
+</div>
+<div>
+<p style="color:var(--cyan);font-weight:700;margin-bottom:8px">📝 MCQ-তে বেশি আসে</p>
+<ul style="color:var(--text2);line-height:2.2;font-size:14px">
+  <li>ASCII = 7 bit, EBCDIC = 8 bit</li>
+  <li>Unicode = 16 bit</li>
+  <li>XOR ও XNOR গেইটের বৈশিষ্ট্য</li>
+  <li>BCD কোডের বৈধ মান (0–9)</li>
+  <li>1 nibble = 4 bit</li>
+  <li>Universal gate = NAND বা NOR</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ========== ANALOG / DIGITAL ========== -->
+<div class="sec" id="s-analog">
+<div class="stitle c2">৩.১ Analog ও Digital সংকেত</div>
+<p class="sdesc">কম্পিউটার বিজ্ঞানে দুটি ধরনের সংকেত ব্যবহৃত হয় — Analog (এনালগ) এবং Digital (ডিজিটাল)। এই দুটির মধ্যে পার্থক্য বোঝা খুবই গুরুত্বপূর্ণ।</p>
+<div class="ch p">📡 Analog Signal (এনালগ সংকেত)</div>
+<div class="card gp">
+<p><strong style="color:var(--cyan)">Analog Signal</strong> হলো সেই সংকেত যা ক্রমাগত পরিবর্তনশীল (Continuous) এবং যেকোনো মান ধারণ করতে পারে।</p>
+<div class="g2">
+<div>
+<p style="font-weight:600;color:var(--purple);margin-bottom:8px">বৈশিষ্ট্য:</p>
+<ul>
+  <li>Continuous (অবিচ্ছিন্ন) সংকেত</li>
+  <li>যেকোনো মান ধারণ করতে পারে</li>
+  <li>সাইন তরঙ্গের মতো</li>
+  <li>Noise-এ সহজে প্রভাবিত হয়</li>
+  <li>পুনরুৎপাদনে মান নষ্ট হয়</li>
+</ul>
+</div>
+<div>
+<p style="font-weight:600;color:var(--purple);margin-bottom:8px">বাস্তব উদাহরণ:</p>
+<ul>
+  <li>থার্মোমিটারের পারদ</li>
+  <li>মানুষের কণ্ঠস্বর</li>
+  <li>পুরনো রেডিও সংকেত</li>
+  <li>AM/FM রেডিও তরঙ্গ</li>
+  <li>বৈদ্যুতিক পাখার গতি পরিবর্তন</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="ch p">💻 Digital Signal (ডিজিটাল সংকেত)</div>
+<div class="card gp">
+<p><strong style="color:var(--cyan)">Digital Signal</strong> হলো সেই সংকেত যা শুধুমাত্র নির্দিষ্ট কিছু মান ধারণ করে (Discrete)। বাইনারিতে শুধু <strong style="color:var(--green)">0</strong> এবং <strong style="color:var(--green)">1</strong>।</p>
+<div class="g2">
+<div>
+<p style="font-weight:600;color:var(--cyan);margin-bottom:8px">বৈশিষ্ট্য:</p>
+<ul>
+  <li>Discrete (বিচ্ছিন্ন) সংকেত</li>
+  <li>শুধু নির্দিষ্ট মান ধারণ করে</li>
+  <li>আয়তাকার তরঙ্গ</li>
+  <li>Noise-এ কম প্রভাবিত হয়</li>
+  <li>পুনরুৎপাদনে মান অপরিবর্তিত</li>
+</ul>
+</div>
+<div>
+<p style="font-weight:600;color:var(--cyan);margin-bottom:8px">বাস্তব উদাহরণ:</p>
+<ul>
+  <li>কম্পিউটার ডেটা (0 ও 1)</li>
+  <li>CD/DVD-এর ডেটা</li>
+  <li>ডিজিটাল ক্যামেরার ছবি</li>
+  <li>মোবাইল ফোনের সংকেত</li>
+  <li>ডিজিটাল ঘড়ির সময় প্রদর্শন</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="ch p">⚖️ Analog vs Digital — তুলনামূলক সারণি</div>
+<div class="card gp">
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>বিষয়</th><th>Analog</th><th>Digital</th></tr></thead>
+<tbody>
+<tr><td class="label">সংকেতের ধরন</td><td>Continuous (অবিচ্ছিন্ন)</td><td>Discrete (বিচ্ছিন্ন)</td></tr>
+<tr><td class="label">মানের পরিসর</td><td>অসীম মান ধারণ করে</td><td>নির্দিষ্ট মান (0 ও 1)</td></tr>
+<tr><td class="label">Noise প্রভাব</td><td>সহজে প্রভাবিত হয়</td><td>কম প্রভাবিত হয়</td></tr>
+<tr><td class="label">সংরক্ষণ</td><td>কঠিন</td><td>সহজ</td></tr>
+<tr><td class="label">নির্ভুলতা</td><td>কম</td><td>বেশি</td></tr>
+<tr><td class="label">প্রক্রিয়াকরণ গতি</td><td>ধীর</td><td>দ্রুত</td></tr>
+<tr><td class="label">উদাহরণ</td><td>রেডিও, টেলিভিশন (পুরনো)</td><td>কম্পিউটার, মোবাইল</td></tr>
+<tr><td class="label">তরঙ্গের ধরন</td><td>সাইনোসয়েডাল</td><td>আয়তাকার (Square Wave)</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="ch p">🔄 Analog to Digital Conversion (ADC)</div>
+<div class="card gp">
+<p>কম্পিউটারে ব্যবহারের জন্য Analog সংকেতকে Digital-এ রূপান্তর করতে হয়। এই কাজটি করে <strong style="color:var(--cyan)">ADC (Analog-to-Digital Converter)</strong>।</p>
+<div class="formula" style="text-align:left;font-size:13px">
+  <span>Analog সংকেত</span> → Sampling → Quantization → Encoding → <span class="eq">Digital সংকেত</span>
+</div>
+<p>বিপরীতভাবে, Digital সংকেতকে Analog-এ রূপান্তর করে <strong style="color:var(--cyan)">DAC (Digital-to-Analog Converter)</strong> — যেমন স্পিকার থেকে শব্দ বের হওয়া।</p>
+</div>
+</div>
+
+<!-- ========== DECIMAL ========== -->
+<div class="sec" id="s-decimal">
+<div class="stitle c4">৩.২ দশমিক সংখ্যা পদ্ধতি</div>
+<p class="sdesc">দশমিক (Decimal) সংখ্যা পদ্ধতির ভিত্তি = <strong style="color:var(--cyan)">10</strong>। 0 থেকে 9 পর্যন্ত ১০টি অঙ্ক ব্যবহৃত হয়। আমাদের দৈনন্দিন জীবনে ব্যবহৃত এই পদ্ধতিটিই সবচেয়ে পরিচিত।</p>
+<div class="ch o">📐 স্থানমান (Positional Notation)</div>
+<div class="card go">
+<p>দশমিক পদ্ধতিতে প্রতিটি অঙ্কের মান তার অবস্থানের উপর নির্ভর করে। দশমিক বিন্দুর বামে 10⁰, 10¹, 10²... এবং ডানে 10⁻¹, 10⁻²...</p>
+<div class="formula">
+  <span>উদাহরণ:</span> <span class="num">(5473.25)₁₀</span><br>
+  = 5×10³ + 4×10² + 7×10¹ + 3×10⁰ + 2×10⁻¹ + 5×10⁻²<br>
+  = <span class="num">5000 + 400 + 70 + 3 + 0.2 + 0.05</span><br>
+  = <span class="eq">5473.25</span>
+</div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>অঙ্ক</th><th>5</th><th>4</th><th>7</th><th>3</th><th>.</th><th>2</th><th>5</th></tr></thead>
+<tbody>
+<tr><td class="label">স্থানমান</td><td>10³=1000</td><td>10²=100</td><td>10¹=10</td><td>10⁰=1</td><td>—</td><td>10⁻¹=0.1</td><td>10⁻²=0.01</td></tr>
+<tr><td class="label">মান</td><td class="hi">5000</td><td class="hi">400</td><td class="hi">70</td><td class="hi">3</td><td>—</td><td class="hi">0.2</td><td class="hi">0.05</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ibox inote"><strong>📌 মনে রাখো:</strong> সবচেয়ে বাম অঙ্ক = MSD (Most Significant Digit) | সবচেয়ে ডান অঙ্ক = LSD (Least Significant Digit)</div>
+</div>
+</div>
+
+<!-- ========== BINARY ========== -->
+<div class="sec" id="s-binary">
+<div class="stitle c1">৩.২ বাইনারি সংখ্যা পদ্ধতি</div>
+<p class="sdesc">বাইনারি (Binary) সংখ্যা পদ্ধতির ভিত্তি = <strong style="color:var(--cyan)">2</strong>। শুধুমাত্র 0 ও 1 ব্যবহার করা হয়। কম্পিউটার এই পদ্ধতি ব্যবহার করে কারণ সার্কিটে শুধু দুটি অবস্থা থাকে — ON (1) ও OFF (0)।</p>
+<div class="ch">💡 বাইনারি কেন ব্যবহার হয়?</div>
+<div class="card gc">
+<div class="g2">
+<div>
+<ul>
+  <li>কম্পিউটার সার্কিট দুটি ভোল্টেজে কাজ করে: উচ্চ (High=1) ও নিম্ন (Low=0)</li>
+  <li>প্রতিটি অঙ্ককে <strong style="color:var(--cyan)">bit</strong> (Binary digit) বলে</li>
+  <li>৮টি bit = <strong style="color:var(--orange)">1 byte</strong></li>
+  <li>৪টি bit = <strong style="color:var(--orange)">1 nibble</strong></li>
+</ul>
+</div>
+<div class="formula" style="text-align:left;font-size:13px">
+  n bits = <span class="num">2ⁿ</span> ভিন্ন মান<br>
+  1 bit  = 2¹ = 2 মান (0,1)<br>
+  4 bits = 2⁴ = 16 মান<br>
+  8 bits = 2⁸ = 256 মান<br>
+  16 bits= 2¹⁶= 65536 মান
+</div>
+</div>
+</div>
+<div class="ch">🔢 বাইনারি স্থানমান সারণি</div>
+<div class="card gc">
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>অবস্থান</th><th>2⁷</th><th>2⁶</th><th>2⁵</th><th>2⁴</th><th>2³</th><th>2²</th><th>2¹</th><th>2⁰</th></tr></thead>
+<tbody>
+<tr><td class="label">মান</td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="ch">📊 Binary → Decimal (৫টি উদাহরণ)</div>
+<div class="card gc">
+<div class="ctitle">উদাহরণ ১: (1011)₂ → Decimal</div>
+<div class="conv-box">
+<div class="step">= 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = <span class="val">8+0+2+1</span></div>
+<div class="final">∴ (1011)₂ = (11)₁₀ ✓</div>
+</div>
+</div>
+<div class="card gc">
+<div class="ctitle">উদাহরণ ২: (11010110)₂ → Decimal</div>
+<div class="conv-box">
+<div class="step">= 128+64+0+16+0+4+2+0 = <span class="val">214</span></div>
+<div class="final">∴ (11010110)₂ = (214)₁₀ ✓</div>
+</div>
+</div>
+<div class="card gc">
+<div class="ctitle">উদাহরণ ৩: (101.101)₂ → Decimal (ভগ্নাংশ সহ)</div>
+<div class="conv-box">
+<div class="step">পূর্ণাংশ: 1×4+0×2+1×1 = <span class="val">5</span></div>
+<div class="step">ভগ্নাংশ: 1×½+0×¼+1×⅛ = 0.5+0+0.125 = <span class="val">0.625</span></div>
+<div class="final">∴ (101.101)₂ = (5.625)₁₀ ✓</div>
+</div>
+</div>
+<div class="ch">📝 Decimal → Binary (ভাগ পদ্ধতি)</div>
+<div class="card gc">
+<div class="ctitle">উদাহরণ: (25)₁₀ → Binary</div>
+<div class="conv-box">
+<div class="q">পূর্ণ সংখ্যাকে 2 দিয়ে বারবার ভাগ করো, ভাগশেষ নিচ থেকে উপরে পড়ো:</div>
+<div class="step">25 ÷ 2 = 12, ভাগশেষ <span class="res">1</span> ← LSB</div>
+<div class="step">12 ÷ 2 = 6,  ভাগশেষ <span class="res">0</span></div>
+<div class="step">6  ÷ 2 = 3,  ভাগশেষ <span class="res">0</span></div>
+<div class="step">3  ÷ 2 = 1,  ভাগশেষ <span class="res">1</span></div>
+<div class="step">1  ÷ 2 = 0,  ভাগশেষ <span class="res">1</span> ← MSB</div>
+<div class="final">∴ (25)₁₀ = (11001)₂ ✓</div>
+</div>
+</div>
+<div class="card gc">
+<div class="ctitle">উদাহরণ: (0.625)₁₀ → Binary (গুণ পদ্ধতি)</div>
+<div class="conv-box">
+<div class="q">ভগ্নাংশকে 2 দিয়ে গুণ করো, পূর্ণাংশ উপর থেকে নিচে পড়ো:</div>
+<div class="step">0.625×2 = <span class="res">1</span>.25 → <span class="res">1</span> ← MSB</div>
+<div class="step">0.25×2  = <span class="res">0</span>.5  → <span class="res">0</span></div>
+<div class="step">0.5×2   = <span class="res">1</span>.0  → <span class="res">1</span> ← LSB</div>
+<div class="final">∴ (0.625)₁₀ = (0.101)₂ ✓</div>
+</div>
+</div>
+</div>
+
+<!-- ========== OCTAL ========== -->
+<div class="sec" id="s-octal">
+<div class="stitle c3">৩.২ অক্টাল সংখ্যা পদ্ধতি</div>
+<p class="sdesc">অক্টাল (Octal) সংখ্যা পদ্ধতির ভিত্তি = <strong style="color:var(--cyan)">8</strong>। 0–7 মোট ৮টি অঙ্ক ব্যবহৃত হয়। Unix/Linux ফাইল permission (chmod 755) অক্টালে লেখা হয়।</p>
+<div class="ch g">🔢 অক্টাল-বাইনারি রূপান্তর টেবিল</div>
+<div class="card gg">
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Octal</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+<tbody>
+<tr><td class="label">Binary (3-bit)</td><td class="hi">000</td><td class="hi">001</td><td class="hi">010</td><td class="hi">011</td><td class="hi">100</td><td class="hi">101</td><td class="hi">110</td><td class="hi">111</td></tr>
+<tr><td class="label">Decimal</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ibox inote"><strong>মনে রাখো:</strong> প্রতিটি Octal অঙ্ক = ঠিক ৩টি Binary বিট। এটাই Binary↔Octal রূপান্তরের মূল সূত্র!</div>
+</div>
+<div class="ch g">📊 উদাহরণ সমূহ</div>
+<div class="card gg">
+<div class="ctitle">উদাহরণ ১: (375)₈ → Decimal</div>
+<div class="conv-box">
+<div class="step">= 3×8² + 7×8¹ + 5×8⁰ = 192+56+5</div>
+<div class="final">∴ (375)₈ = (253)₁₀ ✓</div>
+</div>
+</div>
+<div class="card gg">
+<div class="ctitle">উদাহরণ ২: (101110111)₂ → Octal</div>
+<div class="conv-box">
+<div class="q">ডান থেকে ৩টি করে গ্রুপ করো:</div>
+<div class="step"><span class="op">101</span>|<span class="op">110</span>|<span class="op">111</span> → 5, 6, 7</div>
+<div class="final">∴ (101110111)₂ = (567)₈ ✓</div>
+</div>
+</div>
+<div class="card gg">
+<div class="ctitle">উদাহরণ ৩: (513.75)₈ → Decimal [বোর্ড প্রশ্ন]</div>
+<div class="conv-box">
+<div class="step">পূর্ণাংশ: 5×64+1×8+3×1 = 320+8+3 = <span class="val">331</span></div>
+<div class="step">ভগ্নাংশ: 7×⅛+5×1/64 = 0.875+0.078125 = <span class="val">0.953125</span></div>
+<div class="final">∴ (513.75)₈ = (331.953125)₁₀ ✓</div>
+</div>
+</div>
+</div>
+
+<!-- ========== HEX ========== -->
+<div class="sec" id="s-hex">
+<div class="stitle c4">৩.২ হেক্সাডেসিমেল সংখ্যা পদ্ধতি</div>
+<p class="sdesc">হেক্সাডেসিমেল (Hexadecimal) সংখ্যা পদ্ধতির ভিত্তি = <strong style="color:var(--cyan)">16</strong>। 0–9 এবং A–F (মোট ১৬টি চিহ্ন) ব্যবহৃত হয়। মেমোরি address, HTML color code এ ব্যবহৃত।</p>
+<div class="ch o">🔣 হেক্স অঙ্ক সারণি</div>
+<div class="card go">
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Hex</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead>
+<tbody>
+<tr><td class="label">Dec</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td class="hi">10</td><td class="hi">11</td><td class="hi">12</td><td class="hi">13</td><td class="hi">14</td><td class="hi">15</td></tr>
+<tr><td class="label">Bin</td><td>0000</td><td>0001</td><td>0010</td><td>0011</td><td>0100</td><td>0101</td><td>0110</td><td>0111</td><td>1000</td><td>1001</td><td>1010</td><td>1011</td><td>1100</td><td>1101</td><td>1110</td><td>1111</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ibox inote"><strong>মনে রাখো:</strong> প্রতিটি Hex অঙ্ক = ৪টি Binary বিট (1 nibble)। 2 hex digit = 8 bits = 1 byte।</div>
+</div>
+<div class="ch o">📊 হেক্স উদাহরণ</div>
+<div class="card go">
+<div class="ctitle">উদাহরণ ১: (2B5)₁₆ → Decimal</div>
+<div class="conv-box">
+<div class="step">= 2×256 + B×16 + 5×1 = 512+176+5 <span class="cm">(B=11)</span></div>
+<div class="final">∴ (2B5)₁₆ = (693)₁₀ ✓</div>
+</div>
+</div>
+<div class="card go">
+<div class="ctitle">উদাহরণ ২: (2479)₁₀ → Hex</div>
+<div class="conv-box">
+<div class="step">2479 ÷ 16 = 154 ভাগশেষ <span class="res">15=F</span></div>
+<div class="step">154  ÷ 16 = 9   ভাগশেষ <span class="res">10=A</span></div>
+<div class="step">9    ÷ 16 = 0   ভাগশেষ <span class="res">9</span></div>
+<div class="final">∴ (2479)₁₀ = (9AF)₁₆ ✓</div>
+</div>
+</div>
+<div class="card go">
+<div class="ctitle">উদাহরণ ৩: (100101.101011)₂ → Hex</div>
+<div class="conv-box">
+<div class="step">পূর্ণাংশ (৪ বিট গ্রুপ): <span class="op">0010</span>|<span class="op">0101</span> → 2, 5</div>
+<div class="step">ভগ্নাংশ: <span class="op">1010</span>|<span class="op">1100</span> → A, C</div>
+<div class="final">∴ (100101.101011)₂ = (25.AC)₁₆ ✓</div>
+</div>
+</div>
+</div>
+
+<!-- ========== CONVERSION ========== -->
+<div class="sec" id="s-convert">
+<div class="stitle c5">রূপান্তর — সম্পূর্ণ গাইড</div>
+<p class="sdesc">চারটি সংখ্যা পদ্ধতির মধ্যে মোট ১২ ধরনের রূপান্তর সম্ভব। কৌশলগুলো: Decimal→অন্য = ভাগ/গুণ পদ্ধতি | অন্য→Decimal = স্থানমান পদ্ধতি | Binary↔Octal = ৩ বিট গ্রুপ | Binary↔Hex = ৪ বিট গ্রুপ।</p>
+<div class="ch gl">📋 দ্রুত রূপান্তর সারণি (0–16)</div>
+<div class="card gy">
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Decimal</th><th>Binary</th><th>Octal</th><th>Hex</th><th>Decimal</th><th>Binary</th><th>Octal</th><th>Hex</th></tr></thead>
+<tbody>
+<tr><td>0</td><td class="hi">0000</td><td>0</td><td>0</td><td>9</td><td class="hi">1001</td><td>11</td><td>9</td></tr>
+<tr><td>1</td><td class="hi">0001</td><td>1</td><td>1</td><td>10</td><td class="hi">1010</td><td>12</td><td>A</td></tr>
+<tr><td>2</td><td class="hi">0010</td><td>2</td><td>2</td><td>11</td><td class="hi">1011</td><td>13</td><td>B</td></tr>
+<tr><td>3</td><td class="hi">0011</td><td>3</td><td>3</td><td>12</td><td class="hi">1100</td><td>14</td><td>C</td></tr>
+<tr><td>4</td><td class="hi">0100</td><td>4</td><td>4</td><td>13</td><td class="hi">1101</td><td>15</td><td>D</td></tr>
+<tr><td>5</td><td class="hi">0101</td><td>5</td><td>5</td><td>14</td><td class="hi">1110</td><td>16</td><td>E</td></tr>
+<tr><td>6</td><td class="hi">0110</td><td>6</td><td>6</td><td>15</td><td class="hi">1111</td><td>17</td><td>F</td></tr>
+<tr><td>7</td><td class="hi">0111</td><td>7</td><td>7</td><td>16</td><td class="hi">10000</td><td>20</td><td>10</td></tr>
+<tr><td>8</td><td class="hi">1000</td><td>10</td><td>8</td><td>255</td><td class="hi">11111111</td><td>377</td><td>FF</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="ch gl">🔄 Octal ↔ Hex রূপান্তর</div>
+<div class="card gy">
+<p>সরাসরি Octal→Hex বা Hex→Octal করার নিয়ম: <strong style="color:var(--cyan)">আগে Binary-তে রূপান্তর করো, তারপর গন্তব্য পদ্ধতিতে যাও।</strong></p>
+<div class="conv-box">
+<div class="q">উদাহরণ: (175)₈ → Hex</div>
+<div class="step">ধাপ ১: Octal→Binary: 1=<span class="val">001</span>, 7=<span class="val">111</span>, 5=<span class="val">101</span> → 001111101</div>
+<div class="step">ধাপ ২: Binary→Hex (৪ বিট গ্রুপ): <span class="op">0111</span>|<span class="op">1101</span> → 7, D</div>
+<div class="final">∴ (175)₈ = (7D)₁₆ ✓</div>
+</div>
+</div>
+</div>
+
+<!-- ========== ARITHMETIC ========== -->
+<div class="sec" id="s-arithmetic">
+<div class="stitle c1">৩.৩ বাইনারি গাণিতিক ক্রিয়া</div>
+<p class="sdesc">বাইনারিতে যোগ, বিয়োগ, গুণ ও ভাগ করা যায়। কম্পিউটার সব গাণিতিক কাজ বাইনারিতেই করে।</p>
+<div class="ch">➕ বাইনারি যোগের নিয়ম</div>
+<div class="card gc">
+<div class="formula" style="text-align:left">
+  0 + 0 = <span class="eq">0</span>  (carry=0)<br>
+  0 + 1 = <span class="eq">1</span>  (carry=0)<br>
+  1 + 0 = <span class="eq">1</span>  (carry=0)<br>
+  1 + 1 = <span class="eq">10</span> (sum=0, carry=1) ← গুরুত্বপূর্ণ!
+</div>
+<div class="ibox iwarn"><strong>⚠️ গুরুত্বপূর্ণ:</strong> Boolean-এ 1+1=1 কিন্তু Binary Arithmetic-এ 1+1=10 (দুটো ভিন্ন!)। পরীক্ষায় বারবার আসে!</div>
+<div class="ctitle" style="margin-top:14px">উদাহরণ ১: (1011)₂ + (1010)₂</div>
+<div class="step-box">
+  &nbsp;&nbsp;carry: 1 1 0 0<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 0 1 1<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 1 0 1 0<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ───────<br>
+  <span class="hl">= 1 0 1 0 1 = (21)₁₀ ✓</span>
+</div>
+<div class="ctitle" style="margin-top:14px">উদাহরণ ২: (110101)₂ + (101110)₂</div>
+<div class="step-box">
+  &nbsp;&nbsp;&nbsp; 1 1 0 1 0 1<br>
+  &nbsp;&nbsp;+ 1 0 1 1 1 0<br>
+  &nbsp;&nbsp;&nbsp; ─────────<br>
+  <span class="hl">= 1 1 0 0 0 1 1 = (99)₁₀ ✓</span>
+</div>
+</div>
+<div class="ch">➖ বাইনারি বিয়োগের নিয়ম</div>
+<div class="card gc">
+<div class="formula" style="text-align:left">
+  0 - 0 = <span class="eq">0</span><br>
+  1 - 0 = <span class="eq">1</span><br>
+  1 - 1 = <span class="eq">0</span><br>
+  0 - 1 = <span class="eq">1 (borrow 1)</span> ← পাশের অঙ্ক থেকে ধার
+</div>
+<div class="ctitle" style="margin-top:14px">উদাহরণ: (1101)₂ - (0110)₂</div>
+<div class="step-box">
+  &nbsp;&nbsp;1 1 0 1<br>
+  - 0 1 1 0<br>
+  &nbsp; ───────<br>
+  <span class="hl">= 0 1 1 1 = (7)₁₀ ✓</span><br>
+  <span class="cm">যাচাই: 13 - 6 = 7 ✓</span>
+</div>
+</div>
+</div>
+
+<!-- ========== COMPLEMENT ========== -->
+<div class="sec" id="s-complement">
+<div class="stitle c2">৩.৩ পরিপূরক (Complement)</div>
+<p class="sdesc">কম্পিউটার বিয়োগ অপারেশনে পরিপূরক পদ্ধতি ব্যবহার করে। দুই ধরনের পরিপূরক: <strong style="color:var(--cyan)">1's complement</strong> এবং <strong style="color:var(--cyan)">2's complement</strong>।</p>
+<div class="ch p">🔃 1's Complement</div>
+<div class="card gp">
+<p><strong style="color:var(--cyan)">সংজ্ঞা:</strong> বাইনারি সংখ্যার প্রতিটি বিট বিপরীত করো — 0→1, 1→0।</p>
+<div class="conv-box">
+<div class="q">উদাহরণ ১: (1011010)₂-এর 1's complement</div>
+<div class="step">মূল:      <span class="op">1 0 1 1 0 1 0</span></div>
+<div class="step">1's comp: <span class="res">0 1 0 0 1 0 1</span></div>
+<div class="final">∴ 1's complement = (0100101)₂</div>
+</div>
+<div class="conv-box">
+<div class="q">উদাহরণ ২: (10110100)₂-এর 1's complement</div>
+<div class="step">মূল:      <span class="op">1 0 1 1 0 1 0 0</span></div>
+<div class="step">1's comp: <span class="res">0 1 0 0 1 0 1 1</span></div>
+<div class="final">∴ 1's complement = (01001011)₂</div>
+</div>
+</div>
+<div class="ch p">🔃 2's Complement</div>
+<div class="card gp">
+<p><strong style="color:var(--cyan)">সংজ্ঞা:</strong> 1's complement + 1 = 2's complement</p>
+<div class="formula">2's Complement = 1's Complement <span class="num">+ 1</span></div>
+<div class="conv-box">
+<div class="q">উদাহরণ: (10110100)₂-এর 2's complement</div>
+<div class="step">মূল:      <span class="op">1 0 1 1 0 1 0 0</span></div>
+<div class="step">1's comp: <span class="val">0 1 0 0 1 0 1 1</span></div>
+<div class="step">+1:       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">1</span></div>
+<div class="step">2's comp: <span class="res">0 1 0 0 1 1 0 0</span></div>
+<div class="final">∴ 2's complement = (01001100)₂</div>
+</div>
+<div class="ibox itip"><strong>💡 দ্রুত পদ্ধতি:</strong> ডান থেকে প্রথম 1 পর্যন্ত অপরিবর্তিত রাখো, তারপর বাকি সব বিট বিপরীত করো!</div>
+<div class="ctitle" style="margin-top:14px">⭐ 2's Complement দিয়ে বিয়োগ [বোর্ড প্রশ্ন]</div>
+<div class="conv-box">
+<div class="q">প্রশ্ন: 2's complement পদ্ধতিতে +25 থেকে +10 বিয়োগ করো।</div>
+<div class="step">+25 = 00011001</div>
+<div class="step">+10 = 00001010 → 1's comp = 11110101 → 2's comp = <span class="val">11110110</span></div>
+<div class="step">&nbsp;&nbsp; 00011001  (+25)</div>
+<div class="step">+ 11110110  (-10, 2's comp)</div>
+<div class="step" style="border-top:1px solid var(--border2);padding-top:6px">1 00001111  (carry উপেক্ষা করো)</div>
+<div class="final">∴ +25 - (+10) = (00001111)₂ = (+15)₁₀ ✓</div>
+</div>
+</div>
+</div>
+
+<!-- ========== CODES ========== -->
+<div class="sec" id="s-codes">
+<div class="stitle c3">৩.৪ কোড সিস্টেম</div>
+<p class="sdesc">কম্পিউটার সরাসরি অক্ষর বোঝে না। তাই প্রতিটি অক্ষরকে বাইনারিতে রূপান্তরের জন্য কোড ব্যবহার করা হয়।</p>
+<div class="ch g">📊 কোড সিস্টেমের তুলনা</div>
+<div class="card gg">
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>কোড</th><th>বিট সংখ্যা</th><th>মোট চরিত্র</th><th>উদ্ভাবক</th><th>ব্যবহার</th></tr></thead>
+<tbody>
+<tr><td class="label">BCD</td><td class="hi">4 bit</td><td>10 (0–9)</td><td>IBM</td><td>সংখ্যা কোডিং</td></tr>
+<tr><td class="label">ASCII</td><td class="hi">7 bit</td><td>128</td><td>ANSI</td><td>ইংরেজি অক্ষর, সংখ্যা, চিহ্ন</td></tr>
+<tr><td class="label">Extended ASCII</td><td class="hi">8 bit</td><td>256</td><td>IBM</td><td>বিশেষ চরিত্র সহ</td></tr>
+<tr><td class="label">EBCDIC</td><td class="hi">8 bit</td><td>256</td><td>IBM</td><td>IBM Mainframe</td></tr>
+<tr><td class="label">Unicode (UTF-16)</td><td class="hi">16 bit</td><td>65,536</td><td>Unicode Consortium</td><td>সব ভাষার অক্ষর</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="ch g">📝 BCD কোড (Binary Coded Decimal)</div>
+<div class="card gg">
+<p>প্রতিটি দশমিক অঙ্ককে ৪ বিট বাইনারিতে আলাদাভাবে প্রকাশ করা হয়। Weight: <strong style="color:var(--orange)">8-4-2-1</strong></p>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>Decimal</th><th>BCD</th><th>Decimal</th><th>BCD</th></tr></thead>
+<tbody>
+<tr><td>0</td><td class="hi">0000</td><td>5</td><td class="hi">0101</td></tr>
+<tr><td>1</td><td class="hi">0001</td><td>6</td><td class="hi">0110</td></tr>
+<tr><td>2</td><td class="hi">0010</td><td>7</td><td class="hi">0111</td></tr>
+<tr><td>3</td><td class="hi">0011</td><td>8</td><td class="hi">1000</td></tr>
+<tr><td>4</td><td class="hi">0100</td><td>9</td><td class="hi">1001</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ibox iwarn"><strong>⚠️ গুরুত্বপূর্ণ:</strong> BCD-তে 1010 থেকে 1111 পর্যন্ত বৈধ নয়! শুধু 0000–1001 (দশমিক 0–9) বৈধ।</div>
+<div class="conv-box">
+<div class="q">উদাহরণ: (235)₁₀ → BCD</div>
+<div class="step">2 → <span class="res">0010</span>, 3 → <span class="res">0011</span>, 5 → <span class="res">0101</span></div>
+<div class="final">∴ (235)₁₀ = (0010 0011 0101)BCD ✓</div>
+</div>
+</div>
+<div class="ch g">📝 ASCII কোড</div>
+<div class="card gg">
+<ul>
+  <li><strong style="color:var(--cyan)">ASCII</strong> = American Standard Code for Information Interchange</li>
+  <li>মূলত <strong style="color:var(--orange)">7 bit</strong> → 2⁷ = <strong>128</strong>টি চরিত্র</li>
+  <li>Extended ASCII = <strong style="color:var(--orange)">8 bit</strong> → 256টি চরিত্র</li>
+</ul>
+<div class="tbl-wrap" style="margin-top:12px">
+<table>
+<thead><tr><th>চরিত্র</th><th>Decimal</th><th>Binary (7 bit)</th><th>Hex</th></tr></thead>
+<tbody>
+<tr><td class="label">A</td><td>65</td><td class="hi">1000001</td><td>41</td></tr>
+<tr><td class="label">Z</td><td>90</td><td class="hi">1011010</td><td>5A</td></tr>
+<tr><td class="label">a</td><td>97</td><td class="hi">1100001</td><td>61</td></tr>
+<tr><td class="label">z</td><td>122</td><td class="hi">1111010</td><td>7A</td></tr>
+<tr><td class="label">0 (শূন্য)</td><td>48</td><td class="hi">0110000</td><td>30</td></tr>
+<tr><td class="label">Space</td><td>32</td><td class="hi">0100000</td><td>20</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ibox itip"><strong>💡 মনে রাখো:</strong> 'A'=65, 'a'=97। বড় ও ছোট হাতের পার্থক্য = 32। 'a'-'A' = 97-65 = 32।</div>
+</div>
+<div class="ch g">📝 EBCDIC ও Unicode</div>
+<div class="g2">
+<div class="card gg">
+<div class="ctitle">EBCDIC</div>
+<ul>
+  <li><strong>IBM</strong> কর্তৃক উদ্ভাবিত</li>
+  <li><strong style="color:var(--orange)">8 bit</strong> → 256টি চরিত্র</li>
+  <li>IBM Mainframe কম্পিউটারে ব্যবহৃত</li>
+  <li>ASCII-তে A=65, EBCDIC-তে A=193</li>
+</ul>
+</div>
+<div class="card gg">
+<div class="ctitle">Unicode</div>
+<ul>
+  <li>বিশ্বের সব ভাষার অক্ষর</li>
+  <li><strong style="color:var(--orange)">16 bit</strong> → 65,536টি চরিত্র</li>
+  <li>বাংলা লেখার জন্য Unicode ব্যবহৃত হয়</li>
+  <li>UTF-8, UTF-16, UTF-32 ভার্সন আছে</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- ========== BOOLEAN ========== -->
+<div class="sec" id="s-boolean">
+<div class="stitle c4">৩.৫ বুলিয়ান অ্যালজেব্রা</div>
+<p class="sdesc">বুলিয়ান অ্যালজেব্রা 0 ও 1 নিয়ে কাজ করে। গণিতবিদ <strong style="color:var(--cyan)">George Boole</strong> ১৮৫৪ সালে আবিষ্কার করেন। ডিজিটাল সার্কিট ডিজাইনের ভিত্তি।</p>
+<div class="ch o">⚡ মূল বুলিয়ান অপারেশন ও সূত্র</div>
+<div class="card go">
+<div class="g3">
+<div>
+<p style="color:var(--cyan);font-weight:700;margin-bottom:8px">AND ( · )</p>
+<div class="formula" style="font-size:13px;text-align:left;padding:12px">
+  0·0=<span class="num">0</span> | 0·1=<span class="num">0</span><br>
+  1·0=<span class="num">0</span> | 1·1=<span class="eq">1</span>
+</div>
+</div>
+<div>
+<p style="color:var(--purple);font-weight:700;margin-bottom:8px">OR ( + )</p>
+<div class="formula" style="font-size:13px;text-align:left;padding:12px">
+  0+0=<span class="num">0</span> | 0+1=<span class="eq">1</span><br>
+  1+0=<span class="eq">1</span> | 1+1=<span class="eq">1</span>
+</div>
+</div>
+<div>
+<p style="color:var(--green);font-weight:700;margin-bottom:8px">NOT ( ' )</p>
+<div class="formula" style="font-size:13px;text-align:left;padding:12px">
+  0' = <span class="eq">1</span><br>
+  1' = <span class="num">0</span>
+</div>
+</div>
+</div>
+</div>
+<div class="ch o">📋 গুরুত্বপূর্ণ বুলিয়ান সূত্রসমূহ</div>
+<div class="card go">
+<div class="g2">
+<div>
+<p style="color:var(--cyan);font-weight:700;margin-bottom:10px">মূল সূত্র</p>
+<div class="formula" style="font-size:12.5px;text-align:left">
+  A·0 = <span class="num">0</span> (Null Law)<br>
+  A·1 = <span class="eq">A</span> (Identity Law)<br>
+  A·A = <span class="eq">A</span> (Idempotent)<br>
+  A·A'= <span class="num">0</span> (Complement)<br>
+  A+0 = <span class="eq">A</span> (Identity)<br>
+  A+1 = <span class="eq">1</span> (Null Law)<br>
+  A+A = <span class="eq">A</span> (Idempotent)<br>
+  A+A'= <span class="eq">1</span> (Complement)
+</div>
+</div>
+<div>
+<p style="color:var(--orange);font-weight:700;margin-bottom:10px">উন্নত সূত্র</p>
+<div class="formula" style="font-size:12.5px;text-align:left">
+  (A')'= <span class="eq">A</span> (Double Complement)<br>
+  A(B+C) = AB+AC (Distributive)<br>
+  A+BC = (A+B)(A+C)<br>
+  A+AB = <span class="eq">A</span> (Absorption)<br>
+  A(A+B) = <span class="eq">A</span> (Absorption)<br>
+  A+A'B = <span class="eq">A+B</span> (Consensus)<br>
+  AB+A'C+BC = AB+A'C
+</div>
+</div>
+</div>
+</div>
+<div class="ch o">🏆 De Morgan's Theorem</div>
+<div class="card go">
+<div class="formula">
+  <strong style="color:var(--yellow)">প্রথম উপপাদ্য:</strong> &nbsp; <span class="num">(A + B)' = A' · B'</span><br>
+  <span style="font-size:12px;color:var(--text3)">OR-এর complement = AND of complements</span><br><br>
+  <strong style="color:var(--yellow)">দ্বিতীয় উপপাদ্য:</strong> <span class="num">(A · B)' = A' + B'</span><br>
+  <span style="font-size:12px;color:var(--text3)">AND-এর complement = OR of complements</span>
+</div>
+<div class="ibox itip"><strong>💡 মনে রাখো:</strong> "bar ভাঙো, চিহ্ন বদলাও" → (A+B)' = A'·B' | (AB)' = A'+B'</div>
+<div class="conv-box">
+<div class="q">প্রমাণ: (A+B)' = A'·B' যাচাই করো</div>
+<div class="step">A=0,B=0: বাম=(0+0)'=1 | ডান=1·1=<span class="res">1</span> ✓</div>
+<div class="step">A=0,B=1: বাম=(0+1)'=0 | ডান=1·0=<span class="res">0</span> ✓</div>
+<div class="step">A=1,B=0: বাম=(1+0)'=0 | ডান=0·1=<span class="res">0</span> ✓</div>
+<div class="step">A=1,B=1: বাম=(1+1)'=0 | ডান=0·0=<span class="res">0</span> ✓</div>
+<div class="final">সকল ক্ষেত্রে সমান ∴ Theorem প্রমাণিত!</div>
+</div>
+</div>
+<div class="ch o">✏️ Boolean Expression সরলীকরণ</div>
+<div class="card go">
+<div class="ctitle">উদাহরণ ১: F = AB + AB'</div>
+<div class="conv-box">
+<div class="step">= A(B+B') → A·1 → <span class="final">F = A</span></div>
+</div>
+<div class="ctitle">উদাহরণ ২: F = A + A'B</div>
+<div class="conv-box">
+<div class="step">= (A+A')(A+B) → 1·(A+B) → <span class="final">F = A+B</span></div>
+</div>
+<div class="ctitle">উদাহরণ ৩: F = AB + ABC' + A'B</div>
+<div class="conv-box">
+<div class="step">= AB(1+C') + A'B = AB+A'B = B(A+A') = B·1 → <span class="final">F = B</span></div>
+</div>
+<div class="ctitle">উদাহরণ ৪: F = (A+B)(A+B')</div>
+<div class="conv-box">
+<div class="step">= A+BB' = A+0 → <span class="final">F = A</span></div>
+</div>
+</div>
+</div>
+
+<!-- ========== GATES ========== -->
+<div class="sec" id="s-gates">
+<div class="stitle c5">৩.৬ লজিক গেইট (Logic Gate)</div>
+<p class="sdesc">লজিক গেইট এক বা একাধিক বাইনারি ইনপুট নিয়ে যুক্তির ভিত্তিতে একটি বাইনারি আউটপুট দেয়। মৌলিক গেইট: AND, OR, NOT। যৌগিক: NAND, NOR, XOR, XNOR।</p>
+
+<div class="ch gl">🔧 AND গেইট</div>
+<div class="gate-grid">
+<div class="gate-card">
+<div class="gate-name">AND গেইট</div>
+<div class="gate-expr">F = A · B &nbsp;|&nbsp; সকল input 1 হলেই output 1</div>
+<div class="gate-desc">সকল ইনপুট 1 হলে তবেই আউটপুট 1। যেকোনো একটি 0 হলেই আউটপুট 0।</div>
+<div class="gate-symbol">
+<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+  <line x1="10" y1="30" x2="70" y2="30" stroke="#00f0ff" stroke-width="2"/>
+  <line x1="10" y1="70" x2="70" y2="70" stroke="#00f0ff" stroke-width="2"/>
+  <rect x="70" y="15" width="50" height="70" fill="#13132e" stroke="#00f0ff" stroke-width="2"/>
+  <path d="M120 15 Q160 15 160 50 Q160 85 120 85" fill="#13132e" stroke="#00f0ff" stroke-width="2"/>
+  <line x1="160" y1="50" x2="195" y2="50" stroke="#00f0ff" stroke-width="2"/>
+  <text x="5" y="34" fill="#aaaadd" font-size="13" font-family="sans-serif">A</text>
+  <text x="5" y="74" fill="#aaaadd" font-size="13" font-family="sans-serif">B</text>
+  <text x="180" y="54" fill="#00f0ff" font-size="13" font-family="sans-serif">F</text>
+</svg>
+</div>
+<div class="tbl-wrap" style="margin:0">
+<table>
+<thead><tr><th>A</th><th>B</th><th>F=A·B</th></tr></thead>
+<tbody>
+<tr><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td></tr>
+<tr><td class="lo">0</td><td class="hi">1</td><td class="lo">0</td></tr>
+<tr><td class="hi">1</td><td class="lo">0</td><td class="lo">0</td></tr>
+<tr><td class="hi">1</td><td class="hi">1</td><td class="hi">1</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="gate-card">
+<div class="gate-name">OR গেইট</div>
+<div class="gate-expr">F = A + B &nbsp;|&nbsp; যেকোনো input 1 হলেই output 1</div>
+<div class="gate-desc">যেকোনো একটি ইনপুট 1 হলেই আউটপুট 1 হয়। শুধু সব ইনপুট 0 হলে আউটপুট 0।</div>
+<div class="gate-symbol">
+<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+  <line x1="10" y1="30" x2="65" y2="30" stroke="#cc55ff" stroke-width="2"/>
+  <line x1="10" y1="70" x2="65" y2="70" stroke="#cc55ff" stroke-width="2"/>
+  <path d="M65 15 Q80 50 65 85 Q110 85 145 50 Q110 15 65 15" fill="#13132e" stroke="#cc55ff" stroke-width="2"/>
+  <line x1="145" y1="50" x2="195" y2="50" stroke="#cc55ff" stroke-width="2"/>
+  <text x="5" y="34" fill="#aaaadd" font-size="13" font-family="sans-serif">A</text>
+  <text x="5" y="74" fill="#aaaadd" font-size="13" font-family="sans-serif">B</text>
+  <text x="180" y="54" fill="#cc55ff" font-size="13" font-family="sans-serif">F</text>
+</svg>
+</div>
+<div class="tbl-wrap" style="margin:0">
+<table>
+<thead><tr><th>A</th><th>B</th><th>F=A+B</th></tr></thead>
+<tbody>
+<tr><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td></tr>
+<tr><td class="lo">0</td><td class="hi">1</td><td class="hi">1</td></tr>
+<tr><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td></tr>
+<tr><td class="hi">1</td><td class="hi">1</td><td class="hi">1</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="ch gl">🔧 NOT গেইট</div>
+<div class="gate-grid">
+<div class="gate-card">
+<div class="gate-name">NOT গেইট (Inverter)</div>
+<div class="gate-expr">F = A' &nbsp;|&nbsp; ইনপুটের বিপরীত আউটপুট</div>
+<div class="gate-desc">একটি মাত্র ইনপুট। ইনপুট 0 হলে আউটপুট 1, ইনপুট 1 হলে আউটপুট 0।</div>
+<div class="gate-symbol">
+<svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+  <line x1="10" y1="40" x2="60" y2="40" stroke="#00ff99" stroke-width="2"/>
+  <polygon points="60,15 130,40 60,65" fill="#13132e" stroke="#00ff99" stroke-width="2"/>
+  <circle cx="136" cy="40" r="7" fill="#13132e" stroke="#00ff99" stroke-width="2"/>
+  <line x1="143" y1="40" x2="195" y2="40" stroke="#00ff99" stroke-width="2"/>
+  <text x="5" y="44" fill="#aaaadd" font-size="13" font-family="sans-serif">A</text>
+  <text x="180" y="44" fill="#00ff99" font-size="13" font-family="sans-serif">F</text>
+</svg>
+</div>
+<div class="tbl-wrap" style="margin:0">
+<table>
+<thead><tr><th>A</th><th>F = A'</th></tr></thead>
+<tbody>
+<tr><td class="lo">0</td><td class="hi">1</td></tr>
+<tr><td class="hi">1</td><td class="lo">0</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="gate-card">
+<div class="gate-name">NAND গেইট</div>
+<div class="gate-expr">F = (A·B)' = A'+B' &nbsp;|&nbsp; AND-এর বিপরীত</div>
+<div class="gate-desc">AND গেইটের পর NOT। সকল ইনপুট 1 হলেই শুধু আউটপুট 0। বাকি সব ক্ষেত্রে 1।</div>
+<div class="gate-symbol">
+<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+  <line x1="10" y1="30" x2="70" y2="30" stroke="#ffaa33" stroke-width="2"/>
+  <line x1="10" y1="70" x2="70" y2="70" stroke="#ffaa33" stroke-width="2"/>
+  <rect x="70" y="15" width="50" height="70" fill="#13132e" stroke="#ffaa33" stroke-width="2"/>
+  <path d="M120 15 Q160 15 160 50 Q160 85 120 85" fill="#13132e" stroke="#ffaa33" stroke-width="2"/>
+  <circle cx="167" cy="50" r="7" fill="#13132e" stroke="#ffaa33" stroke-width="2"/>
+  <line x1="174" y1="50" x2="195" y2="50" stroke="#ffaa33" stroke-width="2"/>
+  <text x="5" y="34" fill="#aaaadd" font-size="13" font-family="sans-serif">A</text>
+  <text x="5" y="74" fill="#aaaadd" font-size="13" font-family="sans-serif">B</text>
+  <text x="180" y="54" fill="#ffaa33" font-size="13" font-family="sans-serif">F</text>
+</svg>
+</div>
+<div class="tbl-wrap" style="margin:0">
+<table>
+<thead><tr><th>A</th><th>B</th><th>F=(A·B)'</th></tr></thead>
+<tbody>
+<tr><td class="lo">0</td><td class="lo">0</td><td class="hi">1</td></tr>
+<tr><td class="lo">0</td><td class="hi">1</td><td class="hi">1</td></tr>
+<tr><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td></tr>
+<tr><td class="hi">1</td><td class="hi">1</td><td class="lo">0</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="ch gl">🔧 NOR, XOR, XNOR গেইট</div>
+<div class="gate-grid">
+<div class="gate-card">
+<div class="gate-name">NOR গেইট</div>
+<div class="gate-expr">F = (A+B)' = A'·B' &nbsp;|&nbsp; OR-এর বিপরীত</div>
+<div class="gate-desc">OR গেইটের পর NOT। শুধু সব ইনপুট 0 হলে আউটপুট 1। যেকোনো ইনপুট 1 হলে আউটপুট 0।</div>
+<div class="tbl-wrap" style="margin:12px 0 0">
+<table>
+<thead><tr><th>A</th><th>B</th><th>A+B</th><th>F=(A+B)'</th></tr></thead>
+<tbody>
+<tr><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td><td class="hi">1</td></tr>
+<tr><td class="lo">0</td><td class="hi">1</td><td class="hi">1</td><td class="lo">0</td></tr>
+<tr><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td><td class="lo">0</td></tr>
+<tr><td class="hi">1</td><td class="hi">1</td><td class="hi">1</td><td class="lo">0</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="gate-card">
+<div class="gate-name">XOR গেইট (Exclusive OR)</div>
+<div class="gate-expr">F = A⊕B = A'B + AB' &nbsp;|&nbsp; আলাদা হলে 1</div>
+<div class="gate-desc">দুটি ইনপুট আলাদা হলে আউটপুট 1। একই হলে আউটপুট 0। Half Adder-এর Sum এটিই।</div>
+<div class="tbl-wrap" style="margin:12px 0 0">
+<table>
+<thead><tr><th>A</th><th>B</th><th>F=A⊕B</th><th>মন্তব্য</th></tr></thead>
+<tbody>
+<tr><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td><td class="label">একই→0</td></tr>
+<tr><td class="lo">0</td><td class="hi">1</td><td class="hi">1</td><td class="label">আলাদা→1</td></tr>
+<tr><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td><td class="label">আলাদা→1</td></tr>
+<tr><td class="hi">1</td><td class="hi">1</td><td class="lo">0</td><td class="label">একই→0</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ibox inote" style="margin-top:10px;font-size:12.5px">A⊕0=A | A⊕1=A' | A⊕A=0 | A⊕A'=1</div>
+</div>
+
+<div class="gate-card">
+<div class="gate-name">XNOR গেইট (Exclusive NOR)</div>
+<div class="gate-expr">F = (A⊕B)' = AB+A'B' &nbsp;|&nbsp; একই হলে 1</div>
+<div class="gate-desc">XOR-এর বিপরীত। দুটি ইনপুট একই হলে আউটপুট 1। আলাদা হলে আউটপুট 0।</div>
+<div class="tbl-wrap" style="margin:12px 0 0">
+<table>
+<thead><tr><th>A</th><th>B</th><th>F=(A⊕B)'</th><th>মন্তব্য</th></tr></thead>
+<tbody>
+<tr><td class="lo">0</td><td class="lo">0</td><td class="hi">1</td><td class="label">একই→1</td></tr>
+<tr><td class="lo">0</td><td class="hi">1</td><td class="lo">0</td><td class="label">আলাদা→0</td></tr>
+<tr><td class="hi">1</td><td class="lo">0</td><td class="lo">0</td><td class="label">আলাদা→0</td></tr>
+<tr><td class="hi">1</td><td class="hi">1</td><td class="hi">1</td><td class="label">একই→1</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="ch gl">📊 সকল গেইটের তুলনামূলক সারণি</div>
+<div class="card gy">
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th></tr></thead>
+<tbody>
+<tr><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td><td class="hi">1</td><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td></tr>
+<tr><td class="lo">0</td><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td><td class="lo">0</td></tr>
+<tr><td class="hi">1</td><td class="lo">0</td><td class="lo">0</td><td class="hi">1</td><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td><td class="lo">0</td></tr>
+<tr><td class="hi">1</td><td class="hi">1</td><td class="hi">1</td><td class="hi">1</td><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td><td class="hi">1</td></tr>
+</tbody>
+</table>
+</div>
+<div class="ibox itip"><strong>💡 মনে রাখার কৌশল:</strong> NAND = AND উল্টো | NOR = OR উল্টো | XOR = "আলাদা হলে 1" | XNOR = "একই হলে 1"</div>
+</div>
+</div>
+
+<!-- ========== UNIVERSAL ========== -->
+<div class="sec" id="s-universal">
+<div class="stitle c1">৩.৭ সার্বজনীন গেইট (Universal Gate)</div>
+<p class="sdesc">NAND এবং NOR গেইটকে <strong style="color:var(--cyan)">সার্বজনীন গেইট (Universal Gate)</strong> বলে কারণ শুধুমাত্র এই একটি গেইট ব্যবহার করে যেকোনো লজিক ফাংশন বাস্তবায়ন করা যায়।</p>
+<div class="ch">🌐 NAND দিয়ে মৌলিক গেইট বাস্তবায়ন</div>
+<div class="g3">
+<div class="card gc">
+<div class="ctitle">NAND → NOT</div>
+<div class="formula" style="font-size:13px;text-align:left">
+  A ─┬─ NAND ─→ A'<br>
+  A ─┘<br>
+  (A·A)' = A'
+</div>
+<p style="color:var(--text3);font-size:13px">১টি NAND গেইট দরকার</p>
+</div>
+<div class="card gc">
+<div class="ctitle">NAND → AND</div>
+<div class="formula" style="font-size:13px;text-align:left">
+  A,B → NAND₁ → (AB)'<br>
+  (AB)' → NAND₂(NOT) → AB
+</div>
+<p style="color:var(--text3);font-size:13px">২টি NAND গেইট দরকার</p>
+</div>
+<div class="card gc">
+<div class="ctitle">NAND → OR</div>
+<div class="formula" style="font-size:13px;text-align:left">
+  A → NAND(NOT) → A'<br>
+  B → NAND(NOT) → B'<br>
+  A',B' → NAND → (A'·B')' = A+B
+</div>
+<p style="color:var(--text3);font-size:13px">৩টি NAND গেইট দরকার</p>
+</div>
+</div>
+<div class="ch">🌐 NOR দিয়ে মৌলিক গেইট বাস্তবায়ন</div>
+<div class="g3">
+<div class="card gp">
+<div class="ctitle">NOR → NOT</div>
+<div class="formula" style="font-size:13px;text-align:left">
+  A ─┬─ NOR ─→ A'<br>
+  A ─┘<br>
+  (A+A)' = A'
+</div>
+<p style="color:var(--text3);font-size:13px">১টি NOR গেইট দরকার</p>
+</div>
+<div class="card gp">
+<div class="ctitle">NOR → OR</div>
+<div class="formula" style="font-size:13px;text-align:left">
+  A,B → NOR₁ → (A+B)'<br>
+  (A+B)' → NOR₂(NOT) → A+B
+</div>
+<p style="color:var(--text3);font-size:13px">২টি NOR গেইট দরকার</p>
+</div>
+<div class="card gp">
+<div class="ctitle">NOR → AND</div>
+<div class="formula" style="font-size:13px;text-align:left">
+  A → NOR(NOT) → A'<br>
+  B → NOR(NOT) → B'<br>
+  A',B' → NOR → (A'+B')' = A·B
+</div>
+<p style="color:var(--text3);font-size:13px">৩টি NOR গেইট দরকার</p>
+</div>
+</div>
+<div class="ibox itip"><strong>🏆 বোর্ড পরীক্ষার টিপস:</strong><br>
+NAND/NOR → NOT: ১টি গেইট | NAND/NOR → AND/OR: ২টি গেইট | NAND/NOR → OR/AND: ৩টি গেইট<br>
+NAND দিয়ে XOR: ৪টি গেইট | NAND দিয়ে NOR: ৪টি গেইট</div>
+</div>
+
+<!-- ========== CIRCUITS ========== -->
+<div class="sec" id="s-circuits">
+<div class="stitle c2">৩.৮ ডিজিটাল সার্কিট</div>
+<p class="sdesc">লজিক গেইট দিয়ে বাস্তব ডিজিটাল সার্কিট তৈরি হয়। গুরুত্বপূর্ণ সার্কিট: Half Adder, Full Adder, Encoder, Decoder।</p>
+<div class="ch p">🔌 Half Adder (অর্ধ যোগকারী)</div>
+<div class="card gp">
+<p><strong style="color:var(--cyan)">Half Adder</strong> দুটি এক-বিট সংখ্যার যোগ করে Sum ও Carry আউটপুট দেয়। কোনো Carry-in নেই।</p>
+<div class="g2">
+<div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>A</th><th>B</th><th>Sum (S)</th><th>Carry (C)</th></tr></thead>
+<tbody>
+<tr><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td></tr>
+<tr><td class="lo">0</td><td class="hi">1</td><td class="hi">1</td><td class="lo">0</td></tr>
+<tr><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td><td class="lo">0</td></tr>
+<tr><td class="hi">1</td><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div>
+<div class="formula" style="text-align:left;font-size:13px">
+  <span>Sum (S)</span>   = A ⊕ B (XOR গেইট)<br>
+  <span>Carry (C)</span> = A · B (AND গেইট)<br><br>
+  গেইট সংখ্যা: <span class="num">১টি XOR + ১টি AND = ২টি গেইট</span>
+</div>
+</div>
+</div>
+</div>
+<div class="ch p">🔌 Full Adder (পূর্ণ যোগকারী)</div>
+<div class="card gp">
+<p><strong style="color:var(--cyan)">Full Adder</strong> তিনটি এক-বিট সংখ্যা যোগ করে (A, B, Carry-in)। বহু বিটের সংযোজনে ব্যবহৃত।</p>
+<div class="g2">
+<div>
+<div class="tbl-wrap">
+<table>
+<thead><tr><th>A</th><th>B</th><th>Cin</th><th>Sum</th><th>Cout</th></tr></thead>
+<tbody>
+<tr><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td><td class="lo">0</td></tr>
+<tr><td class="lo">0</td><td class="lo">0</td><td class="hi">1</td><td class="hi">1</td><td class="lo">0</td></tr>
+<tr><td class="lo">0</td><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td><td class="lo">0</td></tr>
+<tr><td class="lo">0</td><td class="hi">1</td><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td></tr>
+<tr><td class="hi">1</td><td class="lo">0</td><td class="lo">0</td><td class="hi">1</td><td class="lo">0</td></tr>
+<tr><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td><td class="lo">0</td><td class="hi">1</td></tr>
+<tr><td class="hi">1</td><td class="hi">1</td><td class="lo">0</td><td class="lo">0</td><td class="hi">1</td></tr>
+<tr><td class="hi">1</td><td class="hi">1</td><td class="hi">1</td><td class="hi">1</td><td class="hi">1</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div>
+<div class="formula" style="text-align:left;font-size:13px">
+  <span>Sum</span>  = A ⊕ B ⊕ Cin<br>
+  <span>Cout</span> = AB + BCin + ACin<br><br>
+  = ২টি Half Adder + ১টি OR গেইট<br>
+  <span class="num">মোট ৫টি গেইট</span>
+</div>
+</div>
+</div>
+</div>
+<div class="ch p">🔌 Encoder ও Decoder</div>
+<div class="g2">
+<div class="card gp">
+<div class="ctitle">Encoder (কোড করে)</div>
+<p>২ⁿ টি ইনপুট → n বিট আউটপুট। মানুষের তথ্য → কম্পিউটার কোড।</p>
+<ul>
+  <li>Keyboard input-এ ব্যবহৃত</li>
+  <li>4-to-2 Encoder: 4 input → 2 output</li>
+  <li>8-to-3 Encoder: 8 input → 3 output</li>
+</ul>
+<div class="formula" style="text-align:left;font-size:12.5px">
+  4-to-2 Encoder:<br>
+  A = I₂ + I₃<br>
+  B = I₁ + I₃
+</div>
+</div>
+<div class="card gp">
+<div class="ctitle">Decoder (কোড খোলে)</div>
+<p>n বিট ইনপুট → ২ⁿ টি আউটপুট। কম্পিউটার কোড → মানুষের তথ্য।</p>
+<ul>
+  <li>Display-তে আউটপুট দেখাতে ব্যবহৃত</li>
+  <li>2-to-4 Decoder: 2 input → 4 output</li>
+  <li>3-to-8 Decoder: 3 input → 8 output</li>
+</ul>
+<div class="ibox inote" style="margin-top:10px">Encoder ↔ Decoder পরস্পরের বিপরীত।</div>
+</div>
+</div>
+</div>
+
+<!-- ========== MCQ ========== -->
+<div class="sec" id="s-mcq">
+<div class="stitle c3">MCQ প্র্যাকটিস</div>
+<p class="sdesc">বোর্ড পরীক্ষার ধাঁচে ২৫টি গুরুত্বপূর্ণ MCQ। সঠিক উত্তরে ক্লিক করো।</p>
+<div id="mcq-container"></div>
+</div>
+
+<!-- ========== CQ ========== -->
+<div class="sec" id="s-cq">
+<div class="stitle c4">সৃজনশীল প্রশ্ন ও উত্তর</div>
+<p class="sdesc">বোর্ড পরীক্ষায় আসা গুরুত্বপূর্ণ সৃজনশীল প্রশ্ন ও সম্পূর্ণ নমুনা উত্তর।</p>
+<div class="ch o">📝 উদ্দীপক ১ — সংখ্যা রূপান্তর [ঢাকা বোর্ড স্টাইল]</div>
+<div class="card go">
+<div class="ibox iwarn"><strong>উদ্দীপক:</strong> শিক্ষক বোর্ডে লিখলেন (A3)₁₆ এবং (10110101)₂। রাহেলার রোল নম্বর ১০১।</div>
+<div class="ctitle">প্রশ্ন ক: (A3)₁₆ কে বাইনারিতে রূপান্তর করো।</div>
+<div class="conv-box">
+<div class="step">A = <span class="val">1010</span>, 3 = <span class="val">0011</span></div>
+<div class="final">∴ (A3)₁₆ = (10100011)₂ ✓</div>
+</div>
+<div class="ctitle">প্রশ্ন খ: (10110101)₂ কে দশমিকে এবং অক্টালে রূপান্তর করো।</div>
+<div class="conv-box">
+<div class="step">দশমিক: 128+0+32+16+0+4+0+1 = <span class="res">181</span></div>
+<div class="step">অক্টাল: <span class="op">010</span>|<span class="op">110</span>|<span class="op">101</span> → 2,6,5 = <span class="res">(265)₈</span></div>
+<div class="final">∴ (10110101)₂ = (181)₁₀ = (265)₈ ✓</div>
+</div>
+<div class="ctitle">প্রশ্ন গ: 2's complement পদ্ধতিতে (A3)₁₆ থেকে (10110101)₂ বিয়োগ করো।</div>
+<div class="conv-box">
+<div class="step">(A3)₁₆ = (163)₁₀ = 10100011 | (10110101)₂ = (181)₁₀</div>
+<div class="step">181 এর 2's comp: 01001010+1 = <span class="val">01001011</span></div>
+<div class="step">&nbsp; 10100011 (163)</div>
+<div class="step">+ 01001011 (-181)</div>
+<div class="step" style="border-top:1px solid var(--border2);padding-top:6px">= 11101110</div>
+<div class="step">ফলাফল ঋণাত্মক (MSB=1), তাই 2's comp নাও: 00010010 = <span class="res">18</span></div>
+<div class="final">∴ 163 - 181 = -18 ✓</div>
+</div>
+</div>
+<div class="ch o">📝 উদ্দীপক ২ — বুলিয়ান ও De Morgan's</div>
+<div class="card go">
+<div class="ibox iwarn"><strong>উদ্দীপক:</strong> F = AB + A'C + BC এবং G = (P+Q)'·R</div>
+<div class="ctitle">প্রশ্ন ক: F সরলীকরণ করো।</div>
+<div class="conv-box">
+<div class="step">F = AB + A'C + BC</div>
+<div class="step">= AB + A'C + BC(A+A') [consensus theorem]</div>
+<div class="step">= AB + A'C + ABC + A'BC</div>
+<div class="step">= AB(1+C) + A'C(1+B)</div>
+<div class="step">= AB + A'C</div>
+<div class="final">∴ F = AB + A'C ✓ (সরলীকৃত)</div>
+</div>
+<div class="ctitle">প্রশ্ন খ: De Morgan's theorem দিয়ে G সরলীকরণ করো।</div>
+<div class="conv-box">
+<div class="step">G = (P+Q)'·R</div>
+<div class="step">= P'·Q'·R [De Morgan's: (P+Q)' = P'Q']</div>
+<div class="final">∴ G = P'Q'R ✓</div>
+</div>
+</div>
+<div class="ch o">📝 উদ্দীপক ৩ — লজিক গেইট</div>
+<div class="card go">
+<div class="ibox iwarn"><strong>উদ্দীপক:</strong> F(A,B,C) = AB + BC + A'C</div>
+<div class="ctitle">প্রশ্ন: NAND গেইট ব্যবহার করে F বাস্তবায়ন করো।</div>
+<div class="conv-box">
+<div class="step">F = AB + BC + A'C</div>
+<div class="step">De Morgan's প্রয়োগ: F = ((AB)'·(BC)'·(A'C)')' </div>
+<div class="step">ধাপ ১: AB → NAND → (AB)'</div>
+<div class="step">ধাপ ২: BC → NAND → (BC)'</div>
+<div class="step">ধাপ ৩: A'C (A কে NOT করে C-এর সাথে NAND) → (A'C)'</div>
+<div class="step">ধাপ ৪: (AB)', (BC)', (A'C)' → NAND → F</div>
+<div class="final">∴ মোট ৪টি NAND গেইট + ১টি NOT (আলাদা NAND) = ৫টি গেইট</div>
+</div>
+</div>
+</div>
+
+<!-- ========== CALCULATOR ========== -->
+<div class="sec" id="s-calc">
+<div class="stitle c1">🧮 ইন্টারেক্টিভ ক্যালকুলেটর</div>
+<p class="sdesc">সংখ্যা রূপান্তর, Complement এবং বাইনারি যোগ — সব একসাথে।</p>
+<div class="ch">🔢 সংখ্যা রূপান্তর ক্যালকুলেটর</div>
+<div class="calc-box">
+  <div class="calc-row">
+    <input class="calc-input" id="cInput" type="text" placeholder="সংখ্যা লিখুন..." oninput="doConvert()">
+    <select class="calc-select" id="cFrom" onchange="doConvert()">
+      <option value="10">Decimal (দশমিক)</option>
+      <option value="2">Binary (বাইনারি)</option>
+      <option value="8">Octal (অক্টাল)</option>
+      <option value="16">Hexadecimal (হেক্স)</option>
+    </select>
+  </div>
+  <div class="calc-result" id="cResult">সংখ্যা ও পদ্ধতি বেছে নিন...</div>
+</div>
+<div class="ch">🔃 Complement ক্যালকুলেটর</div>
+<div class="calc-box">
+  <div class="calc-row">
+    <input class="calc-input" id="compIn" type="text" placeholder="Binary সংখ্যা (শুধু 0,1)..." style="width:240px">
+    <button class="calc-btn" onclick="doComplement()">Complement বের করো</button>
+  </div>
+  <div class="calc-result" id="compOut">বাইনারি সংখ্যা দিন...</div>
+</div>
+<div class="ch">➕ বাইনারি যোগ ক্যালকুলেটর</div>
+<div class="calc-box">
+  <div class="calc-row">
+    <input class="calc-input" id="addA" type="text" placeholder="প্রথম বাইনারি...">
+    <span style="color:var(--cyan);font-size:1.8rem;padding:0 4px">+</span>
+    <input class="calc-input" id="addB" type="text" placeholder="দ্বিতীয় বাইনারি...">
+    <button class="calc-btn" onclick="doBinaryAdd()">যোগ করো</button>
+  </div>
+  <div class="calc-result" id="addOut">দুটি বাইনারি সংখ্যা দিন...</div>
+</div>
+</div>
+
+</main>
+</div>
+
+<script>
+const SECS = [
+  {k:'intro',     i:'🏠', l:'ভূমিকা'},
+  {k:'analog',    i:'📡', l:'Analog/Digital (৩.১)'},
+  {k:'decimal',   i:'🔟', l:'দশমিক পদ্ধতি (৩.২)'},
+  {k:'binary',    i:'💻', l:'বাইনারি পদ্ধতি (৩.২)'},
+  {k:'octal',     i:'8️⃣', l:'অক্টাল পদ্ধতি (৩.২)'},
+  {k:'hex',       i:'🔡', l:'হেক্সাডেসিমেল (৩.২)'},
+  {k:'convert',   i:'🔄', l:'রূপান্তর গাইড'},
+  {k:'arithmetic',i:'➕', l:'গাণিতিক ক্রিয়া (৩.৩)'},
+  {k:'complement',i:'🔃', l:'পরিপূরক (৩.৩)'},
+  {k:'codes',     i:'🔑', l:'কোড সিস্টেম (৩.৪)'},
+  {k:'boolean',   i:'⚡', l:'বুলিয়ান (৩.৫)'},
+  {k:'gates',     i:'🔧', l:'লজিক গেইট (৩.৬)'},
+  {k:'universal', i:'🌐', l:'সার্বজনীন গেইট (৩.৭)'},
+  {k:'circuits',  i:'🔌', l:'ডিজিটাল সার্কিট (৩.৮)'},
+  {k:'mcq',       i:'📝', l:'MCQ প্র্যাকটিস'},
+  {k:'cq',        i:'✏️', l:'সৃজনশীল প্রশ্ন'},
+  {k:'calc',      i:'🧮', l:'ইন্টারেক্টিভ ক্যালকুলেটর'},
+];
+
+const MCQS = [
+  {q:"বাইনারি সংখ্যা পদ্ধতির ভিত্তি কত?", opts:["2","8","10","16"], ans:0, exp:"বাইনারির base = 2। শুধু 0 ও 1 ব্যবহার হয়।"},
+  {q:"(1010)₂ কে দশমিকে রূপান্তর করলে পাওয়া যায়—", opts:["8","10","12","14"], ans:1, exp:"1×8+0×4+1×2+0×1 = 8+2 = 10"},
+  {q:"(FF)₁₆ এর দশমিক মান কত?", opts:["255","256","254","128"], ans:0, exp:"F=15। 15×16+15 = 240+15 = 255"},
+  {q:"BCD কোড কত বিটের?", opts:["2","4","8","16"], ans:1, exp:"BCD = 4 bit, weighted 8-4-2-1 কোড।"},
+  {q:"ASCII কোড কত বিটের?", opts:["4","6","7","8"], ans:2, exp:"ASCII = 7 bit → 128টি character।"},
+  {q:"EBCDIC কোড কত বিটের?", opts:["4","6","7","8"], ans:3, exp:"EBCDIC = 8 bit → 256টি character। IBM উদ্ভাবিত।"},
+  {q:"Unicode (UTF-16) কত বিটের?", opts:["8","12","16","32"], ans:2, exp:"Unicode = 16 bit → 65,536টি character।"},
+  {q:"(1011)₂ + (0101)₂ = ?", opts:["10000","10010","10100","11000"], ans:0, exp:"1011+0101 = 10000 (বাইনারি) = 16 দশমিক"},
+  {q:"(A3)₁₆ কে বাইনারিতে রূপান্তর করলে হয়—", opts:["10000011","10100011","10110011","11000011"], ans:1, exp:"A=1010, 3=0011 → 10100011"},
+  {q:"NAND গেইটকে সার্বজনীন গেইট বলার কারণ কী?", opts:["দামে সস্তা","শুধু NAND দিয়ে AND, OR, NOT তৈরি সম্ভব","সব জায়গায় ব্যবহৃত হয়","শক্তি সাশ্রয়ী"], ans:1, exp:"শুধু NAND দিয়ে যেকোনো গেইট তৈরি করা যায় বলে Universal Gate।"},
+  {q:"De Morgan's প্রথম উপপাদ্য কোনটি?", opts:["(AB)'=A'+B'","(A+B)'=A'·B'","(A+B)'=A'+B'","(AB)'=A'·B'"], ans:1, exp:"(A+B)' = A'·B' — De Morgan's প্রথম উপপাদ্য।"},
+  {q:"XOR গেইটে A=1, B=1 হলে আউটপুট কত?", opts:["0","1","A","B"], ans:0, exp:"XOR: একই input হলে output=0। 1⊕1=0।"},
+  {q:"(10110101)₂ কে হেক্সে রূপান্তর করলে হয়—", opts:["A5","B4","B5","A4"], ans:2, exp:"1011=B, 0101=5 → B5"},
+  {q:"1 nibble = কত bit?", opts:["2","4","8","16"], ans:1, exp:"1 nibble = 4 bits। 1 hex digit = 1 nibble।"},
+  {q:"Half Adder-এ কতটি গেইট লাগে?", opts:["1","2","3","4"], ans:1, exp:"Half Adder = 1 XOR (Sum) + 1 AND (Carry) = ২টি গেইট।"},
+  {q:"(275)₈ এর দশমিক মান কত?", opts:["181","189","185","191"], ans:1, exp:"2×64+7×8+5×1 = 128+56+5 = 189"},
+  {q:"বাংলা লেখার জন্য কোন কোড ব্যবহার হয়?", opts:["BCD","ASCII","EBCDIC","Unicode"], ans:3, exp:"বাংলা ভাষার জন্য Unicode ব্যবহার করা হয়।"},
+  {q:"(101101)₂ এর অক্টাল মান কত?", opts:["45","55","65","35"], ans:1, exp:"101|101 → 5,5 → (55)₈"},
+  {q:"Full Adder-এ ইনপুটের সংখ্যা কতটি?", opts:["2","3","4","5"], ans:1, exp:"Full Adder-এ ৩টি ইনপুট: A, B এবং Carry-in (Cin)।"},
+  {q:"বাইনারিতে 1+1 = ?", opts:["2","10","11","1"], ans:1, exp:"বাইনারিতে 1+1 = 10 (sum=0, carry=1)।"},
+  {q:"OR গেইটে A=0, B=0 হলে আউটপুট কত?", opts:["0","1","A","B"], ans:0, exp:"OR গেইটে শুধু সব ইনপুট 0 হলেই আউটপুট 0।"},
+  {q:"NOT গেইটের ইনপুটের সংখ্যা কতটি?", opts:["1","2","3","4"], ans:0, exp:"NOT গেইট একটি মাত্র ইনপুট নেয় এবং তার বিপরীত আউটপুট দেয়।"},
+  {q:"Analog সংকেতের বৈশিষ্ট্য কোনটি?", opts:["Discrete","Continuous","শুধু 0 ও 1","আয়তাকার তরঙ্গ"], ans:1, exp:"Analog সংকেত Continuous (অবিচ্ছিন্ন) — যেকোনো মান ধারণ করতে পারে।"},
+  {q:"(10110100)₂-এর 1's complement কোনটি?", opts:["01001011","01001100","10110100","01001010"], ans:0, exp:"প্রতিটি 0→1 এবং 1→0 করলে: 01001011"},
+  {q:"(25)₁₀ কে বাইনারিতে রূপান্তর করলে হয়—", opts:["10101","11001","11011","10111"], ans:1, exp:"25÷2=12r1, 12÷2=6r0, 6÷2=3r0, 3÷2=1r1, 1÷2=0r1 → নিচ থেকে: 11001"},
+];
+
+function buildSidebar() {
+  const c = document.getElementById('snav');
+  SECS.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'sbtn'; b.dataset.key = s.k;
+    b.innerHTML = '<span>' + s.i + '</span><span>' + s.l + '</span>';
+    b.onclick = function() { go(s.k, b); };
+    if (s.k === 'intro') b.classList.add('active');
+    c.appendChild(b);
+  });
+}
+
+function go(key, clickedBtn) {
+  document.querySelectorAll('.sec').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tnbtn, .sbtn').forEach(b => b.classList.remove('active'));
+  var target = document.getElementById('s-' + key);
+  if (target) { target.classList.add('active'); window.scrollTo({top: 0, behavior: 'smooth'}); }
+  if (clickedBtn) clickedBtn.classList.add('active');
+  document.querySelectorAll('[data-key="' + key + '"]').forEach(b => b.classList.add('active'));
+}
+
+function buildMCQ() {
+  var c = document.getElementById('mcq-container');
+  MCQS.forEach(function(q, qi) {
+    var div = document.createElement('div');
+    div.className = 'mcq-box';
+    var opts = q.opts.map(function(o, i) {
+      return '<button class="mcq-opt" onclick="checkMCQ(this,' + qi + ',' + i + ')">' + ['ক','খ','গ','ঘ'][i] + '. ' + o + '</button>';
+    }).join('');
+    div.innerHTML = '<div class="mcq-q">' + (qi+1) + '. ' + q.q + '</div><div class="mcq-opts">' + opts + '</div><div class="mcq-feedback" id="fb' + qi + '"></div>';
+    c.appendChild(div);
+  });
+}
+
+function checkMCQ(btn, qi, chosen) {
+  var box = btn.closest('.mcq-box');
+  var btns = box.querySelectorAll('.mcq-opt');
+  btns.forEach(function(b) { b.disabled = true; });
+  var q = MCQS[qi];
+  btns[chosen].classList.add(chosen === q.ans ? 'correct' : 'wrong');
+  if (chosen !== q.ans) btns[q.ans].classList.add('correct');
+  var fb = document.getElementById('fb' + qi);
+  fb.style.display = 'block';
+  fb.style.padding = '10px 14px';
+  fb.style.borderRadius = '8px';
+  fb.style.fontSize = '13px';
+  fb.style.lineHeight = '1.7';
+  if (chosen === q.ans) {
+    fb.style.background = 'rgba(0,255,153,0.08)';
+    fb.style.border = '1px solid rgba(0,255,153,0.3)';
+    fb.style.color = '#77ddaa';
+    fb.innerHTML = '&#10003; সঠিক উত্তর! &#128077; &nbsp;' + q.exp;
+  } else {
+    fb.style.background = 'rgba(255,85,85,0.08)';
+    fb.style.border = '1px solid rgba(255,85,85,0.3)';
+    fb.style.color = '#ff9999';
+    fb.innerHTML = '&#10007; ভুল হয়েছে। সঠিক: <strong>' + ['ক','খ','গ','ঘ'][q.ans] + '. ' + q.opts[q.ans] + '</strong><br>&#128161; ' + q.exp;
+  }
+}
+
+function doConvert() {
+  var val = document.getElementById('cInput').value.trim().toUpperCase();
+  var base = parseInt(document.getElementById('cFrom').value);
+  var res = document.getElementById('cResult');
+  if (!val) { res.textContent = 'সংখ্যা দিন...'; return; }
+  var parts = val.split('.');
+  var intPart = parts[0];
+  var fracPart = parts[1] || '';
+  var validMap = {2:'01', 8:'01234567', 10:'0123456789', 16:'0123456789ABCDEF'};
+  var allChars = (intPart + fracPart).split('');
+  var valid = allChars.every(function(c) { return validMap[base].indexOf(c) >= 0; });
+  if (!valid || !intPart) { res.textContent = 'ভুল সংখ্যা! ঐ পদ্ধতির বৈধ অঙ্ক ব্যবহার করুন।'; return; }
+  var decInt = parseInt(intPart, base);
+  var decFrac = 0;
+  if (fracPart) {
+    for (var i = 0; i < fracPart.length; i++) {
+      decFrac += parseInt(fracPart[i], base) / Math.pow(base, i + 1);
+    }
+  }
+  function toBin(n) { if(n===0) return '0'; var r=''; while(n>0){r=(n%2)+r;n=Math.floor(n/2);} return r; }
+  function fracConv(f, base2, digits) {
+    if (!f) return '';
+    var r = '.';
+    for (var j = 0; j < digits; j++) {
+      f *= base2;
+      var d = Math.floor(f);
+      r += d < 10 ? d : 'ABCDEF'[d - 10];
+      f -= d;
+      if (f === 0) break;
+    }
+    return r === '.' ? '' : r;
+  }
+  var binStr = toBin(decInt) + fracConv(decFrac, 2, 8);
+  var octStr = decInt.toString(8) + fracConv(decFrac, 8, 6);
+  var hexStr = decInt.toString(16).toUpperCase() + fracConv(decFrac, 16, 6);
+  var decStr = fracPart ? (decInt + decFrac).toFixed(8).replace(/\.?0+$/, '') : '' + decInt;
+  res.textContent = '✅ রূপান্তর সম্পন্ন:\n\nDecimal (Base 10): (' + decStr + ')₁₀\nBinary  (Base 2) : (' + binStr + ')₂\nOctal   (Base 8) : (' + octStr + ')₈\nHex     (Base 16): (' + hexStr + ')₁₆';
+}
+
+function doComplement() {
+  var val = document.getElementById('compIn').value.trim();
+  var res = document.getElementById('compOut');
+  if (!val || !/^[01]+$/.test(val)) { res.textContent = 'শুধু 0 ও 1 দিয়ে বাইনারি সংখ্যা দিন।'; return; }
+  var ones = val.split('').map(function(b) { return b === '0' ? '1' : '0'; }).join('');
+  var arr = ones.split('').map(Number);
+  var carry = 1;
+  for (var i = arr.length - 1; i >= 0; i--) {
+    var s = arr[i] + carry;
+    arr[i] = s % 2;
+    carry = Math.floor(s / 2);
+  }
+  var twos = (carry ? '1' : '') + arr.join('');
+  res.textContent = 'মূল সংখ্যা    : ' + val + '  = (' + parseInt(val, 2) + ')₁₀\n' +
+    "1's complement : " + ones + '\n' +
+    "2's complement : " + twos + '  = (-' + parseInt(val, 2) + ')₁₀\n\n' +
+    "💡 2's complement মানে ঋণাত্মক মান: -" + parseInt(val, 2);
+}
+
+function doBinaryAdd() {
+  var a = document.getElementById('addA').value.trim();
+  var b = document.getElementById('addB').value.trim();
+  var res = document.getElementById('addOut');
+  if (!a || !b || !/^[01]+$/.test(a) || !/^[01]+$/.test(b)) {
+    res.textContent = 'দুটি বৈধ বাইনারি সংখ্যা দিন (শুধু 0 ও 1)।'; return;
+  }
+  var dA = parseInt(a, 2), dB = parseInt(b, 2);
+  var dSum = dA + dB;
+  var binSum = dSum.toString(2);
+  var w = Math.max(a.length, b.length) + 1;
+  res.textContent = '  ' + a.padStart(w, '0') + '  = (' + dA + ')₁₀\n' +
+    '+ ' + b.padStart(w, '0') + '  = (' + dB + ')₁₀\n' +
+    '  ' + '─'.repeat(w + 2) + '\n' +
+    '= ' + binSum.padStart(w, '0') + '  = (' + dSum + ')₁₀\n\n' +
+    '✅ যাচাই: ' + dA + ' + ' + dB + ' = ' + dSum + ' ✓';
+}
+
+function spawnP() {
+  var p = document.createElement('div');
+  p.className = 'particle';
+  var c = ['#00f0ff','#4488ff','#cc55ff','#00ff99','#ffaa33'];
+  p.style.cssText = 'left:' + (Math.random()*100) + 'vw;animation-duration:' + (8+Math.random()*12) + 's;animation-delay:' + (Math.random()*3) + 's;background:' + c[Math.floor(Math.random()*c.length)];
+  document.getElementById('pts').appendChild(p);
+  setTimeout(function() { p.remove(); }, 24000);
+}
+
+buildSidebar();
+buildMCQ();
+setInterval(spawnP, 1000);
+</script>
+</body>
+</html>
