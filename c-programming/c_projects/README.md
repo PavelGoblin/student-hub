@@ -1,5 +1,7 @@
 # C-Projects
 
+📚 **Part of [Student Hub](https://github.com/PavelGoblin/student-hub)** | 📁 Code only (no HTML preview)
+
  
 
 ## 10. Kaun Banega Corerepati

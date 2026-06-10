@@ -4,6 +4,8 @@
 
 ## Live Demo
 
+📚 **Part of [Student Hub](https://github.com/PavelGoblin/student-hub)** | [▶ Live Preview](https://html-preview.github.io/?url=https://github.com/PavelGoblin/student-hub/blob/main/ict-chapters/ict-digital-devices/index.html)
+
 🔗 **https://pavelgoblin.github.io/ict-digital-devices/**
 
 ⚡ লজিক গেইট সিমুলেটর:https://pavelgoblin.github.io/ict-digital-devices/simulator.html
