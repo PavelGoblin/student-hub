@@ -38,7 +38,7 @@ All learning resources in one place. Organized by subject for easy access.
 
 | Folder | Description | Live Preview |
 |--------|-------------|--------------|
-| [organic-chemistry](./organic-chemistry/) | জৈব রসায়ন — সম্পূর্ণ সহজ নোট (HSC) | [▶ View](https://html-preview.github.io/?url=https://github.com/PavelGoblin/student-hub/blob/main/organic-chemistry/index.html) |
+| [organic-chemistry](./organic-chemistry/) | জৈব রসায়ন — সম্পূর্ণ সহজ নোট (HSC) | [▶ Live](https://pavelgoblin.github.io/student-hub/organic-chemistry/) · [Preview](https://html-preview.github.io/?url=https://github.com/PavelGoblin/student-hub/blob/main/organic-chemistry/index.html) |
 
 ## 📘 ICT Chapters (HSC)
 
