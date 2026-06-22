@@ -34,6 +34,12 @@ All learning resources in one place. Organized by subject for easy access.
 |--------|-------------|--------------|
 | [html_css](./web-development/html_css/) | HTML & CSS fundamentals | [▶ View](https://html-preview.github.io/?url=https://github.com/PavelGoblin/student-hub/blob/main/web-development/html_css/index.html) |
 
+## 🧪 Organic Chemistry
+
+| Folder | Description | Live Preview |
+|--------|-------------|--------------|
+| [organic-chemistry](./organic-chemistry/) | জৈব রসায়ন — সম্পূর্ণ সহজ নোট (HSC) | [▶ View](https://html-preview.github.io/?url=https://github.com/PavelGoblin/student-hub/blob/main/organic-chemistry/index.html) |
+
 ## 📘 ICT Chapters (HSC)
 
 | Folder | Description | Live Preview |

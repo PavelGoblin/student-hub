@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>জৈব রসায়ন — সম্পূর্ণ সহজ নোট</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#1a56db;--primary-light:#dbeafe;--primary-dark:#1e40af;
+  --primary-glow:rgba(26,86,219,0.15);
+  --accent:#059669;--accent-light:#d1fae5;--accent-dark:#047857;
+  --accent-glow:rgba(5,150,105,0.15);
+  --orange:#d97706;--orange-light:#fef3c7;
+  --red:#dc2626;--red-light:#fee2e2;
+  --purple:#7c3aed;--purple-light:#ede9fe;
+  --pink:#db2777;
+  --bg:#f0f4f8;--bg-gradient:linear-gradient(135deg,#f0f4f8 0%,#e8ecf4 50%,#f4f0f8 100%);
+  --surface:rgba(255,255,255,0.85);
+  --surface-border:rgba(255,255,255,0.5);
+  --card-bg:rgba(255,255,255,0.75);
+  --card-border:rgba(226,232,240,0.6);
+  --text:#0f172a;--text-secondary:#475569;--text-tertiary:#94a3b8;
+  --shadow-sm:0 1px 2px rgba(0,0,0,0.04);
+  --shadow:0 4px 16px rgba(0,0,0,0.06),0 1px 3px rgba(0,0,0,0.04);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.08),0 4px 12px rgba(0,0,0,0.04);
+  --shadow-glow:0 8px 32px rgba(26,86,219,0.12);
+  --radius:16px;--radius-sm:10px;--radius-xs:6px;
+  --sidebar-w:280px;--header-h:68px;
+  --font-bn:'Noto Sans Bengali',system-ui,sans-serif;
+  --font-en:'Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','Courier New',monospace;
+  --transition:0.35s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme=dark]{
+  --bg:#0b1121;--bg-gradient:linear-gradient(135deg,#0b1121 0%,#111827 50%,#0f0b1a 100%);
+  --surface:rgba(30,41,59,0.85);
+  --surface-border:rgba(51,65,85,0.5);
+  --card-bg:rgba(30,41,59,0.7);
+  --card-border:rgba(51,65,85,0.4);
+  --text:#e2e8f0;--text-secondary:#94a3b8;--text-tertiary:#64748b;
+  --shadow-sm:0 1px 2px rgba(0,0,0,0.2);
+  --shadow:0 4px 16px rgba(0,0,0,0.3),0 1px 3px rgba(0,0,0,0.2);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.4),0 4px 12px rgba(0,0,0,0.2);
+  --primary:#60a5fa;--primary-light:#1e3a5f;--primary-glow:rgba(96,165,250,0.12);
+  --accent:#34d399;--accent-light:#064e3b;--accent-glow:rgba(52,211,153,0.12);
+  --orange:#fbbf24;--orange-light:#451a03;
+  --red:#f87171;--red-light:#450a0a;
+  --purple:#a78bfa;--purple-light:#2e1065;--pink:#f472b6;
+}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
+body{
+  font-family:var(--font-bn);
+  background:var(--bg-gradient);color:var(--text);
+  line-height:1.85;font-size:16px;min-height:100vh;
+  transition:background var(--transition),color var(--transition);
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 80% 50% at 50% -20%,var(--primary-glow),transparent),
+             radial-gradient(ellipse 60% 40% at 20% 80%,var(--accent-glow),transparent);
+  pointer-events:none;z-index:-1;
+}
+
+/* ===== HEADER ===== */
+.header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--header-h);
+  background:var(--surface);backdrop-filter:blur(20px) saturate(1.5);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);
+  border-bottom:1px solid var(--surface-border);
+  display:flex;align-items:center;padding:0 24px;
+  transition:background var(--transition),border-color var(--transition);
+}
+.header-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.header-brand-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--primary),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;box-shadow:0 2px 8px var(--primary-glow);
+}
+.header-brand-text{
+  font-size:17px;font-weight:700;
+  background:linear-gradient(135deg,var(--primary),var(--purple));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;white-space:nowrap;
+}
+.menu-btn{
+  display:none;background:none;border:none;cursor:pointer;
+  width:40px;height:40px;border-radius:var(--radius-xs);
+  align-items:center;justify-content:center;
+  font-size:20px;color:var(--text);margin-left:-4px;
+  transition:background 0.2s;
+}
+.menu-btn:hover{background:var(--surface-border)}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.search-box{position:relative;width:260px}
+.search-box input{
+  width:100%;padding:8px 36px 8px 14px;
+  border:1px solid var(--surface-border);border-radius:20px;
+  font-family:var(--font-bn);font-size:13px;
+  background:var(--card-bg);outline:none;color:var(--text);
+  transition:all 0.25s;
+}
+.search-box input:focus{
+  border-color:var(--primary);background:var(--surface);
+  box-shadow:0 0 0 3px var(--primary-glow);
+}
+.search-box input::placeholder{color:var(--text-tertiary)}
+.search-box .icon{
+  position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  color:var(--text-tertiary);font-size:14px;pointer-events:none;
+}
+
+/* Theme Toggle */
+.theme-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--surface-border);
+  background:var(--card-bg);cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text);transition:all 0.25s;flex-shrink:0;
+}
+.theme-btn:hover{border-color:var(--primary);background:var(--primary-light)}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  position:fixed;top:var(--header-h);left:0;bottom:0;
+  width:var(--sidebar-w);
+  background:var(--surface);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-right:1px solid var(--surface-border);
+  overflow-y:auto;z-index:900;padding:20px 0;
+  transition:transform 0.35s cubic-bezier(0.4,0,0.2,1),background var(--transition);
+}
+.sidebar::-webkit-scrollbar{width:3px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--surface-border);border-radius:4px}
+.sidebar-title{
+  padding:4px 20px 14px;font-size:12px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1px;color:var(--text-tertiary);
+}
+.sidebar-link{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 20px 9px 24px;font-size:14px;font-weight:500;
+  color:var(--text-secondary);text-decoration:none;
+  border-left:3px solid transparent;
+  transition:all 0.2s;position:relative;
+}
+.sidebar-link:hover{color:var(--text);background:var(--card-bg)}
+.sidebar-link.active{
+  color:var(--primary);background:var(--primary-light);
+  border-left-color:var(--primary);
+}
+.sidebar-link.part{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;
+  color:var(--primary);padding-top:16px;padding-bottom:10px;
+  border-left-color:transparent !important;cursor:default;
+}
+.sidebar-link.part:hover{background:none;color:var(--primary)}
+
+/* ===== PROGRESS BAR ===== */
+.progress-wrap{
+  position:fixed;top:var(--header-h);left:0;right:0;z-index:899;height:3px;
+}
+.progress-bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--primary),var(--purple),var(--accent));
+  transition:width 0.15s linear;
+}
+
+/* ===== MAIN ===== */
+.main{
+  margin-left:var(--sidebar-w);margin-top:var(--header-h);
+  padding:40px 48px 60px;max-width:940px;
+  transition:margin var(--transition);
+}
+
+/* ===== HERO ===== */
+.hero{
+  text-align:center;padding:48px 32px 40px;margin-bottom:32px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,var(--primary-glow),transparent 70%),
+             radial-gradient(ellipse at 80% 100%,var(--accent-glow),transparent 50%);
+  pointer-events:none;
+}
+.hero-icon{font-size:56px;display:block;margin-bottom:8px;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero h1{
+  font-size:34px;font-weight:800;line-height:1.3;margin-bottom:8px;
+  background:linear-gradient(135deg,var(--primary),var(--purple),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero p{font-size:16px;color:var(--text-secondary);max-width:480px;margin:0 auto}
+.hero-stats{
+  display:flex;justify-content:center;gap:24px;margin-top:20px;flex-wrap:wrap;
+}
+.hero-stat{
+  background:var(--card-bg);border:1px solid var(--surface-border);
+  border-radius:var(--radius-sm);padding:10px 18px;
+  font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:6px;
+}
+
+/* ===== CARDS ===== */
+.card{
+  background:var(--card-bg);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:28px 32px;margin-bottom:24px;
+  border:1px solid var(--card-border);
+  transition:all var(--transition);
+  position:relative;overflow:hidden;
+}
+.card:hover{box-shadow:var(--shadow-lg);border-color:var(--surface-border)}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--primary),var(--purple));
+  opacity:0;transition:opacity var(--transition);
+}
+.card:hover::before{opacity:1}
+
+/* ===== ANIMATIONS ===== */
+.fade-up{opacity:0;transform:translateY(24px);transition:all 0.6s cubic-bezier(0.16,1,0.3,1)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ===== TYPOGRAPHY ===== */
+h2{
+  font-size:25px;font-weight:700;
+  display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  position:relative;
+}
+h2 .emoji{font-size:26px;flex-shrink:0}
+h2 .badge-cht{
+  font-size:12px;font-weight:600;padding:3px 14px;border-radius:20px;
+  margin-left:auto;white-space:nowrap;
+}
+.badge-cht.ali{background:var(--primary-light);color:var(--primary)}
+.badge-cht.aro{background:var(--purple-light);color:var(--purple)}
+.badge-cht.rev{background:var(--accent-light);color:var(--accent-dark)}
+h3{
+  font-size:19px;font-weight:600;margin-bottom:10px;margin-top:4px;
+  color:var(--text);
+}
+h4{font-size:16px;font-weight:600;color:var(--primary-dark);margin-bottom:8px;margin-top:14px}
+[data-theme=dark] h4{color:var(--primary)}
+p{margin-bottom:10px;color:var(--text-secondary);line-height:1.8}
+ul,ol{margin:6px 0 10px 20px}
+li{margin-bottom:5px;color:var(--text-secondary)}
+
+/* ===== REACTION BOX ===== */
+.reaction{
+  background:linear-gradient(135deg,rgba(240,253,244,0.6),rgba(236,253,245,0.4));
+  border:1px solid rgba(167,243,208,0.5);
+  border-left:4px solid var(--accent);
+  border-radius:var(--radius-sm);
+  padding:14px 18px;margin:10px 0;
+  font-family:var(--font-mono);font-size:14px;line-height:1.7;
+  overflow-x:auto;white-space:nowrap;direction:ltr;
+  position:relative;transition:all 0.2s;
+}
+.reaction:hover{border-color:rgba(167,243,208,0.8)}
+.reaction.ali{
+  background:linear-gradient(135deg,rgba(219,234,254,0.5),rgba(239,246,255,0.3));
+  border-color:rgba(147,197,253,0.5);border-left-color:var(--primary);
+}
+.reaction.ali:hover{border-color:rgba(147,197,253,0.8)}
+.reaction.aro{
+  background:linear-gradient(135deg,rgba(243,232,255,0.5),rgba(250,245,255,0.3));
+  border-color:rgba(216,180,254,0.5);border-left-color:var(--purple);
+}
+.reaction.aro:hover{border-color:rgba(216,180,254,0.8)}
+.reaction .label{
+  font-family:var(--font-bn);font-size:12px;
+  color:var(--text-secondary);display:block;margin-top:5px;white-space:normal;
+}
+.reaction-copy{
+  position:absolute;top:6px;right:6px;
+  width:28px;height:28px;border-radius:6px;border:none;
+  background:rgba(255,255,255,0.5);cursor:pointer;
+  font-size:13px;color:var(--text-tertiary);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:all 0.2s;
+}
+.reaction:hover .reaction-copy{opacity:1}
+.reaction-copy:hover{background:var(--surface);color:var(--text)}
+
+/* ===== INFO BOXES ===== */
+.info-box{
+  border-radius:var(--radius-sm);padding:14px 18px;margin:10px 0;
+  display:flex;gap:10px;align-items:flex-start;
+  border:1px solid transparent;
+}
+.info-box.tip{background:var(--accent-light);border-color:rgba(110,231,183,0.5);color:var(--accent-dark)}
+.info-box.warn{background:var(--orange-light);border-color:rgba(252,211,77,0.5);color:var(--orange)}
+.info-box.danger{background:var(--red-light);border-color:rgba(252,165,165,0.5);color:var(--red)}
+.info-box.info{background:var(--primary-light);border-color:rgba(147,197,253,0.5);color:var(--primary-dark)}
+[data-theme=dark] .info-box.tip{color:var(--accent)}
+[data-theme=dark] .info-box.info{color:var(--primary)}
+[data-theme=dark] .info-box.danger{color:var(--red)}
+[data-theme=dark] .info-box.warn{color:var(--orange)}
+.info-box .icon{font-size:18px;flex-shrink:0;margin-top:1px}
+
+/* ===== TABLES ===== */
+.table-wrap{overflow-x:auto;margin:10px 0;border-radius:var(--radius-sm)}
+table{
+  width:100%;border-collapse:collapse;font-size:14px;
+  border-radius:var(--radius-sm);overflow:hidden;
+}
+thead{background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
+[data-theme=dark] thead{background:linear-gradient(135deg,#1e3a5f,#1e40af)}
+th{padding:10px 14px;text-align:left;font-weight:600;font-size:13px;color:#fff}
+td{padding:9px 14px;border-bottom:1px solid var(--card-border);color:var(--text-secondary)}
+tbody tr{transition:background 0.15s}
+tbody tr:hover{background:var(--card-bg)}
+tbody tr:last-child td{border-bottom:none}
+.compare-table td,.compare-table th{padding:7px 10px;font-size:13px}
+
+/* ===== GRID ===== */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid-2{grid-template-columns:1fr}}
+
+/* ===== COMPARE CARD ===== */
+.compare-card{border:1px solid var(--card-border);border-radius:var(--radius-sm);overflow:hidden;transition:all 0.2s}
+.compare-card:hover{box-shadow:var(--shadow)}
+.compare-card-header{padding:10px 14px;font-weight:700;font-size:14px;text-align:center}
+[data-theme=dark] .compare-card-header.c1{background:#1e3a5f;color:var(--primary)}
+[data-theme=dark] .compare-card-header.c2{background:#064e3b;color:var(--accent)}
+[data-theme=dark] .compare-card-header.c3{background:#451a03;color:var(--orange)}
+.compare-card-body{padding:12px 14px;font-size:14px;color:var(--text-secondary);line-height:1.7}
+
+/* ===== MNEMONIC ===== */
+.mnemonic{
+  background:linear-gradient(135deg,rgba(255,247,237,0.6),rgba(255,251,235,0.4));
+  border:1px solid rgba(252,211,77,0.4);
+  border-radius:var(--radius-sm);
+  padding:12px 16px;margin:8px 0;
+  font-size:14px;line-height:1.8;color:var(--text-secondary);
+}
+[data-theme=dark] .mnemonic{background:linear-gradient(135deg,rgba(69,26,3,0.4),rgba(69,50,3,0.3));border-color:rgba(252,211,77,0.2)}
+.mnemonic .m-label{font-weight:700;color:var(--orange);display:block;margin-bottom:2px}
+
+/* ===== PART DIVIDER ===== */
+.part-divider{
+  text-align:center;padding:48px 24px;margin:32px 0;
+  position:relative;
+}
+.part-divider::before,.part-divider::after{
+  content:'';position:absolute;left:20%;right:20%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--surface-border),transparent);
+}
+.part-divider::before{top:0}
+.part-divider::after{bottom:0}
+.part-divider .pd-icon{font-size:40px;display:block;margin-bottom:8px}
+.part-divider h2{
+  border:none;justify-content:center;font-size:28px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:6px;
+}
+.part-divider p{color:var(--text-tertiary);font-size:15px;max-width:400px;margin:0 auto}
+
+/* ===== FOOTER ===== */
+.footer{
+  text-align:center;padding:40px 20px;margin-top:40px;
+  border-top:1px solid var(--card-border);
+  color:var(--text-tertiary);font-size:13px;line-height:2;
+}
+
+/* ===== SCROLL TOP ===== */
+.scroll-top{
+  position:fixed;bottom:28px;right:28px;z-index:800;
+  width:46px;height:46px;border-radius:50%;
+  background:var(--surface);color:var(--text);
+  border:1px solid var(--surface-border);cursor:pointer;
+  font-size:18px;box-shadow:var(--shadow-lg);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:translateY(20px);pointer-events:none;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.scroll-top.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.scroll-top:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* ===== SHIMMER EFFECT ===== */
+.shimmer{
+  position:relative;overflow:hidden;
+}
+.shimmer::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent);
+  transform:translateX(-100%);
+  animation:shimmer 3s infinite;
+  pointer-events:none;
+}
+@keyframes shimmer{100%{transform:translateX(100%)}}
+
+/* ===== SEARCH RESULTS ===== */
+.search-results{
+  position:absolute;top:calc(100% + 6px);left:0;right:0;
+  background:var(--surface);border:1px solid var(--surface-border);
+  border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);
+  backdrop-filter:blur(16px);
+  max-height:360px;overflow-y:auto;display:none;z-index:2000;
+}
+.search-results.active{display:block}
+.search-results::-webkit-scrollbar{width:3px}
+.search-results::-webkit-scrollbar-thumb{background:var(--surface-border);border-radius:4px}
+.search-result-item{
+  padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--card-border);
+  font-size:14px;transition:background 0.15s;
+}
+.search-result-item:last-child{border-bottom:none}
+.search-result-item:hover{background:var(--primary-light)}
+.search-result-item .stitle{font-weight:600;color:var(--text)}
+.search-result-item .sprev{font-size:12px;color:var(--text-secondary);margin-top:2px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .menu-btn{display:flex}
+  .main{margin-left:0;padding:24px 16px 40px}
+  .card{padding:20px 16px}
+  .search-box{width:160px}
+  .hero h1{font-size:26px}
+  .hero{padding:32px 16px 28px}
+  .hero-icon{font-size:42px}
+}
+@media(max-width:480px){
+  .header{padding:0 12px}
+  .header-brand-text{font-size:14px}
+  .search-box{width:120px}
+  .search-box input{font-size:12px;padding:6px 30px 6px 10px}
+  .hero h1{font-size:22px}
+  h2{font-size:20px}
+  .reaction{font-size:13px;padding:10px 12px}
+}
+
+/* ===== PRINT ===== */
+@media print{
+  .header,.sidebar,.scroll-top,.search-box,.progress-wrap,.theme-btn,.menu-btn,.reaction-copy{display:none!important}
+  .main{margin:0;padding:0}
+  .card{break-inside:avoid;box-shadow:none!important;border:1px solid #ccc;backdrop-filter:none}
+  .part-divider::before,.part-divider::after{display:none}
+  body{background:#fff}
+  .reaction{white-space:normal;word-break:break-all}
+}
+
+/* ===== UTILITY ===== */
+.text-right{text-align:right}
+</style>
+</head>
+<body data-theme="light">
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <button class="menu-btn" onclick="toggleSidebar()" aria-label="Toggle sidebar">☰</button>
+  <a class="header-brand" href="#">
+    <div class="header-brand-icon">🧪</div>
+    <div class="header-brand-text">জৈব রসায়ন নোট</div>
+  </a>
+  <div class="header-right">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="খুঁজুন... (Ctrl+K)" oninput="searchNotes(this.value)" onkeydown="if(event.key==='Escape'){this.blur();document.getElementById('searchResults').classList.remove('active')}" spellcheck="false">
+      <span class="icon">🔍</span>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+  </div>
+</header>
+
+<!-- ===== PROGRESS BAR ===== -->
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- ===== SIDEBAR ===== -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-title">📖 সূচিপত্র</div>
+  <div id="tocLinks"></div>
+</nav>
+
+<!-- ===== SCROLL TOP ===== -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+<!-- ===== MAIN ===== -->
+<main class="main" id="mainContent">
+
+<!-- HERO -->
+<section class="hero fade-up visible">
+  <span class="hero-icon">🧪</span>
+  <h1>জৈব রসায়ন<br>সম্পূর্ণ সহজ নোট</h1>
+  <p>পরীক্ষার প্রস্তুতির জন্য সম্পূর্ণ গাইড — সব বিক্রিয়া, মেকানিজম ও মনে রাখার কৌশল একসাথে</p>
+  <div class="hero-stats">
+    <span class="hero-stat">📘 ১৪টি অধ্যায়</span>
+    <span class="hero-stat">⚗️ ১৩টি বিক্রিয়া</span>
+    <span class="hero-stat">🧠 ১১টি ম্নেমোনিক</span>
+    <span class="hero-stat">🎯 ৬ ধরনের প্রশ্ন</span>
+  </div>
+</section>
+
+<!-- ===== PART 1 ===== -->
+<section id="part1" class="fade-up">
+  <div class="part-divider">
+    <span class="pd-icon">🔬</span>
+    <h2>✅ ভাগ ১: এলিফেটিক যৌগ</h2>
+    <p>সরল শৃঙ্খল ও শাখাযুক্ত যৌগ — কার্বনের মৌলিক রসায়ন</p>
+  </div>
+</section>
+
+<!-- Chapter 1 -->
+<section id="ch1" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">🔥</span> অ্যালকাইন কী জিনিস?<span class="badge-cht ali">অধ্যায় ১</span></h2>
+
+    <h3>সহজ ভাষায় বোঝো:</h3>
+    <p>কল্পনা করো কার্বন পরমাণু একটা হাত মেলানোর খেলা খেলছে।</p>
+    <ul>
+      <li>এক হাত মেলালে = <strong>একক বন্ধন (C-C)</strong> → এটা <strong>অ্যালকেন</strong></li>
+      <li>দুই হাত মেলালে = <strong>দ্বিবন্ধন (C=C)</strong> → এটা <strong>অ্যালকিন</strong></li>
+      <li>তিন হাত মেলালে = <strong>ত্রিবন্ধন (C≡C)</strong> → এটা <strong>অ্যালকাইন</strong></li>
+    </ul>
+
+    <p><strong>অ্যালকাইনের সাধারণ সূত্র:</strong> CₙH₂ₙ₋₂</p>
+    <p>সবচেয়ে ছোট অ্যালকাইন = <strong>ইথাইন (C₂H₂)</strong> যাকে অ্যাসিটিলিনও বলে।</p>
+
+    <h4>ইথাইনের গঠন:</h4>
+    <div class="reaction">H — C ≡ C — H<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <p>মাঝখানে তিনটা বন্ধন আছে। এটাই ত্রিবন্ধন।</p>
+
+    <h3>🔥 বিক্রিয়া ১: ক্যালসিয়াম কার্বাইড + পানি → ইথাইন</h3>
+    <p><strong>সহজ ভাষায়:</strong> ক্যালসিয়াম কার্বাইড (CaC₂) একটা পাথরের মতো কঠিন পদার্থ। এটায় পানি ঢাললে গ্যাস বের হয় — সেটাই ইথাইন!</p>
+    <div class="reaction ali">CaC₂ + 2H₂O ────→ Ca(OH)₂ + HC≡CH ↑<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="info-box tip"><span class="icon">💡</span> <strong>মনে রাখার উপায়:</strong> CaC₂ মানে "পাথরে পানি দাও, গ্যাস পাও"</div>
+    <p><strong>ব্যবহার:</strong> ওয়েল্ডিং কাজে এই গ্যাস জ্বালানো হয়।</p>
+
+    <h3>🔥 বিক্রিয়া ২: ইথাইন থেকে বেনজিন (ট্রাইমারাইজেশন)</h3>
+    <p><strong>সহজ ভাষায়:</strong> তিনটা ইথাইন অণু একসাথে হাত ধরে ষড়ভুজ বলয় তৈরি করে — এটাই বেনজিন!</p>
+    <div class="reaction ali">3 HC≡CH ────(600°C, লোহার নল)──→ C₆H₆<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="info-box tip"><span class="icon">💡</span> <strong>মনে রাখার উপায়:</strong> ৩টা ইথাইন = ১টা বেনজিন (৩×২ = ৬ কার্বন)</div>
+  </div>
+</section>
+
+<!-- Chapter 2 -->
+<section id="ch2" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">⚗️</span> অ্যালকাইন-১ এর অম্লধর্মিতা<span class="badge-cht ali">অধ্যায় ২</span></h2>
+
+    <h3>সহজ ভাষায় বোঝো:</h3>
+    <p><strong>অম্লীয় মানে কী?</strong> যে পদার্থ H⁺ (প্রোটন) ছেড়ে দিতে পারে সে অম্লীয়।</p>
+    <p>এখন প্রশ্ন হলো — অ্যালকেন, অ্যালকিন, অ্যালকাইনের মধ্যে কে বেশি সহজে H⁺ ছাড়তে পারে?</p>
+    <p><strong>উত্তরের চাবিকাঠি: হাইব্রিডাইজেশন</strong></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>যৌগের ধরন</th><th>কার্বনের অবস্থা</th><th>s অরবিটালের ভাগ</th><th>ইলেকট্রন ধরার শক্তি</th></tr></thead>
+        <tbody>
+          <tr><td>অ্যালকেন (CH₄)</td><td>sp³</td><td>২৫%</td><td>কম</td></tr>
+          <tr><td>অ্যালকিন (C₂H₄)</td><td>sp²</td><td>৩৩%</td><td>মাঝারি</td></tr>
+          <tr><td>অ্যালকাইন (C₂H₂)</td><td>sp</td><td>৫০%</td><td>সবচেয়ে বেশি</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>সহজ ভাষায়:</strong> s অরবিটাল নিউক্লিয়াসের কাছে থাকে। যত বেশি s এর ভাগ, ইলেকট্রন তত শক্ত করে ধরে রাখে। তাই C-H বন্ধনের ইলেকট্রন কার্বনের দিকে টেনে নেয়, H আংশিকভাবে ধনাত্মক হয়ে যায় → সহজে H⁺ হিসেবে বের হয়।</p>
+
+    <h4>অম্লধর্মিতার ক্রম:</h4>
+    <div class="reaction ali">অ্যালকাইন-১ (HC≡CH) &gt; অ্যালকিন (H₂C=CH₂) &gt; অ্যালকেন (CH₃-CH₃)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+
+    <h3>কোনটা "অ্যালকাইন-১" আর কোনটা নয়?</h3>
+    <p><strong>টার্মিনাল অ্যালকাইন (অ্যালকাইন-১):</strong> ত্রিবন্ধন শেষ প্রান্তে থাকে এবং একটা H সরাসরি ত্রিবন্ধনে থাকে।</p>
+    <div class="reaction ali">H-C≡C-CH₃ (প্রোপাইন = টার্মিনাল ✓) &nbsp;&nbsp;|&nbsp;&nbsp; CH₃-C≡C-CH₃ (but-2-yne = ইন্টারনাল ✗)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <p>শুধু টার্মিনাল অ্যালকাইনই অম্লধর্মী, কারণ সেখানেই H সরাসরি sp কার্বনে আছে।</p>
+
+    <h3>🔥 বিক্রিয়া ৩: সিলভার নাইট্রেট দিয়ে শনাক্তকরণ</h3>
+    <div class="reaction ali">HC≡CH + 2[Ag(NH₃)₂]OH ────→ AgC≡CAg↓ + 4NH₃ + 2H₂O<span class="label">সাদা অধঃক্ষেপ ⬇️</span><button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">HC≡CH + 2Cu(NH₃)₂Cl ────→ CuC≡CCu↓ + 2NH₄Cl<span class="label">লাল-বাদামী অধঃক্ষেপ ⬇️</span><button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+
+    <div class="info-box tip"><span class="icon">💡</span> <strong>মনে রাখো:</strong> সাদা অধঃক্ষেপ = Ag লবণ, লাল-বাদামী অধঃক্ষেপ = Cu লবণ, অধঃক্ষেপ না হলে = টার্মিনাল অ্যালকাইন নেই</div>
+  </div>
+</section>
+
+<!-- Chapter 3 -->
+<section id="ch3" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">✂️</span> ওজোনলাইসিস<span class="badge-cht ali">অধ্যায় ৩</span></h2>
+
+    <h3>সহজ ভাষায় বোঝো:</h3>
+    <p>কল্পনা করো অ্যালকিনের দ্বিবন্ধন একটা দড়ি। ওজোন (O₃) হলো একটা কাঁচি। ওজোন দিয়ে ওই দড়ি কেটে দিলে দুই ভাগ হয়ে যায় — প্রতিটা ভাগে অক্সিজেন এসে যুক্ত হয়।</p>
+    <div class="info-box info"><span class="icon">📌</span> <strong>সাধারণ নিয়ম:</strong> দ্বিবন্ধন ভাঙো + প্রতিটা কার্বনে =O যোগ করো</div>
+
+    <h3>🔥 বিক্রিয়া ৪: ইথিলিনের ওজোনলাইসিস</h3>
+    <div class="reaction ali">CH₂=CH₂ ────(১. O₃, ২. Zn/H₂O)──→ 2HCHO<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+
+    <h3>🔥 বিক্রিয়া ৫: but-2-ene এর ওজোনলাইসিস</h3>
+    <div class="reaction ali">CH₃-CH=CH-CH₃ ────(১. O₃, ২. Zn/H₂O)──→ CH₃CHO + CH₃CHO<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+
+    <h3>🔥 বিক্রিয়া ৬: মিশ্র পণ্য (অ্যালডিহাইড + কিটোন)</h3>
+    <div class="reaction ali">CH₃-CH=C(CH₃)₂ ────(১. O₃, ২. Zn/H₂O)──→ CH₃CHO + (CH₃)₂C=O<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+
+    <h4>কীভাবে বুঝবে কোনটা অ্যালডিহাইড, কোনটা কিটোন?</h4>
+    <div class="info-box tip"><span class="icon">💡</span> যে কার্বনে H ছিল → সেখানে অ্যালডিহাইড (-CHO) তৈরি হয় | যে কার্বনে H ছিল না → সেখানে কিটোন (&gt;C=O) তৈরি হয়</div>
+  </div>
+</section>
+
+<!-- Chapter 4 -->
+<section id="ch4" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">🧪</span> কার্বনিল যৌগ - অ্যালডিহাইড ও কিটোন<span class="badge-cht ali">অধ্যায় ৪</span></h2>
+
+    <h3>সহজ ভাষায় বোঝো:</h3>
+    <p>দুটোতেই <strong>কার্বনিল গ্রুপ (C=O)</strong> আছে। পার্থক্য শুধু একটাতে H আছে, অন্যটাতে নেই।</p>
+    <div class="reaction ali">R—CHO (অ্যালডিহাইড) &nbsp;&nbsp;|&nbsp;&nbsp; R—CO—R' (কিটোন)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+
+    <h3>কে বেশি সক্রিয়?</h3>
+    <p><strong>অ্যালডিহাইড বেশি সক্রিয়।</strong> কারণ:</p>
+    <ol>
+      <li>অ্যালডিহাইডে কার্বনিল কার্বনে মাত্র <strong>একটা R গ্রুপ</strong> আছে — তাই নিউক্লিওফাইল সহজে ঢুকতে পারে।</li>
+      <li>কিটোনে <strong>দুটো R গ্রুপ</strong> কার্বনিল কার্বনকে ঢেকে রাখে (স্টেরিক বাধা)।</li>
+      <li>R গ্রুপ ইলেকট্রন দেয় → কিটোনে কার্বনিল C কম ধনাত্মক → নিউক্লিওফাইলের আকর্ষণ কম।</li>
+    </ol>
+
+    <h4>সক্রিয়তার ক্রম:</h4>
+    <div class="reaction ali">HCHO &gt; RCHO &gt; RCOR'<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+
+    <h3>🔥 বিক্রিয়া ৭: 2,4-DNP টেস্ট (কার্বনিল গ্রুপ শনাক্ত)</h3>
+    <p><strong>2,4-DNP = 2,4-ডাইনাইট্রোফিনাইলহাইড্রাজিন</strong></p>
+    <div class="reaction ali">R-CHO + H₂N-NH-C₆H₃(NO₂)₂ ────→ হলুদ/কমলা অধঃক্ষেপ ↓<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">R-CO-R' + H₂N-NH-C₆H₃(NO₂)₂ ────→ হলুদ/কমলা অধঃক্ষেপ ↓<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="info-box warn"><span class="icon">⚠️</span> এই টেস্ট <strong>অ্যালডিহাইড ও কিটোন দুটোকেই</strong> ধরে, পার্থক্য করে না। পার্থক্য করতে হলে টলেন্স টেস্ট বা ফেলিং টেস্ট করো (শুধু অ্যালডিহাইড দেয়)</div>
+
+    <h3>🔥 বিক্রিয়া ৮: টলেন্স টেস্ট (অ্যালডিহাইড শনাক্ত)</h3>
+    <div class="reaction ali">R-CHO + 2[Ag(NH₃)₂]OH ────→ R-COOH + 2Ag↓ + 4NH₃ + H₂O<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <p><strong>ফলাফল:</strong> পরীক্ষানলের দেয়ালে <strong>রুপার আয়না</strong> তৈরি হয় → অ্যালডিহাইড আছে ✓</p>
+    <div class="info-box tip"><span class="icon">💡</span> কিটোন দিলে কিছু হয় না।</div>
+  </div>
+</section>
+
+<!-- Chapter 5 -->
+<section id="ch5" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">⚡</span> SN1, SN2 এবং E2 মেকানিজম<span class="badge-cht ali">অধ্যায় ৫</span></h2>
+
+    <h3>মূল ধারণা:</h3>
+    <p><strong>অ্যালকাইল হ্যালাইড (R-X):</strong> কার্বনের সাথে হ্যালোজেন যুক্ত যৌগ (যেমন CH₃Br, C₂H₅Cl)</p>
+
+    <div class="grid-2">
+      <div class="compare-card">
+        <div class="compare-card-header c1" style="background:var(--primary-light);color:var(--primary)">SN1 (প্রতিস্থাপন)</div>
+        <div class="compare-card-body">২ ধাপে হয়। প্রথমে হ্যালোজেন একা চলে যায় (কার্বোক্যাটায়ন), তারপর নিউক্লিওফাইল আসে।</div>
+      </div>
+      <div class="compare-card">
+        <div class="compare-card-header c2" style="background:var(--accent-light);color:var(--accent-dark)">SN2 (প্রতিস্থাপন)</div>
+        <div class="compare-card-body">১ ধাপে হয়। নিউক্লিওফাইল পেছন থেকে সরাসরি ঢোকে এবং একই সাথে হ্যালোজেন বের হয়।</div>
+      </div>
+      <div class="compare-card">
+        <div class="compare-card-header c3" style="background:var(--orange-light);color:var(--orange)">E2 (বিলোপ)</div>
+        <div class="compare-card-body">১ ধাপে হয়। বেস এসে H নিয়ে যায়, একই সময়ে X বের হয়, মাঝে দ্বিবন্ধন তৈরি হয়।</div>
+      </div>
+    </div>
+
+    <h3>তিনটার তুলনা:</h3>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead><tr><th>বিষয়</th><th>SN1</th><th>SN2</th><th>E2</th></tr></thead>
+        <tbody>
+          <tr><td>ধাপ</td><td>২টা</td><td>১টা</td><td>১টা</td></tr>
+          <tr><td>মধ্যবর্তী</td><td>কার্বোক্যাটায়ন</td><td>নেই</td><td>নেই</td></tr>
+          <tr><td>সেরা কার্বন</td><td>3°</td><td>1°</td><td>2°, 3°</td></tr>
+          <tr><td>বেস লাগে?</td><td>না</td><td>না</td><td>হ্যাঁ (শক্তিশালী)</td></tr>
+          <tr><td>নিউক্লিওফাইল</td><td>দুর্বল হলেও চলে</td><td>শক্তিশালী লাগে</td><td>—</td></tr>
+          <tr><td>পণ্য</td><td>অ্যালকোহল/ইথার</td><td>অ্যালকোহল/ইথার</td><td>অ্যালকিন</td></tr>
+          <tr><td>Stereochemistry</td><td>রেসিমিক</td><td>ইনভার্সন</td><td>anti</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Chapter 6 -->
+<section id="ch6" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">🧪</span> গ্রিগনার্ড বিকারক<span class="badge-cht ali">অধ্যায় ৬</span></h2>
+
+    <h3>সহজ ভাষায় বোঝো:</h3>
+    <p><strong>গ্রিগনার্ড বিকারক = R-MgX</strong></p>
+    <div class="reaction ali">R-X + Mg ──(শুষ্ক ইথার)──→ R-MgX<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+
+    <p><strong>C-Mg বন্ধনের বৈশিষ্ট্য:</strong></p>
+    <div class="reaction ali">Cδ⁻ — Mgδ⁺&nbsp;&nbsp;(C আংশিকভাবে ঋণাত্মক → শক্তিশালী নিউক্লিওফাইল)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="info-box danger"><span class="icon">⚠️</span> <strong>গুরুত্বপূর্ণ:</strong> গ্রিগনার্ড বিকারক পানির সাথে নষ্ট হয়, তাই সবকিছু <strong>শুষ্ক</strong> রাখতে হয়।</div>
+
+    <h3>🔥 গ্রিগনার্ড থেকে অ্যালকোহল</h3>
+    <div class="mnemonic">
+      <span class="m-label">🧠 মনে রাখার নিয়ম:</span>
+      HCHO (ফর্মালডিহাইড) → <strong>1° অ্যালকোহল</strong><br>
+      RCHO (অ্যালডিহাইড) → <strong>2° অ্যালকোহল</strong><br>
+      R-CO-R' (কিটোন) → <strong>3° অ্যালকোহল</strong><br>
+      CO₂ → <strong>কার্বক্সিলিক এসিড</strong>
+    </div>
+
+    <div class="reaction ali">HCHO + CH₃MgBr ────(১. ইথার, ২. H₂O/H⁺)──→ CH₃CH₂OH (1° অ্যালকোহল)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">CH₃CHO + CH₃MgBr ────(১. ইথার, ২. H₂O/H⁺)──→ CH₃CH(OH)CH₃ (2° অ্যালকোহল)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">CH₃COCH₃ + CH₃MgBr ────(১. ইথার, ২. H₂O/H⁺)──→ (CH₃)₃COH (3° অ্যালকোহল)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">CO₂ + RMgX ────(১. ইথার, ২. H₂O/H⁺)──→ R-COOH<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+  </div>
+</section>
+
+<!-- Chapter 7 -->
+<section id="ch7" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">📐</span> মার্কনিকভ নীতি<span class="badge-cht ali">অধ্যায় ৭</span></h2>
+
+    <h3>সহজ ভাষায় বোঝো:</h3>
+    <div class="mnemonic">
+      <span class="m-label">🧠 মনে রাখার কৌশল:</span>
+      <strong>"যার আছে তাকে দাও"</strong> — H বেশি আছে যে কার্বনে, H আরো বেশি পাবে।
+    </div>
+    <p><strong>নীতিটা:</strong> অ্যালকিনে HX যোগ হলে → H যাবে যে কার্বনে আগে বেশি H আছে সেখানে, X যাবে যে কার্বনে কম H আছে সেখানে</p>
+
+    <h3>🔥 বিক্রিয়া ৯: প্রোপিনে HBr যোগ</h3>
+    <div class="reaction ali">CH₂=CH-CH₃ + HBr ────→ CH₃-CHBr-CH₃ (মুখ্য পণ্য)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+
+    <h4>কেন মার্কনিকভ নীতি মানে? (মেকানিজম)</h4>
+    <div class="info-box info"><span class="icon">📌</span> H⁺ আক্রমণের পর দুটো সম্ভাব্য কার্বোক্যাটায়ন তৈরি হয়। যেটা বেশি স্থিতিশীল (2° &gt; 1°) সেটাই বেশি তৈরি হয়, তাই সেই পথেই বিক্রিয়া যায়।</div>
+  </div>
+</section>
+
+<!-- Chapter 8 -->
+<section id="ch8" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">🔄</span> খারাস নীতি (Anti-Markovnikov)<span class="badge-cht ali">অধ্যায় ৮</span></h2>
+
+    <h3>সহজ ভাষায় বোঝো:</h3>
+    <p>পারক্সাইড থাকলে সব উল্টে যায়! HBr এখন <strong>মার্কনিকভের বিপরীতে</strong> যুক্ত হয়।</p>
+
+    <h3>🔥 বিক্রিয়া ১০: প্রোপিনে HBr (পারক্সাইড সহ)</h3>
+    <div class="reaction ali">CH₂=CH-CH₃ + HBr ──(পারক্সাইড)──→ CH₂Br-CH₂-CH₃ (Anti-Markovnikov পণ্য)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+
+    <h4>মার্কনিকভ vs খারাস — পরিষ্কার তুলনা:</h4>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead><tr><th>বিষয়</th><th>মার্কনিকভ</th><th>খারাস (Anti-Markovnikov)</th></tr></thead>
+        <tbody>
+          <tr><td>শর্ত</td><td>পারক্সাইড নেই</td><td>পারক্সাইড আছে</td></tr>
+          <tr><td>মেকানিজম</td><td>আয়নিক (ionic)</td><td>র‍্যাডিকাল (radical)</td></tr>
+          <tr><td>মধ্যবর্তী</td><td>কার্বোক্যাটায়ন</td><td>কার্বন র‍্যাডিকাল</td></tr>
+          <tr><td>প্রযোজ্য হ্যালাইড</td><td>HCl, HBr, HI</td><td><strong>শুধু HBr</strong></td></tr>
+          <tr><td>Br কোথায় যায়?</td><td>বেশি প্রতিস্থাপিত C তে</td><td>কম প্রতিস্থাপিত C তে</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-box danger"><span class="icon">⚠️</span> <strong>গুরুত্বপূর্ণ:</strong> পারক্সাইড প্রভাব শুধু <strong>HBr</strong> এ কাজ করে। HCl বা HI তে করে না।</div>
+  </div>
+</section>
+
+<!-- ===== PART 2 ===== -->
+<section id="part2" class="fade-up">
+  <div class="part-divider">
+    <span class="pd-icon">⬡</span>
+    <h2>✅ ভাগ ২: অ্যারোমেটিক যৌগ</h2>
+    <p>বেনজিন বলয় ও তার ডেরিভেটিভস — সুগন্ধি যৌগের রসায়ন</p>
+  </div>
+</section>
+
+<!-- Chapter 9 -->
+<section id="ch9" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">⬡</span> বেনজিন ও অ্যারোমেটিক যৌগ<span class="badge-cht aro">অধ্যায় ৯</span></h2>
+
+    <h3>সহজ ভাষায় বোঝো:</h3>
+    <p>বেনজিন হলো ছয়টা কার্বনের একটা <strong>ষড়ভুজ বলয়</strong>। এটা অসাধারণ স্থিতিশীল কারণ এর ইলেকট্রনগুলো পুরো বলয়ে ছড়িয়ে আছে (delocalized)।</p>
+
+    <h4>অ্যারোমেটিক হওয়ার শর্ত (Hückel নিয়ম):</h4>
+    <ol>
+      <li>চক্রাকার (ring) হতে হবে</li>
+      <li>সমতলীয় হতে হবে</li>
+      <li>সম্পূর্ণ conjugated হতে হবে</li>
+      <li>π ইলেকট্রন = 4n+2 (n = 0, 1, 2...)</li>
+    </ol>
+    <div class="info-box tip"><span class="icon">💡</span> বেনজিনে: 6টা π ইলেকট্রন (n=1, কারণ 4×1+2 = 6) ✓</div>
+  </div>
+</section>
+
+<!-- Chapter 10 -->
+<section id="ch10" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">⚡</span> ইলেকট্রোফিলিক অ্যারোমেটিক প্রতিস্থাপন (EAS)<span class="badge-cht aro">অধ্যায় ১০</span></h2>
+
+    <h3>সহজ ভাষায় বোঝো:</h3>
+    <p>বেনজিনে প্রচুর π ইলেকট্রন আছে → ইলেকট্রোফাইল (ধনাত্মক বা ইলেকট্রনের ক্ষুধার্ত কণা) আক্রমণ করে।</p>
+
+    <h3>🔥 বিক্রিয়া ১১: নাইট্রেশন (নাইট্রোবেনজিন তৈরি)</h3>
+    <div class="reaction aro">C₆H₆ + HNO₃ ──(H₂SO₄, 50°C)──→ C₆H₅NO₂ + H₂O<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+
+    <h3>🔥 বিক্রিয়া ১২: নাইট্রোবেনজিন থেকে অ্যানিলিন</h3>
+    <div class="reaction aro">C₆H₅NO₂ + Fe + HCl ──→ C₆H₅NH₂ (বিজানপদ্ধতি)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction aro">C₆H₅NO₂ + 3[H] ──(Sn/HCl)──→ C₆H₅NH₂<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+  </div>
+</section>
+
+<!-- Chapter 11 -->
+<section id="ch11" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">🎯</span> EAS সক্রিয়তার ক্রম ও প্রতিস্থাপকের প্রভাব<span class="badge-cht aro">অধ্যায় ১১</span></h2>
+
+    <h3>সক্রিয়কারী vs নিষ্ক্রিয়কারী গ্রুপ:</h3>
+    <div class="grid-2">
+      <div class="compare-card">
+        <div class="compare-card-header" style="background:var(--accent-light);color:var(--accent-dark)">সক্রিয়কারী (EDG)</div>
+        <div class="compare-card-body">
+          -NH₂, -NHR, -OH, -OR, -CH₃<br>
+          → ইলেকট্রন দেয়<br>
+          → Ortho ও Para তে পাঠায়
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="compare-card-header" style="background:var(--red-light);color:var(--red)">নিষ্ক্রিয়কারী (EWG)</div>
+        <div class="compare-card-body">
+          -NO₂, -CN, -COOH, -CHO<br>
+          → ইলেকট্রন টানে<br>
+          → Meta তে পাঠায়
+        </div>
+      </div>
+    </div>
+
+    <h4>সক্রিয়তার পূর্ণ ক্রম:</h4>
+    <div class="reaction aro">ফেনল (-OH) &gt; অ্যানিলিন (-NH₂) &gt; টলুইন (-CH₃) &gt; বেনজিন &gt; ক্লোরোবেনজিন &gt; নাইট্রোবেনজিন<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+  </div>
+</section>
+
+<!-- Chapter 12 -->
+<section id="ch12" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">🔄</span> রেজোনেন্স - অ্যামিনো ও নাইট্রো মূলকের প্রভাব<span class="badge-cht aro">অধ্যায় ১২</span></h2>
+
+    <h3>অ্যামিনো গ্রুপ (-NH₂) কীভাবে কাজ করে?</h3>
+    <p>-NH₂ এর lone pair বেনজিন বলয়ের সাথে conjugation এ যায় → বলয়ে ইলেকট্রন ঘনত্ব বাড়ে → বিশেষ করে ortho ও para তে।</p>
+
+    <h3>নাইট্রো গ্রুপ (-NO₂) কীভাবে কাজ করে?</h3>
+    <p>-NO₂ বলয় থেকে ইলেকট্রন টেনে নেয় → বলয় ইলেকট্রনবঞ্চিত → বিশেষ করে ortho ও para তে ইলেকট্রন কমে যায়।</p>
+    <div class="info-box tip"><span class="icon">💡</span> Ortho ও para তে ইলেকট্রন ঘনত্ব কম → ইলেকট্রোফাইল meta তে আক্রমণ করে (সেখানে তুলনামূলক বেশি ইলেকট্রন)।</div>
+  </div>
+</section>
+
+<!-- Chapter 13 -->
+<section id="ch13" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">⚗️</span> ফেনলের অম্লধর্মিতা<span class="badge-cht aro">অধ্যায় ১৩</span></h2>
+
+    <h3>সহজ ভাষায় বোঝো:</h3>
+    <div class="reaction aro">C₆H₅-OH ⇌ C₆H₅-O⁻ + H⁺<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <p><strong>ফেনল অ্যালকোহলের চেয়ে বেশি অম্লীয় কেন?</strong> ফিনেট আয়নে O এর উপর negative charge বলয়ে ছড়িয়ে পড়ে → স্থিতিশীল হয়।</p>
+
+    <h4>অম্লধর্মিতার ক্রম:</h4>
+    <div class="reaction aro">কার্বক্সিলিক এসিড &gt; ফেনল &gt; পানি &gt; অ্যালকোহল<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+
+    <div class="info-box info"><span class="icon">📌</span> ফেনল NaOH এর সাথে বিক্রিয়া করে, কিন্তু Na₂CO₃ এর সাথে করে না কারণ H₂CO₃ ফেনলের চেয়ে শক্তিশালী অম্ল।</div>
+  </div>
+</section>
+
+<!-- Chapter 14 -->
+<section id="ch14" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">🤢</span> কার্বিল-অ্যামিন পরীক্ষা (অ্যানিলিন শনাক্তকরণ)<span class="badge-cht aro">অধ্যায় ১৪</span></h2>
+
+    <h3>🔥 বিক্রিয়া ১৩: অ্যানিলিনের কার্বিল-অ্যামিন পরীক্ষা</h3>
+    <div class="reaction aro">C₆H₅-NH₂ + CHCl₃ + 3KOH ──(গরম)──→ C₆H₅-N≡C + 3KCl + 3H₂O<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="info-box danger"><span class="icon">⚠️</span> ভয়ঙ্কর দুর্গন্ধযুক্ত ইসোসায়ানাইড গ্যাস তৈরি হয়। শুধু <strong>1° অ্যামিন</strong> এই পরীক্ষা দেয়।</div>
+  </div>
+</section>
+
+<!-- Quick Reference -->
+<section id="quickref" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">📋</span> সব বিক্রিয়া একনজরে<span class="badge-cht rev">রেফারেন্স</span></h2>
+
+    <h3>এলিফেটিক বিক্রিয়া:</h3>
+    <div class="reaction ali">১. CaC₂ + 2H₂O → Ca(OH)₂ + HC≡CH<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">২. 3HC≡CH →(600°C, Fe)→ C₆H₆<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">৩. HC≡CH + 2[Ag(NH₃)₂]OH → AgC≡CAg↓ + 4NH₃ + 2H₂O<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">৪. R-CH=CH₂ + O₃, Zn/H₂O → R-CHO + HCHO<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">৫. R-CHO + 2,4-DNP → হলুদ অধঃক্ষেপ<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">৬. R-CHO + টলেন্স বিকারক → রুপার আয়না<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">৭. R-X + Mg (ইথার) → R-MgX (গ্রিগনার্ড বিকারক)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">৮. HCHO + RMgX → RCH₂OH (1° অ্যালকোহল)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">৯. CH₂=CH-CH₃ + HBr → CH₃-CHBr-CH₃ (মার্কনিকভ)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction ali">১০. CH₂=CH-CH₃ + HBr →(পারক্সাইড)→ CH₂Br-CH₂-CH₃ (খারাস)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+
+    <h3>অ্যারোমেটিক বিক্রিয়া:</h3>
+    <div class="reaction aro">১১. C₆H₆ + HNO₃ →(H₂SO₄)→ C₆H₅NO₂ + H₂O<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction aro">১২. C₆H₅NO₂ + Fe + HCl → C₆H₅NH₂ (অ্যানিলিন)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction aro">১৩. C₆H₅OH ⇌ C₆H₅O⁻ + H⁺ (ফেনলের অম্লধর্মিতা)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+    <div class="reaction aro">১৪. C₆H₅NH₂ + CHCl₃ + 3KOH →(গরম)→ C₆H₅-N≡C (কার্বিল-অ্যামিন)<button class="reaction-copy" onclick="copyText(this)" title="কপি">📋</button></div>
+  </div>
+</section>
+
+<!-- Exam Tips -->
+<section id="exam" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">🎯</span> পরীক্ষায় কীভাবে প্রশ্ন আসে<span class="badge-cht rev">পরীক্ষা প্রস্তুতি</span></h2>
+
+    <h4>ধরন ১: "বিক্রিয়া লেখো"</h4>
+    <div class="info-box info"><span class="icon">📌</span> <strong>প্রশ্ন:</strong> প্রোপিনে পারক্সাইড উপস্থিতিতে HBr এর বিক্রিয়া দেখাও।<br><br><strong>উত্তর:</strong> CH₂=CH-CH₃ + HBr →(পারক্সাইড)→ CH₂Br-CH₂-CH₃ (এটি খারাসের নীতি মেনে চলে)</div>
+
+    <h4>ধরন ২: "মেকানিজম ব্যাখ্যা করো"</h4>
+    <div class="info-box info"><span class="icon">📌</span> <strong>প্রশ্ন:</strong> SN1 ও SN2 এর মধ্যে পার্থক্য কী?<br><br><strong>উত্তর:</strong> (তুলনা টেবিল থেকে পয়েন্ট ধরে ধরে লেখো + উদাহরণ দাও)</div>
+
+    <h4>ধরন ৩: "কারণ ব্যাখ্যা করো"</h4>
+    <div class="info-box info"><span class="icon">📌</span> <strong>প্রশ্ন:</strong> অ্যালকাইন-১ কেন অ্যালকেনের চেয়ে বেশি অম্লীয়?<br><br><strong>উত্তর:</strong> অ্যালকাইনের C = sp হাইব্রিড = 50% s চরিত্র, অ্যালকেনের C = sp³ = 25% s চরিত্র। বেশি s চরিত্র → ইলেকট্রন বেশি আটকায় → C-H বন্ধন পোলার → সহজে H⁺ বের হয় → বেশি অম্লীয়</div>
+
+    <h4>ধরন ৪: "পণ্য নির্ণয় করো"</h4>
+    <div class="info-box info"><span class="icon">📌</span> <strong>প্রশ্ন:</strong> CH₃-CH=CH-CH₂-CH₃ এর ওজোনলাইসিস পণ্য কী?<br><br><strong>উত্তর:</strong> CH₃CHO + CH₃CH₂CHO</div>
+
+    <h4>ধরন ৫: "শনাক্তকরণ"</h4>
+    <div class="info-box info"><span class="icon">📌</span> <strong>প্রশ্ন:</strong> তিনটা অজানা পদার্থ A, B, C (একটা অ্যালডিহাইড, একটা কিটোন, একটা অ্যালকোহল) — কীভাবে আলাদা করবে?<br><br><strong>উত্তর:</strong> প্রথমে 2,4-DNP দাও → A ও B তে হলুদ অধঃক্ষেপ (C তে কিছু নাই)। তারপর টলেন্স বিকারক দাও A ও B তে → A তে রুপার আয়না (অ্যালডিহাইড), B তে কিছু না (কিটোন)</div>
+
+    <h4>ধরন ৬: "কোন কার্বনে গ্রুপ যাবে বলো"</h4>
+    <div class="info-box info"><span class="icon">📌</span> <strong>প্রশ্ন:</strong> টলুইনে ব্রোমিনেশন হলে ব্রোমিন কোথায় যাবে?<br><br><strong>উত্তর:</strong> -CH₃ সক্রিয়কারী ও ortho/para পরিচালক। তাই Br প্রধানত ortho ও para অবস্থানে যাবে।</div>
+  </div>
+</section>
+
+<!-- Mnemonic Summary -->
+<section id="mnemonic" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">🧠</span> মনে রাখার সহজ কৌশল<span class="badge-cht rev">ম্নেমোনিক</span></h2>
+    <div class="mnemonic"><span class="m-label">🧠 ১.</span> CaC₂ + পানি = ইথাইন (পাথরে পানি দাও, গ্যাস পাও)</div>
+    <div class="mnemonic"><span class="m-label">🧠 ২.</span> ৩ ইথাইন + গরম লোহা = বেনজিন (৩×২=৬ কার্বন)</div>
+    <div class="mnemonic"><span class="m-label">🧠 ৩.</span> অ্যালকাইন-১ = সবচেয়ে অম্লীয় (sp = 50% s)</div>
+    <div class="mnemonic"><span class="m-label">🧠 ৪.</span> ওজোনলাইসিস = কাঁচি দিয়ে কাটো, =O লাগাও</div>
+    <div class="mnemonic"><span class="m-label">🧠 ৫.</span> গ্রিগনার্ড: HCHO → 1° | RCHO → 2° | কিটোন → 3°</div>
+    <div class="mnemonic"><span class="m-label">🧠 ৬.</span> মার্কনিকভ = "যার আছে তাকে দাও"</div>
+    <div class="mnemonic"><span class="m-label">🧠 ৭.</span> পারক্সাইড = উল্টো নিয়ম = খারাস = শুধু HBr তে কাজ করে</div>
+    <div class="mnemonic"><span class="m-label">🧠 ৮.</span> -NH₂ ও -OH = সক্রিয়কারী = ortho/para পাঠায় | -NO₂ = নিষ্ক্রিয়কারী = meta পাঠায়</div>
+    <div class="mnemonic"><span class="m-label">🧠 ৯.</span> ফেনল অম্লীয় = রেজোনেন্সে চার্জ ছড়ায় = স্থিতিশীল ফিনেট আয়ন</div>
+    <div class="mnemonic"><span class="m-label">🧠 ১০.</span> কার্বিল-অ্যামিন = দুর্গন্ধ = শুধু 1° অ্যামিন</div>
+    <div class="mnemonic"><span class="m-label">🧠 ১১.</span> 2,4-DNP = হলুদ = কার্বনিল গ্রুপ | টলেন্স = রুপার আয়না = শুধু অ্যালডিহাইড</div>
+  </div>
+</section>
+
+<!-- Mindmap -->
+<section id="mindmap" class="fade-up">
+  <div class="card shimmer">
+    <h2><span class="emoji">🗺️</span> সম্পূর্ণ মাইন্ডম্যাপ<span class="badge-cht rev">ভিজুয়াল গাইড</span></h2>
+    <p>নিচের মাইন্ডম্যাপটি পুরো কোর্সের একটা ভিজুয়াল ওভারভিউ। এখানে সব অধ্যায়, মূল বিক্রিয়া ও কৌশল একনজরে দেখানো হয়েছে।</p>
+
+    <!-- Download Buttons -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+      <a href="Mind Map Of Organic Chemistry.pdf" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border-radius:var(--radius-sm);text-decoration:none;font-size:14px;font-weight:600;transition:transform 0.2s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+        📄 PDF ডাউনলোড
+      </a>
+      <a href="mindmap_image.jpg" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;border-radius:var(--radius-sm);text-decoration:none;font-size:14px;font-weight:600;transition:transform 0.2s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+        🖼️ ইমেজ হিসেবে দেখুন
+      </a>
+      <button onclick="window.print()" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--card-bg);color:var(--text);border:1px solid var(--surface-border);border-radius:var(--radius-sm);cursor:pointer;font-size:14px;font-weight:600;font-family:var(--font-bn);transition:transform 0.2s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+        🖨️ প্রিন্ট/PDF
+      </button>
+    </div>
+
+    <!-- Full-size mindmap image from PDF -->
+    <div style="text-align:center">
+      <a href="mindmap_image.jpg" target="_blank">
+        <img src="mindmap_image.jpg" alt="জৈব রসায়ন মাইন্ডম্যাপ" style="max-width:100%;height:auto;border-radius:var(--radius-sm);border:1px solid var(--card-border);box-shadow:var(--shadow-lg);cursor:zoom-in;transition:transform 0.3s" onmouseover="this.style.transform='scale(1.01)'" onmouseout="this.style.transform='none'">
+      </a>
+      <p style="font-size:13px;color:var(--text-tertiary);margin-top:8px">🖱️ ক্লিক করে বড় করে দেখুন | 📄 PDF ডাউনলোড করে জুম করে দেখুন</p>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  🧪 জৈব রসায়ন — সম্পূর্ণ সহজ নোট<br>
+  পরীক্ষার প্রস্তুতির জন্য তৈরি | সব অধ্যায়, বিক্রিয়া ও মেকানিজম একসাথে
+</div>
+
+</main>
+
+<script>
+// ===== THEME =====
+(function(){
+  const t = localStorage.getItem('theme');
+  if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){
+    document.body.setAttribute('data-theme','dark');
+    document.getElementById('themeToggle').textContent='☀️';
+  }
+})();
+function toggleTheme(){
+  const b = document.body;
+  const isDark = b.getAttribute('data-theme')==='dark';
+  b.setAttribute('data-theme',isDark?'light':'dark');
+  localStorage.setItem('theme',isDark?'light':'dark');
+  document.getElementById('themeToggle').textContent=isDark?'🌙':'☀️';
+}
+
+// ===== SIDEBAR =====
+const chapters = [
+  {id:'part1',title:'✅ ভাগ ১: এলিফেটিক',part:true},
+  {id:'ch1',title:'অধ্যায় ১: অ্যালকাইন',part:false},
+  {id:'ch2',title:'অধ্যায় ২: অম্লধর্মিতা',part:false},
+  {id:'ch3',title:'অধ্যায় ৩: ওজোনলাইসিস',part:false},
+  {id:'ch4',title:'অধ্যায় ৪: কার্বনিল যৌগ',part:false},
+  {id:'ch5',title:'অধ্যায় ৫: SN1, SN2, E2',part:false},
+  {id:'ch6',title:'অধ্যায় ৬: গ্রিগনার্ড',part:false},
+  {id:'ch7',title:'অধ্যায় ৭: মার্কনিকভ',part:false},
+  {id:'ch8',title:'অধ্যায় ৮: খারাস নীতি',part:false},
+  {id:'part2',title:'✅ ভাগ ২: অ্যারোমেটিক',part:true},
+  {id:'ch9',title:'অধ্যায় ৯: বেনজিন',part:false},
+  {id:'ch10',title:'অধ্যায় ১০: EAS',part:false},
+  {id:'ch11',title:'অধ্যায় ১১: সক্রিয়তা',part:false},
+  {id:'ch12',title:'অধ্যায় ১২: রেজোনেন্স',part:false},
+  {id:'ch13',title:'অধ্যায় ১৩: ফেনলের অম্লধর্মিতা',part:false},
+  {id:'ch14',title:'অধ্যায় ১৪: কার্বিল-অ্যামিন',part:false},
+  {id:'quickref',title:'📋 সব বিক্রিয়া একনজরে',part:false},
+  {id:'exam',title:'🎯 পরীক্ষার প্রশ্নপ্যাটার্ন',part:false},
+  {id:'mnemonic',title:'🧠 মনে রাখার কৌশল',part:false},
+  {id:'mindmap',title:'🗺️ সম্পূর্ণ মাইন্ডম্যাপ',part:false},
+];
+function buildTOC(){
+  const c=document.getElementById('tocLinks');
+  c.innerHTML='';
+  chapters.forEach(ch=>{
+    const a=document.createElement('a');
+    a.href='#'+ch.id;
+    if(ch.part){
+      a.className='sidebar-link part';
+      a.textContent=ch.title;
+    }else{
+      a.className='sidebar-link';
+      a.textContent='▸ '+ch.title;
+    }
+    a.addEventListener('click',()=>{
+      document.querySelectorAll('.sidebar-link').forEach(l=>l.classList.remove('active'));
+      if(!ch.part)a.classList.add('active');
+      if(window.innerWidth<=900)document.getElementById('sidebar').classList.remove('open');
+    });
+    c.appendChild(a);
+  });
+}
+buildTOC();
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+
+// ===== PROGRESS =====
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  document.getElementById('progressBar').style.width=Math.min(p,100)+'%';
+  document.getElementById('scrollTop').classList.toggle('visible',h.scrollTop>400);
+});
+
+// ===== SCROLL ANIMATIONS =====
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+// ===== SEARCH =====
+function searchNotes(q){
+  const r=document.getElementById('searchResults');
+  if(!q.trim()){r.classList.remove('active');return}
+  const main=document.getElementById('mainContent'),text=main.textContent,lines=text.split('\n');
+  const ql=q.toLowerCase(),matches=[];
+  lines.forEach((l,i)=>{
+    const idx=l.toLowerCase().indexOf(ql);
+    if(idx!==-1){
+      const prev=l.substring(Math.max(0,idx-25),idx+ql.length+50).trim();
+      const sec=findSection(i,lines);
+      matches.push({preview:prev,section:sec});
+    }
+  });
+  const seen=new Set(),unique=matches.slice(0,40).filter(m=>{const k=m.preview.substring(0,50);if(seen.has(k))return false;seen.add(k);return true});
+  r.innerHTML='';
+  if(!unique.length){
+    r.innerHTML='<div class="search-result-item" style="color:var(--text-secondary)">কিছু খুঁজে পাওয়া যায়নি</div>';
+  }else{
+    unique.slice(0,12).forEach(m=>{
+      const d=document.createElement('div');
+      d.className='search-result-item';
+      d.innerHTML=`<div class="stitle">${m.section||'নোট'}</div><div class="sprev">${m.preview}</div>`;
+      d.addEventListener('click',()=>{
+        document.getElementById('searchInput').value='';r.classList.remove('active');
+        const target=findSectionEl(m.section);
+        if(target)target.scrollIntoView({behavior:'smooth'});
+      });
+      r.appendChild(d);
+    });
+  }
+  r.classList.add('active');
+}
+function findSection(idx,lines){for(let i=idx;i>=0;i--){const m=lines[i].match(/অধ্যায়\s*\d+/);if(m)return'অধ্যায় '+m[0].replace('অধ্যায়','').trim()}return''}
+function findSectionEl(sec){if(!sec)return null;const num=sec.replace(/\D/g,'');if(num)return document.getElementById('ch'+num);return null}
+document.addEventListener('click',e=>{if(!e.target.closest('.search-box'))document.getElementById('searchResults').classList.remove('active')});
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='k'){e.preventDefault();document.getElementById('searchInput').focus()}});
+
+// ===== ACTIVE SIDEBAR =====
+(function(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        document.querySelectorAll('.sidebar-link:not(.part)').forEach(l=>l.classList.remove('active'));
+        const link=document.querySelector(`.sidebar-link[href="#${e.target.id}"]`);
+        if(link)link.classList.add('active');
+      }
+    });
+  },{threshold:0.3});
+  document.querySelectorAll('section[id]').forEach(el=>obs.observe(el));
+})();
+
+// ===== COPY =====
+function copyText(btn){
+  const text=btn.parentElement.textContent.replace('📋','').replace('কপি','').trim();
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✅';
+    setTimeout(()=>btn.textContent='📋',1500);
+  });
+}
+</script>
+</body>
+</html>
